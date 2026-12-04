@@ -159,6 +159,17 @@ img {
   height: auto;
 }
 
+/* Red de seguridad: ninguna página se puede mover de lado. La causa
+   real del desplazamiento en Contacto era una URL larga sin cortes
+   dentro de .cta-card (ver ahí); esto solo evita que cualquier otro
+   resto ensanche la página. `clip` no crea un contenedor de scroll,
+   así que el encabezado fijo (sticky) sigue funcionando, a
+   diferencia de `hidden`. */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* Ancho de contenido: minima limita el wrapper a 800 px y en un
    monitor ancho la página queda como una columna estrecha con
    márgenes vacíos enormes. En escritorio se ensancha a ~1160 px
@@ -369,6 +380,52 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
    variable del tema, como el resto del encabezado. */
 .lang-toggle:visited {
   color: var(--heading);
+}
+
+/* ---------- Botón de menú (hamburguesa, solo móvil) ---------- */
+/* En escritorio no existe (display: none): la navegación va en una
+   fila. En móvil abre un panel vertical con los 5 enlaces (ver la
+   media query max-width: 800px). Tres líneas dibujadas con CSS,
+   sin emoji; con el menú abierto se convierten en una X. */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-toggle:hover {
+  border-color: var(--accent);
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--heading);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.3s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 /* ---------- Botones ---------- */
@@ -843,6 +900,14 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
   padding: 1.75rem;
   margin: 1.5rem 0;
   box-shadow: 0 8px 24px var(--shadow);
+  /* La URL larga de la lista (mx.linkedin.com/in/argenispadill, 32
+     caracteres sin cortes) no cabía en la tarjeta en móvil: se
+     salía por la derecha y ensanchaba la página, que se podía
+     arrastrar de lado (en Contacto se veía "V en PDF", "escarga",
+     "genis Padilla" al arrastrar). Con break-word la URL se parte
+     en el borde de la tarjeta. Inicio y los casos no tienen cadenas
+     tan largas en contenedores tan estrechos, por eso no se movían. */
+  overflow-wrap: break-word;
 }
 
 .cta-card h1,
@@ -929,19 +994,21 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 
 /* Botón "volver arriba": fijo abajo a la derecha, aparece al bajar
    (lo muestra el JS con .visible). z-index 40, por debajo del
-   encabezado fijo (50), y nunca tapa el encabezado: va abajo. */
+   encabezado fijo (50), y nunca tapa el encabezado: va abajo.
+   Es pequeño y semitransparente hasta hover/foco para que tape lo
+   menos posible del contenido al hacer scroll. */
 .back-to-top {
   position: fixed;
   right: 1rem;
   bottom: 1rem;
   z-index: 40;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--heading);
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;
   box-shadow: 0 4px 14px var(--shadow);
@@ -952,12 +1019,14 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 }
 
 .back-to-top.visible {
-  opacity: 1;
+  opacity: 0.75;
   pointer-events: auto;
   transform: translateY(0);
 }
 
-.back-to-top:hover {
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  opacity: 1;
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -966,12 +1035,18 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 
 /* Refuerzo explícito contra la media query de móvil de minima
    (<=600 px): aunque el orden de la cascada cambiara, la
-   navegación nunca vuelve a ser absoluta ni a tener fondo blanco. */
+   navegación nunca vuelve a ser el cuadro absoluto blanco de
+   minima. El panel abierto (.site-nav.open, mayor especificidad)
+   sí es absoluto, pero con los valores propios: ancho completo
+   debajo del encabezado y fondo de la variable del tema. */
 @media (max-width: 600px) {
   .site-nav {
     position: static;
     background-color: transparent;
     border: 0;
+    /* Minima también pone text-align: right en móvil: los enlaces
+       del panel son bloques y su texto quedaría a la derecha. */
+    text-align: left;
   }
 }
 
@@ -1091,11 +1166,12 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
     flex-basis: 120px;
   }
 
-  /* ---------- Encabezado móvil: dos filas definidas ---------- */
-  /* Fila 1: nombre corto + botón de idioma + interruptor de tema,
-     todo visible y tocable. Fila 2: los 5 enlaces, con
-     desplazamiento horizontal DENTRO del encabezado (sin
-     desplazamiento horizontal de la página). */
+  /* ---------- Encabezado móvil: hamburguesa ---------- */
+  /* Fila 1: nombre corto + botón de idioma + interruptor de tema +
+     hamburguesa, todo visible y tocable. El menú es un panel
+     vertical desplegable debajo del encabezado fijo: la fila de
+     enlaces con scroll quedó fuera porque "Contacto" quedaba
+     cortado y había que descubrir el deslizamiento. */
   .site-title-full {
     display: none;
   }
@@ -1108,24 +1184,41 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
     row-gap: 0.5rem;
   }
 
-  .site-nav {
-    order: 3;
-    width: 100%;
-    margin-left: 0;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 0.35rem;
-    /* Pista visual de que el menú continúa: el borde derecho se
-       desvanece. "Contacto" sigue estando ahí: se llega
-       desplazando la fila, que es desplazable por diseño. */
-    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent 100%);
-    mask-image: linear-gradient(to right, #000 85%, transparent 100%);
+  .nav-toggle {
+    display: inline-flex;
   }
 
-  .site-nav::-webkit-scrollbar {
+  /* Menú cerrado: no ocupa nada. Abierto (.open, lo pone el JS):
+     panel absoluto de ancho completo debajo del encabezado. El
+     encabezado es sticky y por tanto es el bloque contenedor del
+     panel (top: 100% = su borde inferior): el panel se superpone
+     sin empujar el contenido de la página. Los 5 enlaces van uno
+     por fila, con separadores finos. */
+  .site-nav {
     display: none;
+    margin-left: 0;
+  }
+
+  .site-nav.open {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px var(--shadow);
+    padding: 0.25rem 24px 0.5rem;
+  }
+
+  .site-nav.open a {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: 1.05rem;
+  }
+
+  .site-nav.open a + a {
+    border-top: 1px solid var(--border);
   }
 }
 
@@ -1157,6 +1250,13 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 
   .theme-toggle-label {
     display: none;
+  }
+
+  /* El panel del menú se alinea con el contenido: a este ancho el
+     wrapper tiene 16 px de lado, no 24 px. */
+  .site-nav.open {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 }
 

@@ -157,7 +157,11 @@
   }
 
   function onScroll() {
-    if (window.scrollY > 600) {
+    // Umbral de 300 px (antes 600 px): en páginas cortas como
+    // Contacto, con 600 px el botón no aparecía nunca porque la
+    // página apenas hace scroll. En páginas demasiado cortas para
+    // hacer scroll, simplemente no aparece, como es debido.
+    if (window.scrollY > 300) {
       button.classList.add("visible");
     } else {
       button.classList.remove("visible");
@@ -173,4 +177,61 @@
 
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+})();
+
+// Menú hamburguesa (móvil): abre y cierra el panel de navegación.
+// Cierra al tocar un enlace, al pulsar Escape o al tocar fuera del
+// encabezado. En escritorio el botón no existe (display: none) y el
+// menú va en una fila, así que aquí no hay nada que hacer.
+(function () {
+  "use strict";
+
+  var button = document.getElementById("nav-toggle");
+  var nav = document.getElementById("site-nav");
+  if (!button || !nav) {
+    return;
+  }
+
+  var isEnglish = document.documentElement.getAttribute("lang") === "en";
+
+  function labelFor(open) {
+    if (isEnglish) {
+      return open ? "Close menu" : "Open menu";
+    }
+    return open ? "Cerrar menú" : "Abrir menú";
+  }
+
+  function setOpen(open) {
+    nav.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    button.setAttribute("aria-label", labelFor(open));
+  }
+
+  button.addEventListener("click", function () {
+    setOpen(!nav.classList.contains("open"));
+  });
+
+  nav.addEventListener("click", function (event) {
+    if (event.target && event.target.closest("a")) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (
+      nav.classList.contains("open") &&
+      event.target &&
+      event.target.closest &&
+      !event.target.closest(".site-header")
+    ) {
+      setOpen(false);
+    }
+  });
 })();
