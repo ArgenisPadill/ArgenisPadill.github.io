@@ -466,8 +466,14 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
    sobre dorado. El texto sigue la variable del tema: blanco en claro
    y azul marino oscuro en oscuro — sobre el ámbar más claro de oscuro
    (#f59e0b) el blanco tendría poco contraste, así que ahí el par
-   correcto es el texto oscuro. */
-.btn-primary:visited {
+   correcto es el texto oscuro.
+   El selector va anclado al elemento (a.btn-primary:visited, (0,2,1))
+   para que ningún a:visited lo pueda vencer: el botón de la página 404
+   ya tenía la clase .btn-primary y la regla anterior ya ganaba en
+   especificidad, así que un render que lo vio azul solo puede haber
+   usado una main.css anterior al despliegue de esta regla (el commit
+   64ccb841 aterrizó 22:06:01Z, minutos antes de ese render). */
+a.btn-primary:visited {
   color: var(--action-text);
 }
 
@@ -485,8 +491,11 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 /* Misma trampa de Minima que en .btn-primary: un botón secundario
    visitado tomaría el azul fijo de a:visited; en modo oscuro ese azul
    sobre el fondo oscuro casi no se lee (p. ej. "Contacto" en el hero
-   tras visitar /contacto/). */
-.btn-secondary:visited {
+   tras visitar /contacto/). El color es exactamente el de la regla
+   base .btn-secondary (var(--accent)) en los dos temas, y el selector
+   va anclado al elemento (0,2,1) por la misma razón que en
+   .btn-primary. */
+a.btn-secondary:visited {
   color: var(--accent);
 }
 
