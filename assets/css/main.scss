@@ -30,7 +30,6 @@
   --bg: #f8fafc;
   --bg-soft: #eef2f7;
   --surface: #ffffff;
-  --surface-glass: rgba(248, 250, 252, 0.9);
   --text: #1e293b;
   --heading: #0f172a;
   --muted: #475569;
@@ -62,7 +61,6 @@
   --bg: #0f172a;
   --bg-soft: #16233a;
   --surface: #1e293b;
-  --surface-glass: rgba(15, 23, 42, 0.88);
   --text: #f1f5f9;
   --heading: #ffffff;
   --muted: #94a3b8;
@@ -180,15 +178,17 @@ html.vt-wipe *::after {
   transition: none !important;
 }
 
-/* ---------- Header fijo con cristal ---------- */
+/* ---------- Header fijo, fondo OPACO ---------- */
+/* El fondo es var(--surface), opaco en los dos temas. El cristal
+   translúcido con backdrop-filter no pintaba bien en el móvil
+   (franja clara con los enlaces invisibles en modo oscuro) y no se
+   depende de él para leer el menú: claro #ffffff, oscuro #1e293b. */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: var(--surface-glass);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background-color: var(--surface);
   border-top: 0;
   border-bottom: 1px solid var(--border);
   min-height: 60px;
@@ -208,6 +208,17 @@ html.vt-wipe *::after {
   color: var(--heading);
   line-height: 1.2;
   white-space: nowrap;
+  /* Red de seguridad: si el título no cabe (p. ej. a 900-1024 px),
+     se recorta con puntos suspensivos en vez de desbordar. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Nombre corto, solo para pantallas pequeñas (ver la media query
+   max-width: 800px). En escritorio se muestra el nombre completo. */
+.site-title-short {
+  display: none;
 }
 
 .site-title:hover {
@@ -220,6 +231,18 @@ html.vt-wipe *::after {
   display: flex;
   align-items: center;
   gap: 1.25rem;
+  /* Minima, en su media query de móvil (<=600 px), pone .site-nav
+     en position: absolute con fondo blanco fijo (#fdfdfd) y lo saca
+     del flujo: esa era la franja blanca con el menú invisible en
+     modo oscuro, el título empujado fuera a la izquierda y
+     "Contacto" cortado a la derecha. Se anula aquí de forma
+     explícita: la navegación siempre queda dentro del flujo del
+     encabezado, con fondo transparente sobre el fondo opaco del
+     header. */
+  position: static;
+  background-color: transparent;
+  border: 0;
+  text-align: left;
 }
 
 .site-nav a {
@@ -824,6 +847,17 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 
 /* ---------- Responsive ---------- */
 
+/* Refuerzo explícito contra la media query de móvil de minima
+   (<=600 px): aunque el orden de la cascada cambiara, la
+   navegación nunca vuelve a ser absoluta ni a tener fondo blanco. */
+@media (max-width: 600px) {
+  .site-nav {
+    position: static;
+    background-color: transparent;
+    border: 0;
+  }
+}
+
 /* Escritorio: hero con avatar y texto lado a lado y contenido más ancho. */
 @media (min-width: 1000px) {
   .hero-top {
@@ -902,15 +936,22 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
    en dos filas ni se recorte. */
 @media (max-width: 1100px) {
   .site-nav {
-    gap: 0.75rem;
+    gap: 0.6rem;
   }
 
   .site-title {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
   .site-header-inner {
-    gap: 0.75rem;
+    gap: 0.6rem;
+  }
+
+  /* A 1024 px van justos título + 5 enlaces + 2 botones: se
+     aprietan las píldoras para que todo quepa en una fila. */
+  .theme-toggle,
+  .lang-toggle {
+    padding: 0.4rem 0.6rem;
   }
 }
 
@@ -932,6 +973,38 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
     height: 120px;
     flex-basis: 120px;
   }
+
+  /* ---------- Encabezado móvil: dos filas definidas ---------- */
+  /* Fila 1: nombre corto + botón de idioma + interruptor de tema,
+     todo visible y tocable. Fila 2: los 5 enlaces, con
+     desplazamiento horizontal DENTRO del encabezado (sin
+     desplazamiento horizontal de la página). */
+  .site-title-full {
+    display: none;
+  }
+
+  .site-title-short {
+    display: inline;
+  }
+
+  .site-header-inner {
+    row-gap: 0.5rem;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.35rem;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {
@@ -948,11 +1021,6 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
     flex-basis: 64px;
     width: 64px;
     height: 64px;
-  }
-
-  .site-nav {
-    order: 3;
-    width: 100%;
   }
 
   .theme-toggle-label {

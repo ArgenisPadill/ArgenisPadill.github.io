@@ -1,7 +1,7 @@
 <header class="site-header">
   <div class="wrapper site-header-inner">
     {% if page.lang == "en" %}
-    <a class="site-title" href="{{ "/en/" | relative_url }}">{{ site.title }}</a>
+    <a class="site-title" href="{{ "/en/" | relative_url }}"><span class="site-title-full">{{ site.title }}</span><span class="site-title-short">Argenis Padilla</span></a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="{{ "/en/" | relative_url }}">Home</a>
       <a href="{{ "/en/projects/" | relative_url }}">Projects</a>
@@ -10,7 +10,7 @@
       <a href="{{ "/en/contact/" | relative_url }}">Contact</a>
     </nav>
     {% else %}
-    <a class="site-title" href="{{ "/" | relative_url }}">{{ site.title }}</a>
+    <a class="site-title" href="{{ "/" | relative_url }}"><span class="site-title-full">{{ site.title }}</span><span class="site-title-short">Argenis Padilla</span></a>
     <nav class="site-nav" aria-label="Navegación principal">
       <a href="{{ "/" | relative_url }}">Inicio</a>
       <a href="{{ "/proyectos/" | relative_url }}">Proyectos</a>
