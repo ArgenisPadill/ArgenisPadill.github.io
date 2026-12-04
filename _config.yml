@@ -54,6 +54,10 @@ defaults:
       path: "en"
     values:
       image: /assets/images/og-image-en.png
+      # Las páginas en inglés no generan extracto (su contenido es
+      # HTML con includes), así que sin esto su og:description caía
+      # en la descripción del sitio, que está en español.
+      description: "IT Project Director. IT leadership, mission-critical systems, and data. Remote, Mexico and Latin America."
   - scope:
       path: ""
       type: projects
