@@ -1,7 +1,4 @@
 # Habilidades y conocimientos — Argenis Alain Gustavo Padilla Córdoba
-# Fuente: CV Maestro, 2026-12-01. Nada inventado.
-# Las etiquetas "home lab" y "proyecto personal" marcan lo que NO es
-# experiencia en producción empresarial.
 
 - grupo: Gestión y liderazgo
   items:
@@ -41,13 +38,13 @@
 
 - grupo: IA aplicada y gestión del conocimiento (home lab / personal)
   items:
-    - IA local e híbrida: Ollama, Gemini, DeepSeek (home lab)
+    - "IA local e híbrida: Ollama, Gemini, DeepSeek (home lab)"
     - Obsidian como fuente de verdad y grafo de conocimiento
     - Contenedores Podman rootless y PostgreSQL 18 (home lab)
 
 - grupo: Idiomas
   items:
-    - Inglés: comprensión lectora y escrita, sin conversación hablada, sin certificación
+    - "Inglés: comprensión lectora y escrita, sin conversación hablada, sin certificación"
 
 - grupo: Certificaciones
   items:

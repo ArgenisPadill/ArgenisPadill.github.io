@@ -11,6 +11,7 @@ metrics:
   - { value: "5", label: "Lecciones de A1 con vocabulario, frases, gramática y audio" }
   - { value: "20", label: "Palabras del diccionario inglés–español" }
   - { value: "$0", label: "Costo de hosting y servicios" }
+motif: "book"
 featured: true
 live_url: "https://learn-english-sine.web.app"
 repo_url: "https://github.com/ArgenisPadill/Learn-English"

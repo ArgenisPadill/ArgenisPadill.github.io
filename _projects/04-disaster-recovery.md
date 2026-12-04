@@ -7,8 +7,9 @@ role: "Jefe de Tecnologías de la Información"
 scale: "Infraestructura crítica estatal"
 tech: ["Active Directory", "Clonezilla", "Fortinet", "Cisco"]
 metrics:
-  - { value: "0", label: "Pérdida de datos en la recuperación, según el CV Maestro" }
+  - { value: "0", label: "Pérdida de datos en la recuperación" }
   - { value: "60", label: "Equipos afectados por el corte de fibra resuelto" }
+motif: "server"
 featured: true
 ---
 
@@ -43,7 +44,7 @@ equipos afectados.
 ## Resultados
 
 Servidor de Active Directory recuperado totalmente, con cero pérdida
-de datos según el CV Maestro, y servicio restablecido para los 60
+de datos, y servicio restablecido para los 60
 equipos afectados por el corte de fibra.
 
 ## Qué aprendí

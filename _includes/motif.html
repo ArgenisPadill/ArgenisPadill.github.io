@@ -1,0 +1,58 @@
+{% comment %}
+  Motivo SVG dibujado a mano para la banda de plano técnico de cada
+  caso. Trazo fino en currentColor (azul claro sobre el panel azul
+  marino); los nodos se rellenan con el color del panel vía CSS
+  (.band-motif .motif-node). Sin imágenes, sin degradados.
+  Claves: network, fingerprint, server, ledger-check, ledger-fan, book.
+{% endcomment %}
+{% case include.motif %}
+{% when "network" %}
+<svg class="band-motif" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <path d="M38 38 19 19M38 38l19-19M38 38 19 57M38 38l19 19"/>
+  <circle class="motif-node" cx="38" cy="38" r="6"/>
+  <circle class="motif-node" cx="16" cy="16" r="4.5"/>
+  <circle class="motif-node" cx="60" cy="16" r="4.5"/>
+  <circle class="motif-node" cx="16" cy="60" r="4.5"/>
+  <circle class="motif-node" cx="60" cy="60" r="4.5"/>
+</svg>
+{% when "fingerprint" %}
+<svg class="band-motif" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <path d="M28 58a10 10 0 0 1 20 0"/>
+  <path d="M20 58a18 18 0 0 1 36 0"/>
+  <path d="M12 58a26 26 0 0 1 52 0"/>
+  <circle class="motif-node" cx="38" cy="58" r="3"/>
+</svg>
+{% when "server" %}
+<svg class="band-motif" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <rect x="20" y="10" width="36" height="56" rx="3"/>
+  <path d="M20 28h36M20 46h36"/>
+  <circle class="motif-node" cx="26" cy="19" r="2"/>
+  <path d="M33 19h17"/>
+  <circle class="motif-node" cx="26" cy="37" r="2"/>
+  <path d="M33 37h17"/>
+  <circle class="motif-node" cx="26" cy="55" r="2"/>
+  <path d="M33 55h17"/>
+</svg>
+{% when "ledger-check" %}
+<svg class="band-motif" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="18" y="38" width="10" height="26"/>
+  <rect x="33" y="28" width="10" height="36"/>
+  <rect x="48" y="44" width="10" height="20"/>
+  <path d="M12 64h52"/>
+  <path d="M56 12l4 5 8-9"/>
+</svg>
+{% when "ledger-fan" %}
+<svg class="band-motif" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M22 12v14M38 12v14M54 12v14"/>
+  <path d="M17 21l5 5 5-5M33 21l5 5 5-5M49 21l5 5 5-5"/>
+  <rect x="16" y="34" width="12" height="30"/>
+  <rect x="32" y="34" width="12" height="30"/>
+  <rect x="48" y="34" width="12" height="30"/>
+</svg>
+{% when "book" %}
+<svg class="band-motif" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M38 22C32 16 22 16 14 18v36c8-2 18-1 24 4 6-5 16-6 24-4V18c-8-2-18-1-24 4z"/>
+  <path d="M38 22v36"/>
+  <path d="M20 28h12M20 36h12M44 28h12M44 36h12"/>
+</svg>
+{% endcase %}

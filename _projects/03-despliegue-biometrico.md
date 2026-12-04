@@ -9,6 +9,7 @@ tech: ["Biometría", "RENAPO", "LAN/VLAN", "Cableado estructurado"]
 metrics:
   - { value: "9 → 83+", label: "Estaciones biométricas en operación" }
   - { value: "83", label: "Estaciones biométricas adquiridas" }
+motif: "fingerprint"
 featured: true
 ---
 

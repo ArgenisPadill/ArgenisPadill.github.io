@@ -24,4 +24,4 @@ permalink: /contacto/
 Descarga mi CV completo en PDF (4 páginas, contenido aprobado, con
 Learn English como proyecto personal):
 
-[Descargar CV en PDF]({{ "/assets/files/cv.pdf" | relative_url }})
+[Descargar CV en PDF]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-primary}

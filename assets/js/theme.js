@@ -2,7 +2,12 @@
 // El tema inicial ya lo fijó el script en línea del <head> (antes del
 // primer pintado) para evitar el destello: preferencia guardada en
 // localStorage, y si no hay ninguna, prefers-color-scheme del sistema.
-// Este archivo solo conecta el botón del header.
+//
+// Al cambiar, el tema nuevo se revela con un barrido circular que se
+// expande desde el botón (View Transitions API), como si se prendiera
+// o apagara la luz de la página. Sin soporte en el navegador, cae al
+// fundido de siempre. Con "reducir movimiento" activado, el cambio
+// es instantáneo, sin animación.
 (function () {
   "use strict";
 
@@ -25,17 +30,101 @@
     button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
   }
 
-  button.addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
+  function saveTheme(theme) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      window.localStorage.setItem(STORAGE_KEY, theme);
     } catch (e) {
       // Navegación privada o almacenamiento bloqueado: el cambio
       // sigue funcionando en esta visita, solo no se guarda.
     }
+  }
+
+  function reducedMotion() {
+    return (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function applyTheme(next) {
+    root.setAttribute("data-theme", next);
+    saveTheme(next);
     syncButton();
-  });
+  }
+
+  function switchTheme(event) {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+
+    // Sin View Transitions, sin botón medible o con movimiento
+    // reducido: cambio directo. El fundido CSS de 0.3 s hace el
+    // resto, o nada si se pidió reducir el movimiento.
+    if (
+      !document.startViewTransition ||
+      reducedMotion() ||
+      !event ||
+      !event.currentTarget ||
+      !event.currentTarget.getBoundingClientRect
+    ) {
+      applyTheme(next);
+      return;
+    }
+
+    // Barrido circular desde el centro del botón: el radio final
+    // cubre toda la pantalla desde ese punto.
+    var rect = event.currentTarget.getBoundingClientRect();
+    var x = rect.left + rect.width / 2;
+    var y = rect.top + rect.height / 2;
+    var endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    // Sin transiciones de color durante el barrido: el fundido CSS
+    // pelearía con la instantánea de la transición de vista.
+    root.classList.add("vt-wipe");
+    var transition;
+    try {
+      transition = document.startViewTransition(function () {
+        applyTheme(next);
+      });
+    } catch (e) {
+      root.classList.remove("vt-wipe");
+      applyTheme(next);
+      return;
+    }
+
+    transition.ready.then(function () {
+      try {
+        root.animate(
+          {
+            clipPath: [
+              "circle(0px at " + x + "px " + y + "px)",
+              "circle(" + endRadius + "px at " + x + "px " + y + "px)"
+            ]
+          },
+          {
+            duration: 500,
+            easing: "ease-out",
+            pseudoElement: "::view-transition-new(root)"
+          }
+        );
+      } catch (e) {
+        // Si la animación del recorte no corre, el tema nuevo ya
+        // quedó aplicado: se ve el cambio sin barrido.
+      }
+    });
+
+    transition.finished.then(
+      function () {
+        root.classList.remove("vt-wipe");
+      },
+      function () {
+        root.classList.remove("vt-wipe");
+      }
+    );
+  }
+
+  button.addEventListener("click", switchTheme);
 
   syncButton();
 })();

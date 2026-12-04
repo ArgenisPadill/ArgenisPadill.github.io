@@ -10,6 +10,7 @@ metrics:
   - { value: "~50,000", label: "Pagos quincenales procesados y validados" }
   - { value: "16", label: "Nóminas: 8 estatales y 8 federales" }
   - { value: "$3M", label: "MXN mensuales de ISR validados, aproximadamente" }
+motif: "ledger-fan"
 featured: true
 ---
 

@@ -10,6 +10,7 @@ metrics:
   - { value: "2,500", label: "Pagos quincenales conciliados" }
   - { value: "$2M", label: "MXN de ISR recaudado al año, aproximadamente" }
   - { value: "$22.4M", label: "MXN de ISR recaudado en total acumulado" }
+motif: "ledger-check"
 featured: true
 ---
 

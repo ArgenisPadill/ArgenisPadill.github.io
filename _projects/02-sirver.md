@@ -10,6 +10,7 @@ metrics:
   - { value: "~150,000", label: "CURP validadas" }
   - { value: "212", label: "Oficialías alcanzadas" }
   - { value: "5", label: "Personas en el equipo de informática" }
+motif: "network"
 featured: true
 ---
 

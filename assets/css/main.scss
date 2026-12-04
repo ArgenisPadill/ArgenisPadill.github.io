@@ -4,60 +4,90 @@
 @import "minima";
 
 /* ============================================================
-   Portafolio — Rediseño B "Clara corporativa" con modo oscuro
-   Paleta de Sine: azul #1B6B7A, carbón #0F3D47, naranja de acción.
-   Claro por defecto; el switch del header cambia a oscuro y la
-   preferencia se guarda en localStorage (ver assets/js/theme.js).
+   Portafolio — Dirección visual A "Azul marino + dorado"
+   (4 dic 2026, decisión de Argenis)
+   Venderlo a él: confianza, autoridad y resultados. El comprador
+   (reclutador o directivo) tiene que sentirlo en 3 segundos.
+
+   Regla 60-30-10 como PROPORCIÓN, no como colores fijos:
+   - 60% base: fondo y superficies grandes.
+   - 30% secundario: azul marino, en encabezados, paneles y
+     superficies que acompañan. No compite con el acento.
+   - 10% acento: dorado, SOLO en lo que vende: las métricas y el
+     CTA principal. Las tarjetas blancas son neutras, no cuentan.
+
+   El elemento memorable es la banda de plano técnico: panel azul
+   marino sólido con rejilla fina de plano y un motivo SVG dibujado
+   a mano por caso. Nada de degradados, nada de imágenes de IA.
+   La transición claro/oscuro es un barrido circular desde el botón
+   (View Transitions API); sin soporte, fundido; con movimiento
+   reducido, cambio instantáneo (ver assets/js/theme.js).
    Sin dependencias externas, solo CSS propio sobre minima.
    ============================================================ */
 
 :root,
 [data-theme="light"] {
-  --bg: #ffffff;
-  --bg-soft: #f2f6f7;
+  --bg: #f8fafc;
+  --bg-soft: #eef2f7;
   --surface: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.88);
-  --text: #22333a;
-  --heading: #0f3d47;
-  --muted: #5c6f75;
-  --accent: #1b6b7a;
-  --accent-strong: #12525f;
-  --accent-soft: #e2eff1;
-  --action: #c2410c;
-  --action-hover: #9a3412;
-  --action-bright: #e86a1c;
-  --border: #dce6e8;
-  --shadow: rgba(15, 61, 71, 0.12);
-  --band-1: #0f3d47;
-  --band-2: #1b6b7a;
-  --band-3: #2a8a9b;
-  --chip-bg: #eef4f5;
-  --chip-text: #14424d;
-  --code-bg: #f2f6f7;
+  --surface-glass: rgba(248, 250, 252, 0.9);
+  --text: #1e293b;
+  --heading: #0f172a;
+  --muted: #475569;
+  --navy: #1e3a8a;
+  --navy-strong: #172e6e;
+  --accent: #1e3a8a;
+  --accent-strong: #172e6e;
+  --accent-soft: #e2e8f0;
+  --gold: #b45309;
+  --gold-strong: #92400e;
+  --gold-panel: #f59e0b;
+  --action: #b45309;
+  --action-hover: #92400e;
+  --action-text: #ffffff;
+  --border: #cbd5e1;
+  --shadow: rgba(15, 23, 42, 0.1);
+  --panel: #0f172a;
+  --panel-grid: rgba(147, 197, 253, 0.16);
+  --panel-line: rgba(147, 197, 253, 0.45);
+  --panel-text: #ffffff;
+  --panel-muted: rgba(255, 255, 255, 0.78);
+  --motif: #93c5fd;
+  --chip-bg: #eef2f7;
+  --chip-text: #1e3a8a;
+  --code-bg: #eef2f7;
 }
 
 [data-theme="dark"] {
-  --bg: #0b1e24;
-  --bg-soft: #0f2a32;
-  --surface: #122e37;
-  --surface-glass: rgba(11, 30, 36, 0.88);
-  --text: #e6eff1;
+  --bg: #0f172a;
+  --bg-soft: #16233a;
+  --surface: #1e293b;
+  --surface-glass: rgba(15, 23, 42, 0.88);
+  --text: #f1f5f9;
   --heading: #ffffff;
-  --muted: #a9bec4;
-  --accent: #63bcc9;
-  --accent-strong: #8ed0da;
-  --accent-soft: rgba(99, 188, 201, 0.16);
-  --action: #f08a3c;
-  --action-hover: #ffab6b;
-  --action-bright: #e86a1c;
-  --border: #25474f;
+  --muted: #94a3b8;
+  --navy: #60a5fa;
+  --navy-strong: #93c5fd;
+  --accent: #60a5fa;
+  --accent-strong: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --gold: #f59e0b;
+  --gold-strong: #d97706;
+  --gold-panel: #fbbf24;
+  --action: #f59e0b;
+  --action-hover: #fbbf24;
+  --action-text: #0f172a;
+  --border: #334155;
   --shadow: rgba(0, 0, 0, 0.45);
-  --band-1: #0a2e38;
-  --band-2: #1b6b7a;
-  --band-3: #2f9db0;
-  --chip-bg: rgba(99, 188, 201, 0.14);
-  --chip-text: #cfeef3;
-  --code-bg: #0f2a32;
+  --panel: #1e3a8a;
+  --panel-grid: rgba(255, 255, 255, 0.1);
+  --panel-line: rgba(147, 197, 253, 0.55);
+  --panel-text: #ffffff;
+  --panel-muted: rgba(255, 255, 255, 0.82);
+  --motif: #bfdbfe;
+  --chip-bg: rgba(96, 165, 250, 0.14);
+  --chip-text: #bfdbfe;
+  --code-bg: #1e293b;
 }
 
 /* ---------- Base (gana a minima: estas reglas van después) ---------- */
@@ -82,7 +112,8 @@ h1 {
   font-size: 2.4rem;
   line-height: 1.15;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
 }
 
 h2 {
@@ -107,13 +138,46 @@ a:focus-visible {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--action);
+  outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
 
 ::selection {
   background: var(--accent);
   color: #ffffff;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Ancho de contenido: minima limita el wrapper a 800 px y en un
+   monitor ancho la página queda como una columna estrecha con
+   márgenes vacíos enormes. En escritorio se ensancha a ~1160 px
+   (1200 px en pantallas muy anchas), sin ir de borde a borde. */
+.wrapper {
+  max-width: 1160px;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Barrido circular del cambio de tema (View Transitions API):
+   las instantáneas no se animan; el JS anima el recorte del
+   círculo sobre la instantánea nueva. Sin el JS no hace nada. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Durante el barrido, el fundido CSS de colores se apaga para que
+   no pelee con la instantánea de la transición de vista. */
+html.vt-wipe *,
+html.vt-wipe *::before,
+html.vt-wipe *::after {
+  transition: none !important;
 }
 
 /* ---------- Header fijo con cristal ---------- */
@@ -143,6 +207,7 @@ button:focus-visible {
   font-weight: 750;
   color: var(--heading);
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .site-title:hover {
@@ -152,11 +217,15 @@ button:focus-visible {
 
 .site-nav {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 .site-nav a {
   color: var(--text);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .site-nav a:hover {
@@ -177,6 +246,7 @@ button:focus-visible {
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
+  flex-shrink: 0;
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
 }
 
@@ -214,6 +284,7 @@ button:focus-visible {
 
 /* ---------- Botones ---------- */
 
+/* El botón principal es dorado: es el 10% de acento, lo que vende. */
 .btn {
   display: inline-block;
   padding: 0.7rem 1.4rem;
@@ -231,21 +302,13 @@ button:focus-visible {
 
 .btn-primary {
   background-color: var(--action);
-  color: #ffffff;
+  color: var(--action-text);
   box-shadow: 0 4px 14px var(--shadow);
 }
 
 .btn-primary:hover {
   background-color: var(--action-hover);
-  color: #ffffff;
-}
-
-[data-theme="dark"] .btn-primary {
-  color: #1a1208;
-}
-
-[data-theme="dark"] .btn-primary:hover {
-  color: #1a1208;
+  color: var(--action-text);
 }
 
 .btn-secondary {
@@ -261,11 +324,13 @@ button:focus-visible {
 
 /* ---------- Hero ---------- */
 
+/* Fondo sólido, sin degradado: todo el texto queda dentro del área
+   tintada, en escritorio y en móvil. */
 .hero {
-  padding: 2.5rem 0 1.5rem;
+  padding: 2.5rem 1.5rem 1.5rem;
   border-bottom: 1px solid var(--border);
   margin-bottom: 2rem;
-  background: linear-gradient(180deg, var(--accent-soft) 0%, transparent 70%);
+  background: var(--bg-soft);
   border-radius: 0 0 16px 16px;
 }
 
@@ -288,7 +353,7 @@ button:focus-visible {
 
 .hero-text {
   flex: 1 1 22rem;
-  min-width: 16rem;
+  min-width: 0;
 }
 
 .hero h1 {
@@ -316,6 +381,8 @@ button:focus-visible {
 
 /* ---------- Métricas (tarjetas bento) ---------- */
 
+/* Los números son dorados: es el 10% de acento, lo que vende.
+   Cifras tabulares, como en una ficha técnica. */
 .metrics {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -343,7 +410,8 @@ button:focus-visible {
   display: block;
   font-size: 1.9rem;
   line-height: 1.1;
-  color: var(--accent);
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
 }
 
 .metric span {
@@ -354,6 +422,22 @@ button:focus-visible {
 }
 
 /* ---------- Tarjetas de estudios de caso ---------- */
+
+/* Contenedor de tarjetas: 1 columna en móvil, 2 en escritorio
+   (ver la sección Responsive). */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.other-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
 
 .project-card {
   background: var(--surface);
@@ -370,22 +454,80 @@ button:focus-visible {
   box-shadow: 0 12px 28px var(--shadow);
 }
 
-.card-band {
-  background: linear-gradient(135deg, var(--band-1) 0%, var(--band-2) 55%, var(--band-3) 100%);
-  color: #ffffff;
+/* Banda de plano técnico: panel azul marino SÓLIDO, rejilla fina de
+   plano (líneas de 1 px, no un degradado) y motivo SVG dibujado a
+   mano por caso. La métrica grande va en dorado; la ficha técnica
+   (organización, periodo, escala) va separada por reglas finas,
+   no por puntos intermedios. */
+.card-band,
+.project-hero-band {
+  background-color: var(--panel);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 27px, var(--panel-grid) 27px 28px),
+    repeating-linear-gradient(90deg, transparent 0 27px, var(--panel-grid) 27px 28px);
+  color: var(--panel-text);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   padding: 1.1rem 1.25rem;
+  border-bottom: 2px solid var(--panel-line);
 }
 
-.card-band .band-metric strong {
+.band-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.band-metric strong {
   display: block;
   font-size: 2rem;
   line-height: 1;
   font-weight: 800;
+  color: var(--gold-panel);
+  font-variant-numeric: tabular-nums;
 }
 
-.card-band .band-metric span {
+.band-metric span {
+  display: block;
+  margin-top: 0.3rem;
   font-size: 0.9rem;
-  opacity: 0.92;
+  color: var(--panel-muted);
+}
+
+.band-datasheet {
+  margin: 0.55rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.85rem;
+  color: var(--panel-muted);
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.band-datasheet span + span {
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  margin-left: 0.6rem;
+  padding-left: 0.6rem;
+}
+
+/* Motivo SVG del caso: trazo fino azul claro sobre el panel.
+   Los nodos se rellenan con el color del panel para que las líneas
+   no los crucen. */
+.band-motif {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  color: var(--motif);
+}
+
+.band-motif svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.band-motif .motif-node {
+  fill: var(--panel);
 }
 
 .card-body {
@@ -412,6 +554,8 @@ button:focus-visible {
   margin-bottom: 0.5rem;
 }
 
+/* Las píldoras muestran las demás métricas; la principal ya está
+   en la banda y no se repite aquí. */
 .metric-chips {
   list-style: none;
   margin: 0.75rem 0 0;
@@ -524,7 +668,7 @@ button:focus-visible {
   width: 0.9rem;
   height: 0.9rem;
   border-radius: 50%;
-  background: var(--action-bright);
+  background: var(--gold);
   border: 3px solid var(--bg);
   box-shadow: 0 0 0 2px var(--accent);
 }
@@ -568,9 +712,14 @@ button:focus-visible {
   margin-top: 0;
 }
 
+/* La tarjeta de contacto es el panel de plano técnico grande:
+   azul marino sólido con rejilla, texto blanco y el CTA dorado. */
 .cta-card {
-  background: linear-gradient(135deg, var(--band-1) 0%, var(--band-2) 60%, var(--band-3) 100%);
-  color: #ffffff;
+  background-color: var(--panel);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 27px, var(--panel-grid) 27px 28px),
+    repeating-linear-gradient(90deg, transparent 0 27px, var(--panel-grid) 27px 28px);
+  color: var(--panel-text);
   border-radius: 16px;
   padding: 1.75rem;
   margin: 1.5rem 0;
@@ -581,11 +730,11 @@ button:focus-visible {
 .cta-card h2,
 .cta-card p,
 .cta-card li {
-  color: #ffffff;
+  color: var(--panel-text);
 }
 
 .cta-card a {
-  color: #ffffff;
+  color: var(--panel-text);
   font-weight: 700;
   text-decoration: underline;
 }
@@ -597,23 +746,17 @@ button:focus-visible {
 /* ---------- Página de caso: banda superior ---------- */
 
 .project-hero-band {
-  background: linear-gradient(135deg, var(--band-1) 0%, var(--band-2) 55%, var(--band-3) 100%);
-  color: #ffffff;
   border-radius: 14px;
   padding: 1.25rem 1.5rem;
   margin-bottom: 1.25rem;
 }
 
 .project-hero-band .band-metric strong {
-  display: block;
   font-size: 2.2rem;
-  line-height: 1;
-  font-weight: 800;
 }
 
 .project-hero-band .band-metric span {
   font-size: 0.95rem;
-  opacity: 0.92;
 }
 
 .project-meta {
@@ -644,6 +787,96 @@ button:focus-visible {
 
 /* ---------- Responsive ---------- */
 
+/* Escritorio: hero con avatar y texto lado a lado y contenido más ancho. */
+@media (min-width: 1000px) {
+  .hero-top {
+    flex-wrap: nowrap;
+    gap: 2.5rem;
+  }
+
+  .hero-avatar {
+    width: 180px;
+    height: 180px;
+    flex-basis: 180px;
+  }
+
+  .hero h1 {
+    font-size: 2.7rem;
+  }
+}
+
+/* Encabezado en una sola fila (título, navegación y switch) desde
+   que cabe sin apretar; por debajo el flex-wrap lo baja con gracia. */
+@media (min-width: 900px) {
+  .site-header-inner {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Pantallas muy anchas: un poco más de aire, sin pasarse. */
+@media (min-width: 1400px) {
+  .wrapper {
+    max-width: 1200px;
+  }
+}
+
+/* Casos y otros proyectos en 2 columnas; las tarjetas de una misma
+   fila quedan a la misma altura y el enlace final se alinea abajo. */
+@media (min-width: 900px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .other-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-card {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .project-card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card .card-body > p:last-child {
+    margin-top: auto;
+  }
+
+  .other-card {
+    margin-bottom: 0;
+  }
+}
+
+/* Habilidades en 3 columnas solo cuando hay espacio de sobra. */
+@media (min-width: 1100px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* El encabezado ya va justo a 1024 px (título + 5 enlaces + switch):
+   por debajo de 1100 px se aprietan los huecos para que no se parta
+   en dos filas ni se recorte. */
+@media (max-width: 1100px) {
+  .site-nav {
+    gap: 0.75rem;
+  }
+
+  .site-title {
+    font-size: 1rem;
+  }
+
+  .site-header-inner {
+    gap: 0.75rem;
+  }
+}
+
 @media (max-width: 800px) {
   .metrics {
     grid-template-columns: repeat(2, 1fr);
@@ -665,8 +898,19 @@ button:focus-visible {
 }
 
 @media (max-width: 480px) {
+  .wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .metrics {
     grid-template-columns: 1fr;
+  }
+
+  .band-motif {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
   }
 
   .site-nav {
@@ -688,5 +932,9 @@ button:focus-visible {
   *::before,
   *::after {
     transition: none !important;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 0s;
   }
 }

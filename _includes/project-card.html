@@ -1,19 +1,23 @@
 <article class="project-card">
   {% if include.project.metrics %}
   <div class="card-band">
-    <span class="band-metric"><strong>{{ include.project.metrics[0].value }}</strong><span>{{ include.project.metrics[0].label }}</span></span>
+    <div class="band-main">
+      <span class="band-metric"><strong>{{ include.project.metrics[0].value }}</strong><span>{{ include.project.metrics[0].label }}</span></span>
+      <p class="band-datasheet">
+        <span>{{ include.project.org }}</span>
+        <span>{{ include.project.year }}</span>
+        <span>{{ include.project.scale }}</span>
+      </p>
+    </div>
+    {% include motif.html motif=include.project.motif %}
   </div>
   {% endif %}
   <div class="card-body">
     <h3><a href="{{ include.project.url | relative_url }}">{{ include.project.title }}</a></h3>
-    <p class="meta">
-      {{ include.project.org }} · {{ include.project.year }}
-      {% if include.project.role %} · {{ include.project.role }}{% endif %}
-    </p>
     <p>{{ include.project.excerpt | strip_html | truncate: 220 }}</p>
-    {% if include.project.metrics %}
+    {% if include.project.metrics.size > 1 %}
     <ul class="metric-chips">
-      {% for metric in include.project.metrics %}
+      {% for metric in include.project.metrics offset:1 %}
       <li><strong>{{ metric.value }}</strong>{{ metric.label }}</li>
       {% endfor %}
     </ul>
