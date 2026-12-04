@@ -27,3 +27,5 @@ Descarga mi CV completo en PDF (4 páginas, contenido aprobado, con
 Learn English como proyecto personal):
 
 [Descargar CV en PDF]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-primary}
+
+También disponible en inglés: [Download CV in PDF (English)]({{ "/assets/files/cv-en.pdf" | relative_url }})

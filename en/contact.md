@@ -26,6 +26,6 @@ Do you have a vacancy or a project in mind? Write to me.
 Download my full CV in PDF (4 pages, approved content, with
 Learn English as a personal project):
 
-[Download CV in PDF]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-primary}
+[Download CV in PDF]({{ "/assets/files/cv-en.pdf" | relative_url }}){: .btn .btn-primary}
 
-The CV is currently available in Spanish only.
+Also available in Spanish: [Descargar CV en PDF (Español)]({{ "/assets/files/cv.pdf" | relative_url }})
