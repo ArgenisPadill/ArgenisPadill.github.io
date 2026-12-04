@@ -1,4 +1,4 @@
-<article class="project-card">
+<article class="project-card{% if include.featured %} project-card--featured{% endif %}">
   {% if include.project.metrics %}
   <div class="card-band">
     <div class="band-main">

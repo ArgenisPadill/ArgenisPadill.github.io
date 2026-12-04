@@ -10,7 +10,7 @@ lang_ref: /
     <img class="hero-avatar" src="{{ "/assets/images/profile.jpg" | relative_url }}" alt="Photo of Argenis Alain Gustavo Padilla Córdoba" width="160" height="160">
     <div class="hero-text">
       <h1>Argenis Alain Gustavo Padilla Córdoba</h1>
-      <p class="pitch">IT Project Director. I lead teams and mission-critical
+      <p class="pitch"><span class="pitch-highlight">IT Project Director</span>. I lead teams and mission-critical
       systems, from design to operations, with measurable results.</p>
       <p class="hero-meta">Xalapa, Veracruz, Mexico · Remote, Mexico and Latin America ·
       Full-time · Immediate start</p>
@@ -21,6 +21,7 @@ lang_ref: /
     </div>
   </div>
 
+  <p class="eyebrow">BY THE NUMBERS</p>
   <ul class="metrics">
     <li class="metric"><strong>12+ years</strong><span>Of formal IT experience, since February 2014</span></li>
     <li class="metric"><strong>212</strong><span>Civil registry offices in the statewide network I led at the Civil Registry</span></li>
@@ -28,6 +29,8 @@ lang_ref: /
     <li class="metric"><strong>9 → 83+</strong><span>Biometric stations in operation</span></li>
   </ul>
 </div>
+
+<p class="eyebrow">METHOD</p>
 
 ## How I work
 
@@ -40,6 +43,8 @@ and, once delivered, they came together to complete the main task.
 
 This portfolio does not repeat my CV: it proves it. Each case study
 shows the problem, what I did, the decisions I made and the results.
+
+<p class="eyebrow">SKILLS</p>
 
 ## Skills at a glance
 
@@ -57,4 +62,4 @@ shows the problem, what I did, the decisions I made and the results.
 {% endfor %}
 </div>
 
-<p><a href="{{ "/en/about/" | relative_url }}">More about me →</a></p>
+<p><a class="btn btn-secondary btn-small" href="{{ "/en/about/" | relative_url }}">More about me →</a></p>

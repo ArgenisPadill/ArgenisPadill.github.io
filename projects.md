@@ -16,7 +16,7 @@ en la [línea de experiencia]({{ "/experiencia/" | relative_url }}).
 {% assign ordered = site.projects | sort: "date" | reverse %}
 <div class="projects-grid">
 {% for project in ordered %}
-  {% include project-card.html project=project %}
+  {% include project-card.html project=project featured=forloop.first %}
 {% endfor %}
 </div>
 

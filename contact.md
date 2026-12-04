@@ -24,12 +24,12 @@ lang_ref: /en/contact/
 
 </div>
 
-## CV en PDF
-
-Descarga mi CV completo en PDF (4 páginas, contenido aprobado, con
-Learn English como proyecto personal):
-
-<div class="cv-buttons">
-  <a class="btn btn-primary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV (Español)</a>
-  <a class="btn btn-secondary" href="{{ "/assets/files/cv-en.pdf" | relative_url }}">Download CV (English)</a>
+<div class="cv-card">
+  <h2>CV en PDF</h2>
+  <p>Descarga mi CV completo en PDF (4 páginas, contenido aprobado, con
+  Learn English como proyecto personal):</p>
+  <div class="cv-buttons">
+    <a class="btn btn-primary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV (Español)</a>
+    <a class="btn btn-secondary" href="{{ "/assets/files/cv-en.pdf" | relative_url }}">Download CV (English)</a>
+  </div>
 </div>
