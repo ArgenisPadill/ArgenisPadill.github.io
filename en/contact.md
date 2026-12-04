@@ -12,6 +12,9 @@ lang_ref: /contacto/
 
 Do you have a vacancy or a project in mind? Write to me.
 
+[Email me](mailto:argenispadill@proton.me){: .btn .btn-primary}
+[LinkedIn](https://mx.linkedin.com/in/argenispadill){: .btn .btn-panel}
+
 - **Email:** [argenispadill@proton.me](mailto:argenispadill@proton.me)
 - **LinkedIn:** [mx.linkedin.com/in/argenispadill](https://mx.linkedin.com/in/argenispadill)
 - **GitHub:** [github.com/ArgenisPadill](https://github.com/ArgenisPadill)
@@ -26,6 +29,7 @@ Do you have a vacancy or a project in mind? Write to me.
 Download my full CV in PDF (4 pages, approved content, with
 Learn English as a personal project):
 
-[Download CV in PDF]({{ "/assets/files/cv-en.pdf" | relative_url }}){: .btn .btn-primary}
-
-Also available in Spanish: [Descargar CV en PDF (Español)]({{ "/assets/files/cv.pdf" | relative_url }})
+<div class="cv-buttons">
+  <a class="btn btn-primary" href="{{ "/assets/files/cv-en.pdf" | relative_url }}">Download CV (English)</a>
+  <a class="btn btn-secondary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV (Español)</a>
+</div>

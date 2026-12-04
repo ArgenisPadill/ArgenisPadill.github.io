@@ -40,6 +40,30 @@ defaults:
       type: projects_en
     values:
       layout: project
+  # Imagen para la vista previa al compartir (Open Graph / Twitter):
+  # jekyll-seo-tag la toma de `image` y emite og:image + la tarjeta
+  # grande (summary_large_image). Una por idioma: la de español dice
+  # el puesto en español y la de inglés en inglés. Sin `image` no
+  # habría vista previa. El orden importa: si varios valores
+  # coinciden, gana el más específico (tipo de colección) o el último.
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/og-image.png
+  - scope:
+      path: "en"
+    values:
+      image: /assets/images/og-image-en.png
+  - scope:
+      path: ""
+      type: projects
+    values:
+      image: /assets/images/og-image.png
+  - scope:
+      path: ""
+      type: projects_en
+    values:
+      image: /assets/images/og-image-en.png
 
 exclude:
   - Gemfile

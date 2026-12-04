@@ -137,3 +137,40 @@
 
   syncButton();
 })();
+
+// Botón "volver arriba": aparece al bajar de la página y sube con
+// desplazamiento suave; con "reducir movimiento" activado, el salto
+// es instantáneo. No depende del interruptor de tema.
+(function () {
+  "use strict";
+
+  var button = document.getElementById("back-to-top");
+  if (!button) {
+    return;
+  }
+
+  function reducedMotion() {
+    return (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function onScroll() {
+    if (window.scrollY > 600) {
+      button.classList.add("visible");
+    } else {
+      button.classList.remove("visible");
+    }
+  }
+
+  button.addEventListener("click", function () {
+    window.scrollTo({
+      top: 0,
+      behavior: reducedMotion() ? "auto" : "smooth"
+    });
+  });
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();

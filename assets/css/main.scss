@@ -107,20 +107,29 @@ h1, h2, h3, h4 {
 }
 
 h1 {
-  font-size: 2.4rem;
-  line-height: 1.15;
+  font-size: clamp(2.05rem, 4.5vw, 2.85rem);
+  line-height: 1.08;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   overflow-wrap: break-word;
 }
 
 h2 {
-  font-size: 1.7rem;
-  font-weight: 750;
+  font-size: 1.8rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 800;
   margin-top: 2.5rem;
   padding-bottom: 0.4rem;
   border-bottom: 3px solid var(--accent);
   display: inline-block;
+}
+
+h3 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 750;
 }
 
 a {
@@ -400,6 +409,36 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 .btn-secondary:hover {
   background: var(--accent-soft);
   color: var(--accent-strong);
+}
+
+/* Botón secundario sobre panel azul marino (tarjeta de contacto):
+   el borde azul marino no se vería sobre el panel, así que va en
+   blanco. Solo se usa dentro de .cta-card. */
+.cta-card .btn-panel {
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  background: transparent;
+  text-decoration: none;
+}
+
+.cta-card .btn-panel:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Dos botones de CV lado a lado; en móvil se apilan (ver la media
+   query de 480 px al final). */
+.cv-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.cv-buttons .btn {
+  flex: 1 1 12rem;
+  text-align: center;
 }
 
 /* ---------- Hero ---------- */
@@ -853,6 +892,29 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
   border-radius: 0 8px 8px 0;
 }
 
+/* Navegación al final de cada estudio de caso: el siguiente caso
+   (o todos los proyectos, en el último) + enlace a todos. */
+.case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.case-nav-next {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.case-nav-all {
+  color: var(--muted);
+  font-weight: 600;
+}
+
 /* ---------- Pie ---------- */
 
 .site-footer {
@@ -863,6 +925,41 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 
 .site-footer p {
   color: var(--muted);
+}
+
+/* Botón "volver arriba": fijo abajo a la derecha, aparece al bajar
+   (lo muestra el JS con .visible). z-index 40, por debajo del
+   encabezado fijo (50), y nunca tapa el encabezado: va abajo. */
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--heading);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* ---------- Responsive ---------- */
@@ -892,7 +989,7 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
   }
 
   .hero h1 {
-    font-size: 2.7rem;
+    font-size: 3rem;
   }
 }
 
@@ -1020,6 +1117,11 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     padding-bottom: 0.35rem;
+    /* Pista visual de que el menú continúa: el borde derecho se
+       desvanece. "Contacto" sigue estando ahí: se llega
+       desplazando la fila, que es desplazable por diseño. */
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 85%, transparent 100%);
   }
 
   .site-nav::-webkit-scrollbar {
@@ -1035,6 +1137,16 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 
   .metrics {
     grid-template-columns: 1fr;
+  }
+
+  /* Los dos botones de CV se apilan en vertical. */
+  .cv-buttons {
+    flex-direction: column;
+  }
+
+  .cv-buttons .btn {
+    flex: none;
+    width: 100%;
   }
 
   .band-motif {
