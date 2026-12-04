@@ -226,6 +226,14 @@ html.vt-wipe *::after {
   text-decoration: none;
 }
 
+/* Minima pinta .site-title:visited con un gris fijo (#424242), con
+   mayor especificidad que la regla propia: en modo oscuro el título
+   quedaba tenue sobre el azul marino. Visitado o no, el título sigue
+   siempre la variable del tema. */
+.site-title:visited {
+  color: var(--heading);
+}
+
 .site-nav {
   margin-left: auto;
   display: flex;
@@ -253,6 +261,12 @@ html.vt-wipe *::after {
 
 .site-nav a:hover {
   color: var(--accent);
+}
+
+/* Igual que el título: el estado visitado de Minima no debe cambiar
+   el color de los enlaces del menú; siguen la variable del tema. */
+.site-nav a:visited {
+  color: var(--text);
 }
 
 /* ---------- Interruptor claro / oscuro ---------- */
@@ -340,6 +354,12 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
   color: var(--accent);
   text-decoration: none;
   transform: translateY(-1px);
+}
+
+/* El botón ES/EN también es un enlace: su estado visitado sigue la
+   variable del tema, como el resto del encabezado. */
+.lang-toggle:visited {
+  color: var(--heading);
 }
 
 /* ---------- Botones ---------- */
