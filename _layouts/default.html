@@ -17,6 +17,15 @@
       }
     })();
   </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MZQ6MXT3LG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-MZQ6MXT3LG');
+  </script>
   {% seo %}
   {% if page.lang_ref %}
   <link rel="alternate" hreflang="{{ page.lang | default: 'es' }}" href="{{ page.url | absolute_url }}">
