@@ -20,10 +20,10 @@ else — my full story, role by role — is on the
 {% endfor %}
 </div>
 
-## Other projects
+## Other project
 
-These two are not delivery case studies. They are listed separately,
-with their label, because they show what I learn and build.
+This one is not a delivery case study. It is listed separately,
+with its label, because it shows what I learn and build.
 
 <div class="other-grid" markdown="1">
 
@@ -38,21 +38,6 @@ Gemini, DeepSeek) and Obsidian as source of truth. Public repo:
 
 **Personal home lab, not enterprise production: no SLA, no team,
 no client.**
-
-</div>
-
-<div class="other-card" markdown="1">
-
-### Xalapa Events — Academic project (no-code)
-
-Public app for events and digital passes in Softr (no-code): 6
-events, a reservation form, a reservations table with an
-auto-numbered folio and access control Current / Used, and a digital
-pass by email with Gmail. Live:
-[cecil3108.softr.app](https://cecil3108.softr.app/).
-
-**Academic project, with fictional events, no payment, no client
-and no production.**
 
 </div>
 
