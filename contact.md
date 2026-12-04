@@ -21,7 +21,7 @@ permalink: /contacto/
 
 ## CV en PDF
 
-El CV en PDF para descargar está pendiente de aprobación: el archivo
-se añade a este sitio cuando Argenis apruebe el CV exacto que se
-ofrece. Mientras tanto, los estudios de caso de este portafolio
-muestran el trabajo detrás de cada logro del CV.
+Descarga mi CV completo en PDF (4 páginas, contenido aprobado, con
+Learn English como proyecto personal):
+
+[Descargar CV en PDF]({{ "/assets/files/cv.pdf" | relative_url }})
