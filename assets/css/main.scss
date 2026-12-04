@@ -459,6 +459,18 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
   color: var(--action-text);
 }
 
+/* Minima define a:visited con azul fijo y especificidad (0,1,1), que
+   vence a .btn-primary (0,1,0): sin esta regla, un botón dorado ya
+   visitado (p. ej. "Volver al inicio" → /, siempre visitado, o "Ver
+   estudios de caso" tras visitar /proyectos/) muestra el texto en azul
+   sobre dorado. El texto sigue la variable del tema: blanco en claro
+   y azul marino oscuro en oscuro — sobre el ámbar más claro de oscuro
+   (#f59e0b) el blanco tendría poco contraste, así que ahí el par
+   correcto es el texto oscuro. */
+.btn-primary:visited {
+  color: var(--action-text);
+}
+
 .btn-secondary {
   border: 2px solid var(--accent);
   color: var(--accent);
@@ -468,6 +480,14 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 .btn-secondary:hover {
   background: var(--accent-soft);
   color: var(--accent-strong);
+}
+
+/* Misma trampa de Minima que en .btn-primary: un botón secundario
+   visitado tomaría el azul fijo de a:visited; en modo oscuro ese azul
+   sobre el fondo oscuro casi no se lee (p. ej. "Contacto" en el hero
+   tras visitar /contacto/). */
+.btn-secondary:visited {
+  color: var(--accent);
 }
 
 /* Botón secundario sobre panel azul marino (tarjeta de contacto):
