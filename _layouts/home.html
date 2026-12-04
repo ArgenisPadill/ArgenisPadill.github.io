@@ -1,0 +1,18 @@
+---
+layout: default
+---
+
+<div class="home">
+  {{ content }}
+
+  <h2>Estudios de caso destacados</h2>
+  <p>Cada caso muestra el problema, lo que yo hice, las decisiones y los
+  resultados. Están ordenados de más reciente a más antiguo.</p>
+
+  {% assign ordered = site.projects | sort: "date" | reverse %}
+  {% for project in ordered %}
+    {% include project-card.html project=project %}
+  {% endfor %}
+
+  <p><a href="{{ "/proyectos/" | relative_url }}">Ver todos los estudios de caso →</a></p>
+</div>

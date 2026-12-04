@@ -1,0 +1,95 @@
+---
+---
+
+@import "minima";
+
+/* Estilos propios del portafolio, sobre el tema minima. */
+
+.hero {
+  padding: 2rem 0 1rem;
+  border-bottom: 1px solid #e8e8e8;
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.hero .pitch {
+  font-size: 1.15rem;
+  color: #555;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metric {
+  flex: 1 1 10rem;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+}
+
+.metric strong {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.metric span {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.project-card {
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-card h3 {
+  margin-bottom: 0.25rem;
+}
+
+.project-card .meta {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.tags {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tags li {
+  background: #f0f0f0;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  padding: 0.15rem 0.5rem;
+}
+
+.project-meta {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.nota {
+  background: #f7f7f7;
+  border-left: 4px solid #999;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+}

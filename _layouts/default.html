@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
+  {% feed_meta %}
+</head>
+<body>
+  {% include header.html %}
+  <main class="page-content" aria-label="Contenido">
+    <div class="wrapper">
+      {{ content }}
+    </div>
+  </main>
+  {% include footer.html %}
+</body>
+</html>

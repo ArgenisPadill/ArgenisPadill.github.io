@@ -1,0 +1,50 @@
+# Línea de experiencia — de más reciente a más antigua.
+# Fuente: CV Maestro, 2026-12-01. Fechas y títulos canónicos.
+
+- puesto: Profesor de asignatura
+  organizacion: Universidad UX
+  periodo: mar 2026 – actualidad
+  alcance: Docencia universitaria a tiempo parcial
+  logros:
+    - "Materias: Bases de Datos para Aplicaciones, Gestión de Bases de Datos, Sistemas Operativos y Servidores II, Herramientas para el Diseño y Construcción de Sitios Web, Tecnologías de la Información, Comunicación y Aprendizaje Digitales, entre otras."
+
+- puesto: Jefe de Tecnologías de la Información
+  organizacion: Dirección General del Registro Civil del Estado de Veracruz (Segob)
+  periodo: ene 2025 – ago 2026
+  alcance: Red estatal de 212 oficialías, más de 185 usuarios, equipo de 5 personas
+  logros:
+    - Sistema SIRVER y validación de aproximadamente 150,000 CURP en 212 oficialías.
+    - Despliegue biométrico estatal: de 9 a 83+ estaciones.
+    - Auditoría del padrón SID: de 2,000 a 1,350 cuentas controladas documentalmente.
+    - Recuperación de Active Directory con Clonezilla, cero pérdida de datos según el CV Maestro.
+
+- puesto: Analista Especializado (área de informática)
+  organizacion: Comisión Municipal de Agua Potable y Saneamiento de Xalapa (CMAS Xalapa)
+  periodo: nov 2022 – dic 2024
+  alcance: Soporte técnico a un parque de más de 200 equipos
+  logros:
+    - Soporte integral a usuarios: hardware, software, impresoras y red.
+    - Soporte de primera línea al sistema institucional de fugas y alcantarillado; operación y consulta en base de datos Firebird.
+
+- puesto: Analista de Datos
+  organizacion: H. Ayuntamiento de Xalapa — Ejecución Fiscal
+  periodo: mar 2022 – oct 2022
+  alcance: Conciliación de nómina e ISR
+  logros:
+    - Automatización de la conciliación de aproximadamente 2,500 pagos quincenales de nómina e ISR.
+    - Recaudación de ISR: aproximadamente $2 millones anuales; $22.4 millones MXN en total acumulado.
+
+- puesto: Programador / Administrador de Bases de Datos
+  organizacion: Servicios de Salud de Veracruz (SESVER)
+  periodo: may 2018 – mar 2022
+  alcance: Área de Sistematización de Pagos, 20 hospitales, 30 usuarios
+  logros:
+    - Diseño y desarrollo desde cero, con otro programador, de 3 sistemas de misión crítica: Dispersión de Nómina, Conciliación de ISR y Reportes de Nómina.
+    - Procesamiento y validación de aproximadamente 50,000 pagos quincenales para 16 nóminas.
+
+- puesto: Especialista en Soporte Técnico e Infraestructura
+  organizacion: Secretaría de Desarrollo Social (SEDESOL) Federal — Delegación Veracruz
+  periodo: feb 2014 – abr 2017
+  alcance: Red de aproximadamente 200 estaciones de trabajo
+  logros:
+    - Soporte técnico integral y continuidad operativa; switches, VLANs, Active Directory y cableado estructurado.

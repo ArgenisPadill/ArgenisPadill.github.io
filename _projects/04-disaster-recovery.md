@@ -1,0 +1,53 @@
+---
+title: "Disaster Recovery y estabilización de infraestructura crítica"
+org: "Dirección General del Registro Civil del Estado de Veracruz"
+year: "jun – ago 2025"
+date: 2025-06-01
+role: "Jefe de Tecnologías de la Información"
+scale: "Infraestructura crítica estatal"
+tech: ["Active Directory", "Clonezilla", "Fortinet", "Cisco"]
+metrics:
+  - { value: "0", label: "Pérdida de datos en la recuperación, según el CV Maestro" }
+  - { value: "60", label: "Equipos afectados por el corte de fibra resuelto" }
+featured: true
+---
+
+Recuperación de un servidor de Active Directory dañado por una
+descarga eléctrica y estabilización de la infraestructura crítica de
+la dependencia.
+
+## Problema
+
+Una descarga eléctrica dañó un servidor de Active Directory, y la
+red presentaba un problema de broadcast entre dos switches que
+afectaba al firewall. Además, un corte de fibra óptica entre el MDF
+y el IDF dejó sin servicio a 60 equipos. Todo a la vez, en
+infraestructura de la que dependen 212 oficialías.
+
+## Lo que yo hice
+
+Recuperé totalmente el servidor de Active Directory mediante clonación
+con Clonezilla. Diagnosticé y resolví el problema de broadcast entre
+los dos switches y, ante el corte de fibra, apliqué una solución
+temporal con cableado Cat 6 para restablecer el servicio a los 60
+equipos afectados.
+
+## Decisiones y compromisos
+
+- Recuperar por clonación en lugar de reconstruir desde cero: más
+  rápido y sin perder los datos del directorio.
+- Solución temporal con cableado Cat 6 ante el corte de fibra: el
+  servicio se restablece primero; la reparación definitiva de la
+  fibra viene después.
+
+## Resultados
+
+Servidor de Active Directory recuperado totalmente, con cero pérdida
+de datos según el CV Maestro, y servicio restablecido para los 60
+equipos afectados por el corte de fibra.
+
+## Qué aprendí
+
+En continuidad operativa, el orden importa: primero se recupera el
+servicio, después se documenta y se repara la causa de raíz. Un plan
+de recuperación que no se ha probado no es un plan.

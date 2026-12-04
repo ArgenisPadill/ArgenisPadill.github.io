@@ -1,0 +1,51 @@
+---
+title: "Despliegue biométrico estatal"
+org: "Dirección General del Registro Civil del Estado de Veracruz"
+year: "ago 2025 – jul 2026"
+date: 2025-08-01
+role: "Jefe de Tecnologías de la Información"
+scale: "Red estatal · 83 estaciones"
+tech: ["Biometría", "RENAPO", "LAN/VLAN", "Cableado estructurado"]
+metrics:
+  - { value: "9 → 83+", label: "Estaciones biométricas en operación" }
+  - { value: "83", label: "Estaciones biométricas adquiridas" }
+featured: true
+---
+
+Modernización de infraestructura y despliegue biométrico a nivel
+estatal: adquisición de estaciones, registro de operadores y
+municipios, vinculación ante RENAPO y modernización del SITE central.
+
+## Problema
+
+La validación biométrica del estado operaba con 9 estaciones. Para
+cubrir la red estatal hacía falta escalar el despliegue, con equipos,
+operadores registrados, municipios vinculados y la infraestructura de
+red y del SITE central al día.
+
+## Lo que yo hice
+
+Como Jefe de Tecnologías de la Información, coordiné la adquisición
+de 83 estaciones biométricas y las campañas estatales de validación
+biométrica con RENAPO: registro de operadores y municipios,
+vinculación ante RENAPO, cableado estructurado LAN/VLAN y
+modernización del SITE central.
+
+## Decisiones y compromisos
+
+- Escalar por campañas estatales con RENAPO, en lugar de despliegues
+  aislados por oficina: cada estación quedaba registrada y vinculada
+  antes de operar.
+- Modernizar el SITE central y el cableado al mismo tiempo que se
+  desplegaban los equipos, para que la infraestructura no quedara
+  atrás del despliegue.
+
+## Resultados
+
+De 9 a 83 o más estaciones biométricas en operación.
+
+## Qué aprendí
+
+Un despliegue estatal no es una compra de equipos: es registro,
+vinculación institucional e infraestructura. La estación número 83
+solo sirve si las 82 anteriores están registradas y operando.

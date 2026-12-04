@@ -1,0 +1,54 @@
+# Habilidades y conocimientos — Argenis Alain Gustavo Padilla Córdoba
+# Fuente: CV Maestro, 2026-12-01. Nada inventado.
+# Las etiquetas "home lab" y "proyecto personal" marcan lo que NO es
+# experiencia en producción empresarial.
+
+- grupo: Gestión y liderazgo
+  items:
+    - Gestión de TI y liderazgo de equipos
+    - Coordinación de personal técnico y de desarrollo
+    - Gestión de proveedores y presupuestos
+    - Elaboración de dictámenes técnicos
+    - Continuidad operativa y recuperación de servicios críticos
+    - Reporte directo a niveles directivos
+
+- grupo: Datos y BI
+  items:
+    - SQL Server, MySQL, MariaDB, Firebird, PostgreSQL
+    - Consultas SQL avanzadas, stored procedures, triggers, vistas
+    - Modelado entidad-relación (ER) y ETL
+    - Dashboards estadísticos y Business Intelligence
+    - Conciliación de datos y auditoría de información
+    - Power BI, Python, R, estadística
+
+- grupo: Infraestructura
+  items:
+    - Windows Server y Active Directory
+    - Redes LAN y VLAN, MPLS, switches y routers
+    - Firewall perimetral Fortinet y Cisco
+    - Servidores físicos y virtuales, Hyper-V, VMware
+    - Respaldos y Clonezilla
+    - Cableado estructurado (Cat 6, RJ45)
+
+- grupo: Desarrollo y backend
+  items:
+    - C#, ASP.NET, Java, JavaScript
+    - REST APIs y JSON
+    - Desarrollo backend y de sistemas desde cero
+    - Análisis de sistemas y de requerimientos
+    - TypeScript + React (proyecto personal Learn English)
+    - Rust + Axum (proyecto personal Learn English)
+
+- grupo: IA aplicada y gestión del conocimiento (home lab / personal)
+  items:
+    - IA local e híbrida: Ollama, Gemini, DeepSeek (home lab)
+    - Obsidian como fuente de verdad y grafo de conocimiento
+    - Contenedores Podman rootless y PostgreSQL 18 (home lab)
+
+- grupo: Idiomas
+  items:
+    - Inglés: comprensión lectora y escrita, sin conversación hablada, sin certificación
+
+- grupo: Certificaciones
+  items:
+    - Sin certificaciones verificadas

@@ -1,0 +1,40 @@
+# Configuración de Jekyll para GitHub Pages
+# Sitio: https://argenispadill.github.io
+# Repo: ArgenisPadill/ArgenisPadill.github.io (rama main)
+
+title: Argenis Alain Gustavo Padilla Córdoba
+description: "Director de Proyectos de TI. Liderazgo de TI, sistemas de misión crítica y datos. Remoto, México y América Latina."
+url: "https://argenispadill.github.io"
+baseurl: ""
+author: Argenis Alain Gustavo Padilla Córdoba
+email: argenispadill@proton.me
+lang: es
+
+# Tema: minima, el tema por defecto de GitHub Pages.
+# Sin dependencias externas: se construye con el flujo estándar de Pages.
+theme: minima
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+collections:
+  projects:
+    output: true
+    permalink: /proyectos/:name/
+
+# Los estudios de caso se ordenan por fecha, de más reciente a más antiguo.
+# La fecha de cada caso es su fecha de inicio (ver _projects/).
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE

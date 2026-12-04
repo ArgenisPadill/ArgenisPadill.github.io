@@ -1,0 +1,66 @@
+---
+title: "Learn English"
+org: "Proyecto personal"
+year: "2026 – actualidad"
+date: 2026-11-01
+role: "Creador — proyecto personal"
+scale: "En vivo · Costo $0"
+tech: ["TypeScript", "React", "Vite", "Tailwind", "Rust", "Axum", "MongoDB Atlas", "Gemini API", "Firebase Hosting", "Railway"]
+metrics:
+  - { value: "20", label: "Preguntas de la prueba de nivel" }
+  - { value: "5", label: "Lecciones de A1 con vocabulario, frases, gramática y audio" }
+  - { value: "20", label: "Palabras del diccionario inglés–español" }
+  - { value: "$0", label: "Costo de hosting y servicios" }
+featured: true
+live_url: "https://learn-english-sine.web.app"
+repo_url: "https://github.com/ArgenisPadill/Learn-English"
+---
+
+Sitio web gratuito para aprender inglés (niveles A1–B2) para
+hispanohablantes, en vivo en
+[learn-english-sine.web.app](https://learn-english-sine.web.app).
+
+## Problema
+
+Quería un sitio para aprender inglés y, al mismo tiempo, un proyecto
+de portafolio que demostrara tecnologías actuales: un frontend moderno,
+un backend propio y un tutor de IA, sin costo y sin pedir datos
+personales a quien lo usa.
+
+## Lo que yo hice
+
+Diseñé y construí el sitio como proyecto personal. El frontend es
+TypeScript + React + Vite + Tailwind (PWA instalable). El backend es
+Rust + Axum + Tokio (API REST), con MongoDB Atlas M0 y la API de
+Gemini en capa gratuita. El hosting es Firebase Hosting + Railway.
+
+El contenido de la Fase 1: prueba de nivel de 20 preguntas, 5 lecciones
+de A1 con vocabulario, frases, gramática, audio y 5 preguntas cada una,
+diccionario inglés–español de 20 palabras, práctica rápida y un tutor
+de IA (Sine) que responde en inglés y explica la gramática en español.
+El avance se guarda en localStorage: sin cuentas y sin datos personales.
+
+## Decisiones y compromisos
+
+- La clave de la API de Gemini vive en el backend, nunca en el repo
+  ni en el frontend.
+- Sin cuentas de usuario: menos fricción para quien aprende, y menos
+  datos que cuidar.
+- La IA genera lecciones nuevas como borrador; solo se vuelven fijas
+  con revisión.
+
+## Resultados
+
+El sitio está en vivo desde noviembre de 2026, con la Fase 1 publicada
+y el repositorio público en GitHub.
+
+**Aclaración honesta:** es un proyecto personal en desarrollo, sin
+cliente ni pago. No es producción empresarial ni un producto comercial,
+y su piloto no está validado: las métricas de uso nunca se han recogido.
+
+## Qué aprendí
+
+Construir un producto completo —frontend, backend, base de datos e
+IA— obliga a decidir en cada capa: qué va en el cliente, qué va en el
+servidor y qué datos no se recogen. Eso es lo que este proyecto
+demuestra, más que cualquier lección de inglés.
