@@ -4,11 +4,20 @@ title: Inicio
 ---
 
 <div class="hero">
-  <h1>Argenis Alain Gustavo Padilla Córdoba</h1>
-  <p class="pitch">Director de Proyectos de TI. Lidero equipos y sistemas de
-  misión crítica, del diseño a la operación, con resultados medibles.</p>
-  <p>Xalapa, Veracruz, México · Remoto, México y América Latina ·
-  Jornada completa · Inicio inmediato</p>
+  <div class="hero-top">
+    <img class="hero-avatar" src="{{ "/assets/images/profile.jpg" | relative_url }}" alt="Foto de Argenis Alain Gustavo Padilla Córdoba" width="160" height="160">
+    <div class="hero-text">
+      <h1>Argenis Alain Gustavo Padilla Córdoba</h1>
+      <p class="pitch">Director de Proyectos de TI. Lidero equipos y sistemas de
+      misión crítica, del diseño a la operación, con resultados medibles.</p>
+      <p class="hero-meta">Xalapa, Veracruz, México · Remoto, México y América Latina ·
+      Jornada completa · Inicio inmediato</p>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="{{ "/proyectos/" | relative_url }}">Ver estudios de caso</a>
+        <a class="btn btn-secondary" href="{{ "/contacto/" | relative_url }}">Contacto</a>
+      </p>
+    </div>
+  </div>
 
   <ul class="metrics">
     <li class="metric"><strong>12+ años</strong><span>De experiencia formal en TI, desde febrero de 2014</span></li>
@@ -16,12 +25,6 @@ title: Inicio
     <li class="metric"><strong>~150,000</strong><span>CURP validadas con el sistema SIRVER</span></li>
     <li class="metric"><strong>9 → 83+</strong><span>Estaciones biométricas en operación</span></li>
   </ul>
-
-  <p>
-    <a href="{{ "/proyectos/" | relative_url }}">Ver los estudios de caso →</a>
-    ·
-    <a href="{{ "/contacto/" | relative_url }}">Contacto</a>
-  </p>
 </div>
 
 ## Cómo trabajo
@@ -38,8 +41,15 @@ el problema, lo que yo hice, las decisiones que tomé y los resultados.
 
 ## Habilidades, en resumen
 
+<div class="skills-grid">
 {% for grupo in site.data.skills %}
-- **{{ grupo.grupo }}:** {{ grupo.items | join: ", " }}
+  <div class="skill-box">
+    <h3>{{ grupo.grupo }}</h3>
+    <ul class="chips">
+      {% for item in grupo.items %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  </div>
 {% endfor %}
+</div>
 
 <p><a href="{{ "/sobre-mi/" | relative_url }}">Más sobre mí →</a></p>

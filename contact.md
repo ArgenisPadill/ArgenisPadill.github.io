@@ -4,6 +4,8 @@ title: Contacto
 permalink: /contacto/
 ---
 
+<div class="cta-card" markdown="1">
+
 # Contacto
 
 ¿Tienes una vacante o un proyecto en mente? Escríbeme.
@@ -14,6 +16,8 @@ permalink: /contacto/
 - **Ubicación:** Xalapa, Veracruz, México
 - **Disponibilidad:** Remoto, México y América Latina, jornada
   completa, inicio inmediato
+
+</div>
 
 ## CV en PDF
 

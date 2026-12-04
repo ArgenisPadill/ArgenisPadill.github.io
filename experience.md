@@ -10,14 +10,19 @@ Línea de experiencia, de más reciente a más antigua. Cada puesto
 enlaza con los estudios de caso que lo prueban. La historia completa,
 con logros medidos, está en mi CV.
 
+<div class="timeline">
 {% for puesto in site.data.experience %}
-## {{ puesto.puesto }}
-
-**{{ puesto.organizacion }}** · {{ puesto.periodo }}
-{{ puesto.alcance }}
-
-{% for logro in puesto.logros %}
-- {{ logro }}
+  <article class="timeline-item">
+    <span class="timeline-dot" aria-hidden="true"></span>
+    <p class="timeline-date">{{ puesto.periodo }}</p>
+    <h2>{{ puesto.puesto }}</h2>
+    <p><strong>{{ puesto.organizacion }}</strong></p>
+    <p>{{ puesto.alcance }}</p>
+    <ul>
+    {% for logro in puesto.logros %}
+      <li>{{ logro }}</li>
+    {% endfor %}
+    </ul>
+  </article>
 {% endfor %}
-
-{% endfor %}
+</div>

@@ -3,6 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Tema antes del primer pintado: evita el destello claro/oscuro.
+    // 1) preferencia guardada por el usuario; 2) si no hay, la del
+    // sistema (prefers-color-scheme); 3) si nada aplica, claro.
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("portfolio-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
   {% seo %}
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
   {% feed_meta %}
@@ -15,5 +29,6 @@
     </div>
   </main>
   {% include footer.html %}
+  <script src="{{ "/assets/js/theme.js" | relative_url }}" defer></script>
 </body>
 </html>

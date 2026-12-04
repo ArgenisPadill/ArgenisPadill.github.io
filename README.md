@@ -44,9 +44,22 @@ _layouts/              default.html, home.html, project.html
 _includes/             header.html, footer.html, project-card.html
 _projects/             Un archivo Markdown por estudio de caso
 _data/                 skills.yml, experience.yml
-assets/css/main.scss   Estilos sobre el tema minima
+assets/css/main.scss   Estilos sobre el tema minima (temas claro/oscuro)
+assets/js/theme.js     Interruptor claro/oscuro (localStorage)
+assets/images/         Foto de perfil del hero
 assets/files/          Aquí va el CV en PDF cuando Argenis lo apruebe
 ```
+
+## Diseño visual — B "Clara corporativa" con modo oscuro (4 dic 2026)
+
+Claro corporativo por defecto; el botón del header cambia a oscuro.
+Paleta de Sine: azul #1B6B7A, carbón #0F3D47, naranja solo para
+acciones principales. Foto de perfil en `assets/images/profile.jpg`
+(240x240 px, copia de `workspace/profile-images/`; una foto más
+grande se vería mejor en el hero). El tema se guarda en
+localStorage (`portfolio-theme`); sin preferencia guardada se usa
+`prefers-color-scheme` del sistema. Sin plugins nuevos, sin
+dependencias externas: solo CSS propio y `assets/js/theme.js`.
 
 ## Cómo probar en local
 

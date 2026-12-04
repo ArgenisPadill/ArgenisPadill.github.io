@@ -21,6 +21,8 @@ en la [línea de experiencia]({{ "/experiencia/" | relative_url }}).
 Estos dos no son estudios de caso de entrega. Se incluyen aparte,
 con su etiqueta, porque muestran lo que aprendo y construyo.
 
+<div class="other-card" markdown="1">
+
 ### SineOS — Home lab personal
 
 Entorno personal sobre Debian GNU/Linux 13, XFCE, Podman 5.4.2
@@ -30,6 +32,10 @@ Gemini, DeepSeek) y Obsidian como fuente de verdad. Repo público:
 
 **Home lab personal, no producción empresarial: sin SLA, sin equipo
 ni cliente.**
+
+</div>
+
+<div class="other-card" markdown="1">
 
 ### Xalapa Events — Proyecto académico (no-code)
 
@@ -41,3 +47,5 @@ por correo con Gmail. En vivo:
 
 **Proyecto académico, con eventos ficticios, sin pago, sin cliente
 y sin producción.**
+
+</div>
