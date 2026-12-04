@@ -2,6 +2,8 @@
 layout: default
 title: Contacto
 permalink: /contacto/
+lang: es
+lang_ref: /en/contact/
 ---
 
 <div class="cta-card" markdown="1">

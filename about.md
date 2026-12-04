@@ -2,6 +2,8 @@
 layout: default
 title: Sobre mí
 permalink: /sobre-mi/
+lang: es
+lang_ref: /en/about/
 ---
 
 # Sobre mí

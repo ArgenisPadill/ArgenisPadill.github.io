@@ -12,6 +12,8 @@ metrics:
   - { value: "$22.4M", label: "MXN de ISR recaudado en total acumulado" }
 motif: "ledger-check"
 featured: true
+lang: es
+lang_ref: /en/projects/05-motor-conciliacion/
 ---
 
 Diseño y construcción de una base de datos relacional y de un motor

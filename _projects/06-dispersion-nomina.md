@@ -12,6 +12,8 @@ metrics:
   - { value: "$3M", label: "MXN mensuales de ISR validados, aproximadamente" }
 motif: "ledger-fan"
 featured: true
+lang: es
+lang_ref: /en/projects/06-dispersion-nomina/
 ---
 
 Diseño y desarrollo desde cero de 3 sistemas institucionales de misión

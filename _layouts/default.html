@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ page.lang | default: site.lang | default: 'es' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,12 +18,16 @@
     })();
   </script>
   {% seo %}
+  {% if page.lang_ref %}
+  <link rel="alternate" hreflang="{{ page.lang | default: 'es' }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{% if page.lang == 'en' %}es{% else %}en{% endif %}" href="{{ page.lang_ref | absolute_url }}">
+  {% endif %}
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
   {% feed_meta %}
 </head>
 <body>
   {% include header.html %}
-  <main class="page-content" aria-label="Contenido">
+  <main class="page-content" aria-label="{% if page.lang == 'en' %}Content{% else %}Contenido{% endif %}">
     <div class="wrapper">
       {{ content }}
     </div>

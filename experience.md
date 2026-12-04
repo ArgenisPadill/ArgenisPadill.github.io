@@ -2,6 +2,8 @@
 layout: default
 title: Experiencia
 permalink: /experiencia/
+lang: es
+lang_ref: /en/experience/
 ---
 
 # Experiencia

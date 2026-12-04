@@ -1,0 +1,52 @@
+# Skills and knowledge — Argenis Alain Gustavo Padilla Córdoba
+# English version of _data/skills.yml. Same facts, only the language changes.
+
+- grupo: IT Management and Leadership
+  items:
+    - IT management and team leadership
+    - Coordination of technical and development staff
+    - Vendor and budget management
+    - Technical assessments and expert reports
+    - Business continuity and recovery of critical services
+    - Direct reporting to executive leadership
+
+- grupo: Data and BI
+  items:
+    - SQL Server, MySQL, MariaDB, Firebird, PostgreSQL
+    - Advanced SQL queries, stored procedures, triggers, views
+    - Entity-relationship (ER) modeling and ETL
+    - Statistical dashboards and Business Intelligence
+    - Data reconciliation and information auditing
+    - Power BI, Python, R, statistics
+
+- grupo: Infrastructure
+  items:
+    - Windows Server and Active Directory
+    - LAN and VLAN networks, MPLS, switches and routers
+    - Perimeter firewalls, Fortinet and Cisco
+    - Physical and virtual servers, Hyper-V, VMware
+    - Backups and Clonezilla
+    - Structured cabling (Cat 6, RJ45)
+
+- grupo: Development and Backend
+  items:
+    - C#, ASP.NET, Java, JavaScript
+    - REST APIs and JSON
+    - Backend and systems development from scratch
+    - Systems and requirements analysis
+    - TypeScript + React (personal project Learn English)
+    - Rust + Axum (personal project Learn English)
+
+- grupo: Applied AI and Knowledge Management (home lab / personal)
+  items:
+    - "Local and hybrid AI: Ollama, Gemini, DeepSeek (home lab)"
+    - Obsidian as source of truth and knowledge graph
+    - Rootless Podman containers and PostgreSQL 18 (home lab)
+
+- grupo: Languages
+  items:
+    - "English: reading and writing comprehension, no spoken conversation, no certification"
+
+- grupo: Certifications
+  items:
+    - No verified certifications

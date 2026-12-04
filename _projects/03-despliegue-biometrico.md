@@ -11,6 +11,8 @@ metrics:
   - { value: "83", label: "Estaciones biométricas adquiridas" }
 motif: "fingerprint"
 featured: true
+lang: es
+lang_ref: /en/projects/03-despliegue-biometrico/
 ---
 
 Modernización de infraestructura y despliegue biométrico a nivel

@@ -13,6 +13,8 @@ metrics:
   - { value: "$0", label: "Costo de hosting y servicios" }
 motif: "book"
 featured: true
+lang: es
+lang_ref: /en/projects/01-learn-english/
 live_url: "https://learn-english-sine.web.app"
 repo_url: "https://github.com/ArgenisPadill/Learn-English"
 ---

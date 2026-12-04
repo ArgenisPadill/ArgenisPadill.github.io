@@ -1,6 +1,8 @@
 ---
 layout: home
 title: Inicio
+lang: es
+lang_ref: /en/
 ---
 
 <div class="hero">

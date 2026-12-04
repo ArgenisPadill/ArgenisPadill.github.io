@@ -23,13 +23,21 @@ collections:
   projects:
     output: true
     permalink: /proyectos/:name/
+  projects_en:
+    output: true
+    permalink: /en/projects/:name/
 
 # Los estudios de caso se ordenan por fecha, de más reciente a más antiguo.
-# La fecha de cada caso es su fecha de inicio (ver _projects/).
+# La fecha de cada caso es su fecha de inicio (ver _projects/ y _projects_en/).
 defaults:
   - scope:
       path: ""
       type: projects
+    values:
+      layout: project
+  - scope:
+      path: ""
+      type: projects_en
     values:
       layout: project
 

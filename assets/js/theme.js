@@ -18,7 +18,16 @@
     return;
   }
 
+  // La etiqueta accesible del botón va en el idioma de la página:
+  // el <html lang> lo pone el layout según el front matter (en/es).
+  var isEnglish = root.getAttribute("lang") === "en";
+
   function labelFor(theme) {
+    if (isEnglish) {
+      return theme === "dark"
+        ? "Switch to light mode"
+        : "Switch to dark mode";
+    }
     return theme === "dark"
       ? "Cambiar a modo claro"
       : "Cambiar a modo oscuro";

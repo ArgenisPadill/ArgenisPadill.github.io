@@ -11,6 +11,8 @@ metrics:
   - { value: "60", label: "Equipos afectados por el corte de fibra resuelto" }
 motif: "server"
 featured: true
+lang: es
+lang_ref: /en/projects/04-disaster-recovery/
 ---
 
 Recuperación de un servidor de Active Directory dañado por una

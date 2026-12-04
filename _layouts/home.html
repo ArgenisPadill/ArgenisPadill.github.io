@@ -5,14 +5,28 @@ layout: default
 <div class="home">
   {{ content }}
 
+  {% if page.lang == "en" %}
+  <h2>Featured case studies</h2>
+  <p>Each case study shows the problem, what I did, the decisions and
+  the results. They are ordered from most recent to oldest.</p>
+
+  {% assign ordered = site.projects_en | sort: "date" | reverse %}
+  {% else %}
   <h2>Estudios de caso destacados</h2>
   <p>Cada caso muestra el problema, lo que yo hice, las decisiones y los
   resultados. Están ordenados de más reciente a más antiguo.</p>
 
   {% assign ordered = site.projects | sort: "date" | reverse %}
+  {% endif %}
+  <div class="projects-grid">
   {% for project in ordered %}
     {% include project-card.html project=project %}
   {% endfor %}
+  </div>
 
+  {% if page.lang == "en" %}
+  <p><a href="{{ "/en/projects/" | relative_url }}">View all case studies →</a></p>
+  {% else %}
   <p><a href="{{ "/proyectos/" | relative_url }}">Ver todos los estudios de caso →</a></p>
+  {% endif %}
 </div>

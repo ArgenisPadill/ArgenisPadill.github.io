@@ -12,6 +12,8 @@ metrics:
   - { value: "5", label: "Personas en el equipo de informática" }
 motif: "network"
 featured: true
+lang: es
+lang_ref: /en/projects/02-sirver/
 ---
 
 Diseño e implementación del sistema institucional propio SIRVER y de

@@ -2,6 +2,8 @@
 layout: default
 title: Proyectos
 permalink: /proyectos/
+lang: es
+lang_ref: /en/projects/
 ---
 
 # Estudios de caso
@@ -12,14 +14,18 @@ resultados. Lo demás —mi historia completa, puesto por puesto— está
 en la [línea de experiencia]({{ "/experiencia/" | relative_url }}).
 
 {% assign ordered = site.projects | sort: "date" | reverse %}
+<div class="projects-grid">
 {% for project in ordered %}
   {% include project-card.html project=project %}
 {% endfor %}
+</div>
 
 ## Otros proyectos
 
 Estos dos no son estudios de caso de entrega. Se incluyen aparte,
 con su etiqueta, porque muestran lo que aprendo y construyo.
+
+<div class="other-grid" markdown="1">
 
 <div class="other-card" markdown="1">
 
@@ -47,5 +53,7 @@ por correo con Gmail. En vivo:
 
 **Proyecto académico, con eventos ficticios, sin pago, sin cliente
 y sin producción.**
+
+</div>
 
 </div>
