@@ -17,6 +17,7 @@ layout: default
       {% include motif.html motif=page.motif %}
     </div>
     {% endif %}
+    <p class="eyebrow">{% if page.lang == "en" %}Case study · {{ page.date | date: "%Y" }}{% else %}Estudio de caso · {{ page.date | date: "%Y" }}{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {% if page.role %}
     <p class="project-meta">{{ page.role }}</p>

@@ -46,7 +46,10 @@ el problema, lo que yo hice, las decisiones que tomé y los resultados.
 <div class="skills-grid">
 {% for grupo in site.data.skills %}
   <div class="skill-box">
-    <h3>{{ grupo.grupo }}</h3>
+    <div class="skill-box-head">
+      <span class="skill-icon">{% include skill-icon.html icon=grupo.icon %}</span>
+      <h3>{{ grupo.grupo }}</h3>
+    </div>
     <ul class="chips">
       {% for item in grupo.items %}<li>{{ item }}</li>{% endfor %}
     </ul>

@@ -1,6 +1,7 @@
 # Habilidades y conocimientos — Argenis Alain Gustavo Padilla Córdoba
 
 - grupo: Gestión y liderazgo
+  icon: users
   items:
     - Gestión de TI y liderazgo de equipos
     - Coordinación de personal técnico y de desarrollo
@@ -10,6 +11,7 @@
     - Reporte directo a niveles directivos
 
 - grupo: Datos y BI
+  icon: database
   items:
     - SQL Server, MySQL, MariaDB, Firebird, PostgreSQL
     - Consultas SQL avanzadas, stored procedures, triggers, vistas
@@ -19,6 +21,7 @@
     - Power BI, Python, R, estadística
 
 - grupo: Infraestructura
+  icon: server
   items:
     - Windows Server y Active Directory
     - Redes LAN y VLAN, MPLS, switches y routers
@@ -28,6 +31,7 @@
     - Cableado estructurado (Cat 6, RJ45)
 
 - grupo: Desarrollo y backend
+  icon: code
   items:
     - C#, ASP.NET, Java, JavaScript
     - REST APIs y JSON
@@ -37,15 +41,18 @@
     - Rust + Axum (proyecto personal Learn English)
 
 - grupo: IA aplicada y gestión del conocimiento (home lab / personal)
+  icon: chip
   items:
     - "IA local e híbrida: Ollama, Gemini, DeepSeek (home lab)"
     - Obsidian como fuente de verdad y grafo de conocimiento
     - Contenedores Podman rootless y PostgreSQL 18 (home lab)
 
 - grupo: Idiomas
+  icon: globe
   items:
     - "Inglés: comprensión lectora y escrita, sin conversación hablada, sin certificación"
 
 - grupo: Certificaciones
+  icon: award
   items:
     - Sin certificaciones verificadas
