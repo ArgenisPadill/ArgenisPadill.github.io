@@ -275,6 +275,10 @@
   }
 
   // Devuelve { prefix, target, suffix } o null si no encaja.
+  // Grupos del patrón: 1 = prefijo, 2 = número, 3 = último ",000"
+  // interno (NO usar), 4 = sufijo "+". (5 dic 2026: el sufijo
+  // leía match[3] y las cifras con miles terminaban en ×1000,
+  // p. ej. ~150,000 → ~150,000,000.)
   function parseValue(text) {
     var match = PATTERN.exec(text);
     if (!match) {
@@ -287,7 +291,7 @@
     return {
       prefix: match[1] || "",
       target: target,
-      suffix: match[3] || ""
+      suffix: match[4] || ""
     };
   }
 

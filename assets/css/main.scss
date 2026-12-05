@@ -601,12 +601,21 @@ a.btn-primary:visited {
 /* Foco visible sobre el botón dorado (V16, 5 dic 2026): el anillo
    dorado de la regla base no se ve sobre fondo dorado. Contorno
    azul marino desplazado 3 px para que el anillo quede separado
-   del fondo: en claro #1e3a8a sobre dorado #b45309, en oscuro
-   #60a5fa sobre ámbar #f59e0b. Solo el primario; anclado al
-   elemento (a.btn-primary:focus-visible) para ganar a minima. */
+   del fondo: en claro #1e3a8a sobre dorado #b45309. Solo el primario;
+   anclado al elemento (a.btn-primary:focus-visible) para ganar a minima.
+   En oscuro el acento es azul claro (#60a5fa), así que el anillo no
+   sería azul marino; y un anillo azul marino solo se perdería sobre
+   el fondo oscuro: doble anillo — contorno azul marino #0f172a +
+   anillo exterior claro #93c5fd que lo hace visible sobre el fondo
+   oscuro. */
 a.btn-primary:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
+}
+
+[data-theme="dark"] a.btn-primary:focus-visible {
+  outline-color: #0f172a;
+  box-shadow: 0 0 0 5px #93c5fd;
 }
 
 .btn-secondary {
