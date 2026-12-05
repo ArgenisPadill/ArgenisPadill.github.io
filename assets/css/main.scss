@@ -2070,7 +2070,7 @@ html[lang="en"] .project-meta::before {
 
 .cta-card .contact-list li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.6rem;
 }
 
@@ -2085,14 +2085,18 @@ html[lang="en"] .project-meta::before {
   width: 1.15rem;
   height: 1.15rem;
   flex-shrink: 0;
+  margin-top: 0.15rem;
   color: var(--panel-text);
 }
 
 /* La etiqueta (Correo:, LinkedIn:…) va en negrita como antes
-   (era **…:** en markdown). (Integración 5 dic 2026: la plantilla
-   usa <span class="contact-label"> y no tenía regla.) */
+   (era **…:** en markdown). Nunca se parte a media palabra
+   (arreglo 5 dic 2026: en pantallas muy angostas el flex la
+   apretaba y se veía "LinkedI n:"); el valor se parte abajo. */
 .cta-card .contact-list .contact-label {
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Blindaje :visited (trampa de minima): ni el enlace ni su icono
