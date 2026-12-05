@@ -17,7 +17,7 @@ con logros medidos, está en mi CV.
   <article class="timeline-item">
     <span class="timeline-dot" aria-hidden="true"></span>
     <p class="timeline-date">{{ puesto.periodo }}</p>
-    <h2>{{ puesto.puesto }}</h2>
+    <h2>{{ puesto.puesto }}{% if puesto.actual %} <span class="badge-current">Actual</span>{% endif %}</h2>
     <p><strong>{{ puesto.organizacion }}</strong></p>
     <p>{{ puesto.alcance }}</p>
     <ul>

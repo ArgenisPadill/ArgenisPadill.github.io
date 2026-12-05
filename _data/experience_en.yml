@@ -2,6 +2,7 @@
 # English version of _data/experience.yml. Same facts, only the language changes.
 
 - puesto: Adjunct Professor
+  actual: true
   organizacion: Universidad UX
   periodo: Mar 2026 – Present
   alcance: Part-time university teaching

@@ -149,6 +149,11 @@
     return;
   }
 
+  // Sombra del encabezado al hacer scroll (V33, 5 dic 2026): mismo
+  // listener de scroll que el botón, sin duplicarlo. Guarda con
+  // nulo: si no hay .site-header, solo no se pone la clase.
+  var header = document.querySelector(".site-header");
+
   function reducedMotion() {
     return (
       window.matchMedia &&
@@ -157,6 +162,14 @@
   }
 
   function onScroll() {
+    if (header) {
+      if (window.scrollY > 8) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    }
+
     // Umbral de 300 px (antes 600 px): en páginas cortas como
     // Contacto, con 600 px el botón no aparecía nunca porque la
     // página apenas hace scroll. En páginas demasiado cortas para

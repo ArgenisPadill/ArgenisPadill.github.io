@@ -75,11 +75,32 @@ layout: default
 
   <nav class="case-nav" aria-label="{% if page.lang == 'en' %}Case study navigation{% else %}Navegación de estudios de caso{% endif %}">
     {% if next_case %}
-    <a class="case-nav-next" href="{{ next_case.url | relative_url }}">{% if page.lang == "en" %}Next case study: {{ next_case.title }} {% include arrow.html dir="right" %}{% else %}Siguiente caso: {{ next_case.title }} {% include arrow.html dir="right" %}{% endif %}</a>
+    <a class="case-next-panel" href="{{ next_case.url | relative_url }}">
+      <span class="case-next-text">
+        <span class="case-next-label">{% if page.lang == "en" %}Next case study{% else %}Siguiente caso{% endif %}</span>
+        <span class="case-next-title">{{ next_case.title }}</span>
+        {% if next_case.metrics and next_case.metrics[0] %}
+        <span class="case-next-metric"><strong>{{ next_case.metrics[0].value }}</strong> {{ next_case.metrics[0].label }}</span>
+        {% endif %}
+      </span>
+      <span class="case-next-arrow">{% include arrow.html dir="right" %}</span>
+    </a>
     {% elsif page.lang == "en" %}
-    <a class="case-nav-next" href="{{ "/en/projects/" | relative_url }}">View all projects {% include arrow.html dir="right" %}</a>
+    <a class="case-next-panel" href="{{ "/en/projects/" | relative_url }}">
+      <span class="case-next-text">
+        <span class="case-next-label">Case studies</span>
+        <span class="case-next-title">View all projects</span>
+      </span>
+      <span class="case-next-arrow">{% include arrow.html dir="right" %}</span>
+    </a>
     {% else %}
-    <a class="case-nav-next" href="{{ "/proyectos/" | relative_url }}">Ver todos los proyectos {% include arrow.html dir="right" %}</a>
+    <a class="case-next-panel" href="{{ "/proyectos/" | relative_url }}">
+      <span class="case-next-text">
+        <span class="case-next-label">Estudios de caso</span>
+        <span class="case-next-title">Ver todos los proyectos</span>
+      </span>
+      <span class="case-next-arrow">{% include arrow.html dir="right" %}</span>
+    </a>
     {% endif %}
     {% if page.lang == "en" %}
     <a class="case-nav-all" href="{{ "/en/projects/" | relative_url }}">{% include arrow.html dir="left" %} Back to all case studies</a>

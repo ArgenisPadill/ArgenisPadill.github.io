@@ -59,9 +59,9 @@ shows the problem, what I did, the decisions I made and the results.
       <span class="skill-icon">{% include skill-icon.html icon=grupo.icon %}</span>
       <h3>{{ grupo.grupo }}</h3>
     </div>
-    <ul class="chips">
+    {% if grupo.nota %}<p class="skills-note"><span class="skills-note-icon">{% include skill-icon.html icon="award" %}</span>{{ grupo.items[0] }}</p>{% elsif grupo.linea %}<p class="skills-lang">{{ grupo.items[0] }}</p>{% else %}<ul class="chips">
       {% for item in grupo.items %}<li>{{ item }}</li>{% endfor %}
-    </ul>
+    </ul>{% endif %}
   </div>
 {% endfor %}
 </div>

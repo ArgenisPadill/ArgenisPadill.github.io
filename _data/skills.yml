@@ -49,10 +49,12 @@
 
 - grupo: Idiomas
   icon: globe
+  linea: true
   items:
     - "Inglés: comprensión lectora y escrita, sin conversación hablada, sin certificación"
 
 - grupo: Certificaciones
   icon: award
+  nota: true
   items:
     - Sin certificaciones verificadas

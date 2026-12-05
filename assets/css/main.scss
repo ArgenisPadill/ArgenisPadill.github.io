@@ -264,7 +264,17 @@ html.vt-wipe *::after {
   border-top: 0;
   border-bottom: 1px solid var(--border);
   min-height: 60px;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Sombra del encabezado al hacer scroll (V33, 5 dic 2026): la clase
+   .scrolled la pone theme.js (mismo listener de scroll del botón
+   "volver arriba") cuando window.scrollY > 8. La transición de
+   box-shadow está en .site-header para que el cambio no sea brusco;
+   con movimiento reducido, el bloque prefers-reduced-motion anula
+   la transición y el cambio es instantáneo. */
+.site-header.scrolled {
+  box-shadow: 0 4px 12px var(--shadow);
 }
 
 .site-header-inner {
@@ -414,6 +424,7 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 .lang-toggle {
   display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
   padding: 0.4rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -438,6 +449,20 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
    variable del tema, como el resto del encabezado. */
 .lang-toggle:visited {
   color: var(--heading);
+}
+
+/* Globo del botón de idioma (V39, 5 dic 2026): el SVG hereda 1em del
+   tamaño de fuente del botón, como las flechas .icon-arrow. */
+.lang-toggle .lang-globe {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+.lang-toggle .lang-globe svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* ---------- Botón de menú (hamburguesa, solo móvil) ---------- */
@@ -517,6 +542,21 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
 .btn-primary:hover {
   background-color: var(--action-hover);
   color: var(--action-text);
+}
+
+/* Estado :active (V31, 5 dic 2026): al pulsar, el botón se hunde
+   levemente (sin desplazamiento hacia arriba) y la sombra se reduce.
+   Una sola regla .btn:active cubre primario y secundario; la segunda
+   regla blinda el primario, cuyo box-shadow propio (0 4px 14px)
+   tiene la misma especificidad que .btn:active si el orden cambiara.
+   Va después de :hover para que gane cuando ambos aplican. */
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+.btn-primary:active {
+  box-shadow: 0 2px 6px var(--shadow);
 }
 
 /* Minima define a:visited con azul fijo y especificidad (0,1,1), que
@@ -906,6 +946,10 @@ a.btn-secondary:visited {
   width: 76px;
   height: 76px;
   color: var(--motif);
+  /* El motivo reacciona al hover de la tarjeta (V20, 5 dic 2026):
+     la regla vive en @media (hover: hover), abajo. Con movimiento
+     reducido, el bloque prefers-reduced-motion anula la transición. */
+  transition: transform 0.25s ease;
 }
 
 .band-motif svg {
@@ -1057,6 +1101,14 @@ a .icon-arrow--right,
     box-shadow: inset 0 3px 0 var(--gold), 0 12px 28px var(--shadow);
   }
 
+  /* El motivo de la tarjeta crece y gira levemente (V20, 5 dic 2026):
+     solo escritorio, por el media query. Verificado: el motivo de la
+     tarjeta lleva la clase .band-motif (_includes/motif.html, el
+     <svg class="band-motif"> que incluye project-card.html). */
+  .project-card:hover .band-motif {
+    transform: scale(1.06) rotate(2deg);
+  }
+
   .skill-box:hover {
     transform: translateY(-2px);
   }
@@ -1109,9 +1161,9 @@ a .icon-arrow--right,
 }
 
 .skill-icon {
-  flex: 0 0 1.4rem;
-  width: 1.4rem;
-  height: 1.4rem;
+  flex: 0 0 1.7rem;
+  width: 1.7rem;
+  height: 1.7rem;
   margin-top: 0.1rem;
   color: var(--accent);
 }
@@ -1120,6 +1172,55 @@ a .icon-arrow--right,
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Nota al pie de las habilidades (V28, 5 dic 2026): línea en cursiva
+   y tenue con un ícono en línea, p. ej. la aclaración de nivel de
+   inglés. El ícono hereda 1.1em del tamaño de fuente de la nota. */
+.skills-note {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.skills-note-icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.skills-note-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Línea de idiomas en habilidades (V29, 5 dic 2026): texto normal,
+   sin cursiva ni tenue — es un dato, no una aclaración. */
+.skills-lang {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Insignia "Actual" / "Current" (V41, 5 dic 2026): borde + texto
+   dorado, legible en ambos temas. Sin fondo dorado con texto blanco:
+   en oscuro no contrastaría. */
+.badge-current {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  margin-left: 0.5rem;
 }
 
 .chips {
@@ -1367,14 +1468,105 @@ html[lang="en"] .project-meta::before {
   border-top: 1px solid var(--border);
 }
 
-.case-nav-next {
-  font-weight: 700;
-  font-size: 1.05rem;
+/* Panel de siguiente caso (V26, 5 dic 2026): reutiliza el tratamiento
+   de plano técnico de .card-band — panel azul marino sólido con
+   rejilla fina, texto blanco y métrica en dorado — a ancho completo
+   (flex: 1 1 100% dentro del .case-nav con wrap). La flecha va en su
+   propio ítem flex (.case-next-arrow), nunca suelta en una línea de
+   texto. Al hover, el título se subraya y la flecha avanza 4 px, como
+   el enlace .case-link; el panel no cambia de color para no romper
+   la paleta. El :visited y el :hover propios blindan el panel contra
+   los a:visited / a:hover globales de Minima (color azul fijo y
+   subrayado en todo el panel). */
+.case-next-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: 1 1 100%;
+  padding: 1.1rem 1.25rem;
+  text-decoration: none;
+  background-color: var(--panel);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 27px, var(--panel-grid) 27px 28px),
+    repeating-linear-gradient(90deg, transparent 0 27px, var(--panel-grid) 27px 28px);
+  color: var(--panel-text);
+  border-radius: 14px;
 }
 
+.case-next-panel:visited {
+  color: var(--panel-text);
+}
+
+.case-next-panel:hover {
+  color: var(--panel-text);
+  text-decoration: none;
+}
+
+.case-next-panel:hover .case-next-title {
+  text-decoration: underline;
+}
+
+.case-next-panel:hover .case-next-arrow {
+  transform: translateX(4px);
+}
+
+.case-next-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.case-next-label {
+  display: block;
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--panel-muted);
+}
+
+.case-next-title {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--panel-text);
+}
+
+.case-next-metric {
+  font-size: 0.9rem;
+  color: var(--gold-panel);
+}
+
+.case-next-metric strong {
+  color: var(--gold-panel);
+}
+
+.case-next-arrow {
+  flex: none;
+  color: var(--gold-panel);
+  transition: transform 0.2s ease;
+}
+
+.case-next-arrow svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
+/* "Ver todos": tratamiento secundario visible, no texto plano. */
 .case-nav-all {
   color: var(--muted);
   font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  text-decoration: none;
+}
+
+.case-nav-all:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* ---------- Pie ---------- */
@@ -1558,6 +1750,20 @@ html[lang="en"] .project-meta::before {
   }
 }
 
+/* Entrada del panel hamburguesa (V34, 5 dic 2026): fundido + subida
+   de 8 px en 0.2 s. Con movimiento reducido, el bloque
+   prefers-reduced-motion anula la animación (animation: none). */
+@keyframes nav-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 800px) {
   .metrics {
     grid-template-columns: repeat(2, 1fr);
@@ -1612,6 +1818,7 @@ html[lang="en"] .project-meta::before {
     border-bottom: 1px solid var(--border);
     box-shadow: 0 12px 24px var(--shadow);
     padding: 0.25rem 24px 0.5rem;
+    animation: nav-panel-in 0.2s ease;
   }
 
   .site-nav.open a {
@@ -1686,6 +1893,10 @@ html[lang="en"] .project-meta::before {
   *::before,
   *::after {
     transition: none !important;
+    /* V34: antes solo se anulaban las transitions; la animación de
+       entrada del panel (.site-nav.open, nav-panel-in) es una
+       animation y se dispararía igual con movimiento reducido. */
+    animation: none !important;
   }
 
   ::view-transition-group(root) {
