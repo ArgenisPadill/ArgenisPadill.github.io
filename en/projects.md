@@ -8,11 +8,6 @@ lang_ref: /proyectos/
 
 # Case studies
 
-Six case studies, ordered from most recent to oldest. Each one shows
-the problem, what I did, the decisions and the results. Everything
-else — my full story, role by role — is on the
-[experience timeline]({{ "/en/experience/" | relative_url }}).
-
 {% assign ordered = site.projects_en | sort: "date" | reverse %}
 <div class="projects-grid">
 {% for project in ordered %}
@@ -21,9 +16,6 @@ else — my full story, role by role — is on the
 </div>
 
 ## Other project
-
-This one is not a delivery case study. It is listed separately,
-with its label, because it shows what I learn and build.
 
 <div class="other-grid" markdown="1">
 

@@ -16,7 +16,6 @@ lang_ref: /sobre-mi/
 <div class="quick-facts">
 <div class="quick-fact"><span class="quick-fact-label">Location</span><span class="quick-fact-value">Xalapa, Veracruz, Mexico</span></div>
 <div class="quick-fact"><span class="quick-fact-label">Availability</span><span class="quick-fact-value">Immediate</span></div>
-<div class="quick-fact"><span class="quick-fact-label">Start</span><span class="quick-fact-value">Immediate</span></div>
 <div class="quick-fact"><span class="quick-fact-label">Teaching</span><span class="quick-fact-value">Universidad UX</span></div>
 </div>
 
@@ -34,14 +33,11 @@ were assigned to each team member; the tasks were independent, with
 little connection between areas or between staff, but once delivered
 they came together and the main task was completed.
 
-I don't use methodology names I never used: my real way of working
-is this, in phases and by tasks.
-
 ## Availability
 
 Remote, Mexico and Latin America, full-time, immediate start. The
 only remote-work experience I have is SESVER during the pandemic,
-working from home over VPN. I am now deliberately looking for remote
+working from home over VPN. I am now looking for remote
 work.
 
 ## English
@@ -55,12 +51,13 @@ certification. When in doubt I use translators.
 <div class="edu-card">
 <p><strong>Master's in Data Science for Business</strong></p>
 <p>Universidad Tecnológica Latinoamericana en Línea (UTEL)</p>
-<p><span class="edu-period">Jan 2023 – May 2024</span></p>
+<p><span class="edu-period">Professional license 14642098</span></p>
+<p>U.S. equivalence: Master of Science in Business Analytics — evaluated by Josef Silny & Associates, Inc.</p>
 </div>
 <div class="edu-card">
 <p><strong>Bachelor's Degree in Information Technology and Systems Engineering</strong></p>
 <p>Universidad del Valle de México (UVM)</p>
-<p><span class="edu-period">May 2018 – Dec 2022</span></p>
+<p><span class="edu-period">Professional license 12743215</span></p>
 </div>
 </div>
 

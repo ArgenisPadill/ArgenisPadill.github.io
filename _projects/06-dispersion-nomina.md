@@ -16,9 +16,7 @@ lang: es
 lang_ref: /en/projects/06-dispersion-nomina/
 ---
 
-Diseño y desarrollo desde cero de 3 sistemas institucionales de misión
-crítica —Dispersión de Nómina, Conciliación de ISR y Reportes de
-Nómina— para SESVER.
+Diseñé y desarrollé desde cero 3 sistemas institucionales de misión crítica —Dispersión de Nómina, Conciliación de ISR y Reportes de Nómina— para SESVER.
 
 ## Problema
 
@@ -32,9 +30,7 @@ conciliar los flujos fiscales con el SAT.
 Junto con otro programador, diseñé y desarrollé desde cero los 3
 sistemas, en SQL Server, ASP.NET, C#, C++ y Java: modelo
 entidad-relación, vistas, stored procedures y triggers. Trabajábamos
-en ciclos operativos de 10 días: Nómina entregaba los archivos cada
-10 días para cargar la base de datos, el CFDI llegaba igual cada
-10 días, y teníamos 10 días para hacer la conciliación. Cada módulo
+en ciclos operativos de 10 días: Nómina entregaba los archivos para cargar la base de datos, el CFDI llegaba en ese mismo ciclo y teníamos 10 días para hacer la conciliación. Cada módulo
 tardaba de 6 a 8 meses entre dos personas: primero la conciliación
 (análisis de las reglas) y después la programación del sistema.
 
@@ -48,16 +44,9 @@ tardaba de 6 a 8 meses entre dos personas: primero la conciliación
 
 ## Resultados
 
-Aproximadamente 50,000 pagos quincenales procesados y validados para
-16 nóminas (8 estatales y 8 federales) en más de 20 hospitales, con
-30 usuarios, y aproximadamente $3 millones de pesos mensuales de ISR
-validados mediante cruce de metadatos XML del SAT. Los procesos
-manuales y en Excel quedaron sustituidos por sistemas automatizados.
+Aproximadamente 50,000 pagos quincenales procesados y validados y $3 millones mensuales de ISR validados mediante cruce de metadatos XML del SAT. Los procesos manuales y en Excel quedaron sustituidos por sistemas automatizados.
 {: .nota}
 
 ## Qué aprendí
 
-En sistemas de nómina, el análisis de las reglas vale tanto como el
-código: un stored procedure no puede conciliar lo que nadie definió.
-Por eso cada módulo empezaba por la conciliación y terminaba en
-programación.
+En sistemas de nómina, el análisis de las reglas vale tanto como el código: un stored procedure no puede conciliar lo que nadie definió.

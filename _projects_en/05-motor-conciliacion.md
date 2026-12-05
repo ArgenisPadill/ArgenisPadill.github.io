@@ -16,8 +16,7 @@ lang: en
 lang_ref: /proyectos/05-motor-conciliacion/
 ---
 
-Design and construction of a relational database and a financial
-data analysis and reconciliation engine for Tax Enforcement.
+I designed and built a relational database and a financial data analysis and reconciliation engine for Tax Enforcement.
 
 ## The problem
 
@@ -44,10 +43,7 @@ tabulation tables.
 
 ## Results
 
-Approximately $2 million MXN of ISR collected per year and
-$22.4 million MXN collected in total accumulated. Both figures are
-correct in their frame: one is annual and the other is the
-accumulated total.
+Approximately $2 million MXN of ISR collected per year and $22.4 million MXN collected in total.
 {: .nota}
 
 ## What I learned

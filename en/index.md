@@ -45,16 +45,13 @@ operating cycles: Payroll delivered the files every 10 days and we
 had 10 days for reconciliation. At the Civil Registry, 3–4 tasks per
 week were assigned to each team member; the tasks were independent
 and, once delivered, they came together to complete the main task.
-
-This portfolio does not repeat my CV: it proves it. Each case study
-shows the problem, what I did, the decisions I made and the results.
 </section>
 
 <section class="home-band" markdown="1">
 <div class="home-band-inner" markdown="1">
 <p class="eyebrow">SKILLS</p>
 
-## Skills at a glance
+## Skills
 
 <div class="skills-grid">
 {% for grupo in site.data.skills_en %}

@@ -45,16 +45,13 @@ entregaba los archivos cada 10 días y teníamos 10 días para la
 conciliación. En Registro Civil se asignaban 3–4 tareas por semana a
 cada miembro del equipo; las tareas eran independientes y al entregar
 se unían para terminar la tarea principal.
-
-Este portafolio no repite mi CV: lo prueba. Cada estudio de caso muestra
-el problema, lo que yo hice, las decisiones que tomé y los resultados.
 </section>
 
 <section class="home-band" markdown="1">
 <div class="home-band-inner" markdown="1">
 <p class="eyebrow">HABILIDADES</p>
 
-## Habilidades, en resumen
+## Habilidades
 
 <div class="skills-grid">
 {% for grupo in site.data.skills %}

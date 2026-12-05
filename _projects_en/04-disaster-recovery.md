@@ -15,8 +15,7 @@ lang: en
 lang_ref: /proyectos/04-disaster-recovery/
 ---
 
-Recovery of an Active Directory server damaged by a lightning strike
-and stabilization of the agency's critical infrastructure.
+I recovered an Active Directory server damaged by a lightning strike and stabilized the agency's critical infrastructure.
 
 ## The problem
 
@@ -43,8 +42,7 @@ computers.
 
 ## Results
 
-Active Directory server fully recovered, with zero data loss, and
-service restored for the 60 computers affected by the fiber cut.
+I fully recovered the server, with zero data loss, and restored service to the 60 computers affected by the fiber cut.
 {: .nota}
 
 ## What I learned

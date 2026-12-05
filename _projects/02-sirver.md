@@ -16,9 +16,7 @@ lang: es
 lang_ref: /en/projects/02-sirver/
 ---
 
-Diseño e implementación del sistema institucional propio SIRVER y de
-su módulo de validación masiva de CURP en la red estatal de 212
-oficialías.
+Diseñé e implementé el sistema institucional SIRVER y su módulo de validación masiva de CURP en la red estatal de 212 oficialías.
 
 ## Problema
 

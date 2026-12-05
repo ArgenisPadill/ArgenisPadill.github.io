@@ -15,9 +15,7 @@ lang: es
 lang_ref: /en/projects/03-despliegue-biometrico/
 ---
 
-Modernización de infraestructura y despliegue biométrico a nivel
-estatal: adquisición de estaciones, registro de operadores y
-municipios, vinculación ante RENAPO y modernización del SITE central.
+Modernicé la infraestructura y coordiné el despliegue biométrico a nivel estatal: adquisición de estaciones, registro de operadores y municipios, vinculación ante RENAPO y modernización del SITE central.
 
 ## Problema
 

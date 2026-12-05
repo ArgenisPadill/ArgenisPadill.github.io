@@ -16,10 +16,7 @@ lang: en
 lang_ref: /proyectos/02-sirver/
 ---
 
-Design and implementation of the in-house SIRVER system and its mass
-validation module for CURP — Mexico's unique population registry
-code (Clave Única de Registro de Población) — across the state's
-network of 212 civil registry offices.
+I designed and implemented the in-house SIRVER system and its mass validation module for CURP — Mexico's unique population registry code (Clave Única de Registro de Población) — across the state's network of 212 civil registry offices.
 
 ## The problem
 

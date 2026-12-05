@@ -8,9 +8,7 @@ lang_ref: /en/experience/
 
 # Experiencia
 
-Línea de experiencia, de más reciente a más antigua. Cada puesto
-enlaza con los estudios de caso que lo prueban. La historia completa,
-con logros medidos, está en mi CV.
+Tengo 12+ años de experiencia formal en TI, desde febrero de 2014.
 
 <div class="timeline">
 {% for puesto in site.data.experience %}

@@ -8,9 +8,7 @@ lang_ref: /experiencia/
 
 # Experience
 
-Career timeline, from most recent to oldest. Each role links to the
-case studies that prove it. The full story, with measured
-achievements, is in my CV.
+I have 12+ years of formal IT experience, since February 2014.
 
 <div class="timeline">
 {% for puesto in site.data.experience_en %}

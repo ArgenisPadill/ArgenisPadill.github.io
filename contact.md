@@ -27,8 +27,7 @@ lang_ref: /en/contact/
 
 <div class="cv-card">
   <h2>CV en PDF</h2>
-  <p>Descarga mi CV completo en PDF (4 páginas, contenido aprobado, con
-  Learn English como proyecto personal):</p>
+  <p>Descarga mi CV en PDF:</p>
   <div class="cv-buttons">
     <a class="btn btn-primary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV (Español)</a>
     <a class="btn btn-secondary" href="{{ "/assets/files/cv-en.pdf" | relative_url }}">Download CV (English)</a>

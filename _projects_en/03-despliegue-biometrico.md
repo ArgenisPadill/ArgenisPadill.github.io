@@ -15,10 +15,7 @@ lang: en
 lang_ref: /proyectos/03-despliegue-biometrico/
 ---
 
-Infrastructure modernization and statewide biometric rollout:
-station procurement, operator and municipality registration, linkage
-with RENAPO — Mexico's National Population Registry — and
-modernization of the central SITE.
+I modernized the infrastructure and coordinated the statewide biometric rollout: station procurement, operator and municipality registration, linkage with RENAPO — Mexico's National Population Registry — and modernization of the central SITE.
 
 ## The problem
 

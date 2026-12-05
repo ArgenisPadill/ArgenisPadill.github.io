@@ -16,7 +16,6 @@ lang_ref: /en/about/
 <div class="quick-facts">
 <div class="quick-fact"><span class="quick-fact-label">Ubicación</span><span class="quick-fact-value">Xalapa, Veracruz, México</span></div>
 <div class="quick-fact"><span class="quick-fact-label">Disponibilidad</span><span class="quick-fact-value">Inmediata</span></div>
-<div class="quick-fact"><span class="quick-fact-label">Inicio</span><span class="quick-fact-value">Inmediato</span></div>
 <div class="quick-fact"><span class="quick-fact-label">Docencia</span><span class="quick-fact-value">Universidad UX</span></div>
 </div>
 
@@ -34,15 +33,12 @@ asignaban 3–4 tareas por semana a cada miembro del equipo; las tareas
 eran independientes, sin mucha relación entre áreas ni entre el personal,
 pero al entregar se unían y se terminaba la tarea principal.
 
-No uso nombres de metodologías que no usé: mi forma real de trabajar
-es esa, por fases y por tareas.
-
 ## Disponibilidad
 
 Remoto, México y América Latina, jornada completa, inicio inmediato.
 La única experiencia de trabajo remoto que tengo es la de SESVER
 durante la pandemia, trabajando desde casa por VPN. Busco ahora un
-trabajo remoto de forma deliberada.
+trabajo remoto.
 
 ## Inglés
 
@@ -55,12 +51,13 @@ certificación. Con dudas uso traductores.
 <div class="edu-card">
 <p><strong>Maestría en Ciencia de Datos para Negocios</strong></p>
 <p>Universidad Tecnológica Latinoamericana en Línea (UTEL)</p>
-<p><span class="edu-period">ene 2023 – may 2024</span></p>
+<p><span class="edu-period">Cédula profesional 14642098</span></p>
+<p>Equivalencia en EE. UU.: Master of Science in Business Analytics — evaluación de Josef Silny & Associates, Inc.</p>
 </div>
 <div class="edu-card">
 <p><strong>Licenciatura en Ingeniería en Tecnologías y Sistemas de Información</strong></p>
 <p>Universidad del Valle de México (UVM)</p>
-<p><span class="edu-period">may 2018 – dic 2022</span></p>
+<p><span class="edu-period">Cédula profesional 12743215</span></p>
 </div>
 </div>
 

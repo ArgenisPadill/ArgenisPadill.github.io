@@ -15,9 +15,7 @@ lang: es
 lang_ref: /en/projects/04-disaster-recovery/
 ---
 
-Recuperación de un servidor de Active Directory dañado por una
-descarga eléctrica y estabilización de la infraestructura crítica de
-la dependencia.
+Recuperé un servidor de Active Directory dañado por una descarga eléctrica y estabilicé la infraestructura crítica de la dependencia.
 
 ## Problema
 
@@ -45,9 +43,7 @@ equipos afectados.
 
 ## Resultados
 
-Servidor de Active Directory recuperado totalmente, con cero pérdida
-de datos, y servicio restablecido para los 60
-equipos afectados por el corte de fibra.
+Recuperé el servidor por completo, sin perder datos, y restablecí el servicio a los 60 equipos afectados por el corte de fibra.
 {: .nota}
 
 ## Qué aprendí

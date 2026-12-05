@@ -16,8 +16,7 @@ lang: es
 lang_ref: /en/projects/05-motor-conciliacion/
 ---
 
-Diseño y construcción de una base de datos relacional y de un motor
-de análisis y conciliación de datos financieros para Ejecución Fiscal.
+Diseñé y construí una base de datos relacional y un motor de análisis y conciliación de datos financieros para Ejecución Fiscal.
 
 ## Problema
 
@@ -30,7 +29,7 @@ con sus comprobantes fiscales.
 
 Como Analista de Datos, diseñé y construí una base de datos relacional
 para extraer, centralizar y procesar la información mediante consultas
-SQL, y automatizó la conciliación de aproximadamente 2,500 pagos
+SQL, y automaticé la conciliación de aproximadamente 2,500 pagos
 quincenales de nómina e ISR. La conciliación cruzó los metadatos XML
 del SAT conforme a las tablas de tabulaciones.
 
@@ -44,9 +43,7 @@ del SAT conforme a las tablas de tabulaciones.
 
 ## Resultados
 
-Aproximadamente $2 millones de pesos de ISR recaudado al año y
-$22.4 millones MXN recaudados en total acumulado. Ambas cifras son
-correctas en su marco: una es anual y la otra es el acumulado.
+Aproximadamente $2 millones MXN de ISR recaudado al año y $22.4 millones MXN en total acumulado.
 {: .nota}
 
 ## Qué aprendí

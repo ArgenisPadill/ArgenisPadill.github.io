@@ -16,9 +16,7 @@ lang: en
 lang_ref: /proyectos/06-dispersion-nomina/
 ---
 
-Design and development from scratch of 3 mission-critical
-institutional systems — Payroll Disbursement, ISR Reconciliation
-and Payroll Reporting — for SESVER.
+I designed and developed from scratch 3 mission-critical institutional systems — Payroll Disbursement, ISR Reconciliation and Payroll Reporting — for SESVER.
 
 ## The problem
 
@@ -33,9 +31,7 @@ reconciled with the SAT.
 Together with another programmer, I designed and developed the 3
 systems from scratch, in SQL Server, ASP.NET, C#, C++ and Java:
 entity-relationship model, views, stored procedures and triggers. We
-worked in 10-day operating cycles: Payroll delivered the files every
-10 days to load the database, the CFDI arrived the same way every 10
-days, and we had 10 days to do the reconciliation. Each module took
+worked in 10-day operating cycles: Payroll delivered the files to load the database, the CFDI arrived in the same cycle, and we had 10 days to do the reconciliation. Each module took
 6 to 8 months between two people: first the reconciliation (analysis
 of the rules) and then programming the system.
 
@@ -49,16 +45,9 @@ of the rules) and then programming the system.
 
 ## Results
 
-Approximately 50,000 biweekly payments processed and validated for
-16 payrolls (8 state and 8 federal) in more than 20 hospitals, with
-30 users, and approximately $3 million MXN per month of ISR validated
-by cross-checking SAT XML metadata. The manual processes and Excel
-were replaced by automated systems.
+Approximately 50,000 biweekly payments processed and validated, and approximately $3 million MXN per month of ISR validated by cross-checking SAT XML metadata. The manual processes and Excel were replaced by automated systems.
 {: .nota}
 
 ## What I learned
 
-In payroll systems, analyzing the rules is worth as much as the
-code: a stored procedure cannot reconcile what nobody defined. That
-is why each module started with reconciliation and ended in
-programming.
+In payroll systems, analyzing the rules is worth as much as the code: a stored procedure cannot reconcile what nobody defined.

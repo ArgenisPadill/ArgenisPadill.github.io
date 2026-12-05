@@ -27,8 +27,7 @@ Do you have a vacancy or a project in mind? Write to me.
 
 <div class="cv-card">
   <h2>CV in PDF</h2>
-  <p>Download my full CV in PDF (4 pages, approved content, with
-  Learn English as a personal project):</p>
+  <p>Download my CV in PDF:</p>
   <div class="cv-buttons">
     <a class="btn btn-primary" href="{{ "/assets/files/cv-en.pdf" | relative_url }}">Download CV (English)</a>
     <a class="btn btn-secondary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV (Español)</a>
