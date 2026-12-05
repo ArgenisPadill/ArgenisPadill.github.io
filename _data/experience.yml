@@ -13,8 +13,8 @@
   alcance: Red estatal de 212 oficialías, más de 185 usuarios, equipo de 5 personas
   logros:
     - Sistema SIRVER y validación de aproximadamente 150,000 CURP en 212 oficialías.
-    - Despliegue biométrico estatal: de 9 a 83+ estaciones.
-    - Auditoría del padrón SID: de 2,000 a 1,350 cuentas controladas documentalmente.
+    - "Despliegue biométrico estatal: de 9 a 83+ estaciones."
+    - "Auditoría del padrón SID: de 2,000 a 1,350 cuentas controladas documentalmente."
     - Recuperación de Active Directory con Clonezilla, cero pérdida de datos.
 
 - puesto: Analista Especializado (área de informática)
@@ -22,7 +22,7 @@
   periodo: nov 2022 – dic 2024
   alcance: Soporte técnico a un parque de más de 200 equipos
   logros:
-    - Soporte integral a usuarios: hardware, software, impresoras y red.
+    - "Soporte integral a usuarios: hardware, software, impresoras y red."
     - Soporte de primera línea al sistema institucional de fugas y alcantarillado; operación y consulta en base de datos Firebird.
 
 - puesto: Analista de Datos
@@ -31,14 +31,14 @@
   alcance: Conciliación de nómina e ISR
   logros:
     - Automatización de la conciliación de aproximadamente 2,500 pagos quincenales de nómina e ISR.
-    - Recaudación de ISR: aproximadamente $2 millones anuales; $22.4 millones MXN en total acumulado.
+    - "Recaudación de ISR: aproximadamente $2 millones anuales; $22.4 millones MXN en total acumulado."
 
 - puesto: Programador / Administrador de Bases de Datos
   organizacion: Servicios de Salud de Veracruz (SESVER)
   periodo: may 2018 – mar 2022
   alcance: Área de Sistematización de Pagos, 20 hospitales, 30 usuarios
   logros:
-    - Diseño y desarrollo desde cero, con otro programador, de 3 sistemas de misión crítica: Dispersión de Nómina, Conciliación de ISR y Reportes de Nómina.
+    - "Diseño y desarrollo desde cero, con otro programador, de 3 sistemas de misión crítica: Dispersión de Nómina, Conciliación de ISR y Reportes de Nómina."
     - Procesamiento y validación de aproximadamente 50,000 pagos quincenales para 16 nóminas.
 
 - puesto: Especialista en Soporte Técnico e Infraestructura

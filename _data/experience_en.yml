@@ -14,8 +14,8 @@
   alcance: Statewide network of 212 civil registry offices, 185+ users, team of 5
   logros:
     - SIRVER system and validation of approximately 150,000 CURP across 212 civil registry offices.
-    - Statewide biometric rollout: from 9 to 83+ stations.
-    - SID registry audit: from 2,000 to 1,350 document-controlled accounts.
+    - "Statewide biometric rollout: from 9 to 83+ stations."
+    - "SID registry audit: from 2,000 to 1,350 document-controlled accounts."
     - Active Directory recovery with Clonezilla, zero data loss.
 
 - puesto: Specialized Analyst (IT area)
@@ -23,7 +23,7 @@
   periodo: Nov 2022 – Dec 2024
   alcance: Technical support for a fleet of 200+ computers
   logros:
-    - Full user support: hardware, software, printers and network.
+    - "Full user support: hardware, software, printers and network."
     - First-line support for the institutional water-leak and sewerage system; database operation and queries in Firebird.
 
 - puesto: Data Analyst
@@ -32,14 +32,14 @@
   alcance: Payroll and ISR (income tax) reconciliation
   logros:
     - Automation of the reconciliation of approximately 2,500 biweekly payroll and ISR payments.
-    - ISR collection: approximately $2 million per year; $22.4 million MXN in total accumulated.
+    - "ISR collection: approximately $2 million per year; $22.4 million MXN in total accumulated."
 
 - puesto: Programmer / Database Administrator
   organizacion: Servicios de Salud de Veracruz (SESVER)
   periodo: May 2018 – Mar 2022
   alcance: Payments Systematization area, 20 hospitals, 30 users
   logros:
-    - Design and development from scratch, with another programmer, of 3 mission-critical systems: Payroll Disbursement, ISR Reconciliation and Payroll Reporting.
+    - "Design and development from scratch, with another programmer, of 3 mission-critical systems: Payroll Disbursement, ISR Reconciliation and Payroll Reporting."
     - Processing and validation of approximately 50,000 biweekly payments for 16 payrolls.
 
 - puesto: Technical Support and Infrastructure Specialist

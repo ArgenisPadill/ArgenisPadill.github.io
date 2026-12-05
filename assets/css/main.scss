@@ -799,8 +799,11 @@ a.btn-secondary:visited {
 /* Etiqueta mono sobre el número de cada métrica del inicio (V7,
    5 dic 2026): AÑOS / OFICIALÍAS / CURP / ESTACIONES (YEARS /
    OFFICES / CURP / STATIONS en inglés). Va como primer hijo del
-   <li class="metric"> y explica qué mide la cifra. */
-.metric-label {
+   <li class="metric"> y explica qué mide la cifra. El selector es
+   .metric span.metric-label (0,2,1) y no .metric-label (0,1,0):
+   .metric span (0,1,1) pone color muted a los <span> de la tarjeta
+   y le ganaría al dorado. */
+.metric span.metric-label {
   display: block;
   font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.72rem;
