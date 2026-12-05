@@ -48,6 +48,7 @@ equipos afectados.
 Servidor de Active Directory recuperado totalmente, con cero pérdida
 de datos, y servicio restablecido para los 60
 equipos afectados por el corte de fibra.
+{: .nota}
 
 ## Qué aprendí
 

@@ -57,6 +57,7 @@ personal data.
 
 The site has been live since November 2026, with Phase 1 published
 and the repository public on GitHub.
+{: .nota}
 
 **Honest note:** this is a personal project in development, with no
 client and no payment. It is not enterprise production or a

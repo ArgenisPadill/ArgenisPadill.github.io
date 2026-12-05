@@ -100,6 +100,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -149,6 +150,38 @@ h3 {
 .page-content .wrapper > ol,
 .home > p {
   max-width: 68ch;
+}
+
+/* Texto justificado (5 dic 2026): solo texto corrido — párrafos y
+   listas hijas directas de contenido, el cuerpo de la línea de
+   experiencia y de las tarjetas. NO encabezados, eyebrows,
+   navegación, botones, métricas, píldoras, pie ni tablas: esos
+   selectores ya los excluyen por construcción. Los <p> de una sola
+   línea (eyebrows, enlaces) no cambian visualmente con justify
+   (la última línea queda a la izquierda), así que no hacen falta
+   exclusiones :not(). La 404 queda fuera sola: sus párrafos viven
+   dentro de .not-found, no son hijos directos de .wrapper. */
+.project > p,
+.project > ul,
+.project > ol,
+.page-content .wrapper > p,
+.page-content .wrapper > ul,
+.page-content .wrapper > ol,
+.home > p,
+.timeline-item p,
+.timeline-item ul,
+.card-body > p,
+.other-card p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Excepción: el párrafo del botón centrado "Ver todos los estudios
+   de caso" (V32) es hijo directo de .home; .home > p (0,1,1) le
+   ganaría a .home-more (0,1,0) y el botón quedaría a la izquierda.
+   Este selector (0,2,1) restaura su centrado. */
+.home > p.home-more {
+  text-align: center;
 }
 
 a {
@@ -674,10 +707,37 @@ a.btn-secondary:visited {
   color: var(--gold);
 }
 
-.hero .hero-meta {
-  color: var(--muted);
-  font-size: 0.98rem;
-  margin-bottom: 1.1rem;
+/* Píldoras del hero (V5, 5 dic 2026): 4 datos clave como píldoras
+   (ubicación, disponibilidad, modo de trabajo, idioma). Fondo
+   var(--surface) + borde, no var(--chip-bg): el fondo del hero es
+   var(--bg-soft) (#eef2f7 en claro), igual que var(--chip-bg), y
+   las píldoras se perderían en él. */
+.hero-pills {
+  list-style: none;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hero-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--chip-text);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+}
+
+.hero-pills .hero-pill-icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
 }
 
 .hero-actions {
@@ -734,6 +794,21 @@ a.btn-secondary:visited {
   margin-top: 0.3rem;
   font-size: 0.88rem;
   color: var(--muted);
+}
+
+/* Etiqueta mono sobre el número de cada métrica del inicio (V7,
+   5 dic 2026): AÑOS / OFICIALÍAS / CURP / ESTACIONES (YEARS /
+   OFFICES / CURP / STATIONS en inglés). Va como primer hijo del
+   <li class="metric"> y explica qué mide la cifra. */
+.metric-label {
+  display: block;
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
 }
 
 /* ---------- Tarjetas de estudios de caso ---------- */
@@ -862,6 +937,52 @@ a.btn-secondary:visited {
   font-size: 0.9rem;
   color: var(--muted);
   margin-bottom: 0.5rem;
+}
+
+/* Enlace "Leer el estudio de caso" (V19, 5 dic 2026): la flecha
+   se desliza 4 px al pasar el cursor. El bloque global
+   prefers-reduced-motion ya anula transiciones, así que el
+   deslizamiento queda desactivado ahí automáticamente. */
+.case-link {
+  font-weight: 700;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+}
+
+.case-link .icon-arrow {
+  transition: transform 0.2s ease;
+}
+
+.case-link:hover .icon-arrow {
+  transform: translateX(4px);
+}
+
+/* Flechas SVG en línea (V40, 5 dic 2026): las emite
+   _includes/arrow.html. 1em hereda el tamaño de la fuente del
+   contexto; vertical-align la centra en la línea de texto. */
+.icon-arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  flex: none;
+}
+
+a .icon-arrow--right,
+.btn .icon-arrow--right {
+  margin-left: 0.35em;
+}
+
+.icon-arrow--left {
+  margin-right: 0.35em;
+  margin-left: 0;
+}
+
+.back-to-top .icon-arrow {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
 }
 
 /* Las píldoras muestran las demás métricas; la principal ya está
@@ -1156,10 +1277,25 @@ a.btn-secondary:visited {
   font-size: 0.95rem;
 }
 
+/* Rol del caso como etiqueta mono (V12, 5 dic 2026): misma pila
+   mono y estilo eyebrow que .eyebrow; el texto del rol viene del
+   front matter y se mayusculiza con text-transform. */
 .project-meta {
-  font-size: 0.95rem;
-  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
   margin-bottom: 1rem;
+}
+
+.project-meta::before {
+  content: "Rol · ";
+}
+
+html[lang="en"] .project-meta::before {
+  content: "Role · ";
 }
 
 .nota {
@@ -1196,6 +1332,23 @@ a.btn-secondary:visited {
   justify-content: center;
   flex-wrap: wrap;
   margin-top: 1.5rem;
+}
+
+/* Enlace "Volver a todos los estudios de caso" al inicio de cada
+   página de caso (V25, 5 dic 2026): discreto en gris, acento al
+   pasar el cursor. */
+.case-back-top {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.case-back-top a {
+  color: var(--muted);
+}
+
+.case-back-top a:hover {
+  color: var(--accent);
 }
 
 /* Navegación al final de cada estudio de caso: el siguiente caso
@@ -1293,15 +1446,23 @@ a.btn-secondary:visited {
 
 /* Escritorio: hero con avatar y texto lado a lado y contenido más ancho. */
 @media (min-width: 1000px) {
+  /* Hero más bajo solo en escritorio (V3, 5 dic 2026): 1.75rem
+     arriba en vez de 2.5rem; la regla base .hero no se toca, en
+     móvil queda en 2.5rem. */
+  .hero {
+    padding-top: 1.75rem;
+  }
+
   .hero-top {
     flex-wrap: nowrap;
     gap: 2.5rem;
   }
 
+  /* Retrato más grande en escritorio (V8, 5 dic 2026): de 180 a 200 px. */
   .hero-avatar {
-    width: 180px;
-    height: 180px;
-    flex-basis: 180px;
+    width: 200px;
+    height: 200px;
+    flex-basis: 200px;
   }
 
   .hero h1 {

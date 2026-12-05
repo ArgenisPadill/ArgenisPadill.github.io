@@ -56,6 +56,7 @@ El avance se guarda en localStorage: sin cuentas y sin datos personales.
 
 El sitio está en vivo desde noviembre de 2026, con la Fase 1 publicada
 y el repositorio público en GitHub.
+{: .nota}
 
 **Aclaración honesta:** es un proyecto personal en desarrollo, sin
 cliente ni pago. No es producción empresarial ni un producto comercial,

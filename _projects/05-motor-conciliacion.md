@@ -47,6 +47,7 @@ del SAT conforme a las tablas de tabulaciones.
 Aproximadamente $2 millones de pesos de ISR recaudado al año y
 $22.4 millones MXN recaudados en total acumulado. Ambas cifras son
 correctas en su marco: una es anual y la otra es el acumulado.
+{: .nota}
 
 ## Qué aprendí
 

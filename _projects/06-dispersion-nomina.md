@@ -53,6 +53,7 @@ Aproximadamente 50,000 pagos quincenales procesados y validados para
 30 usuarios, y aproximadamente $3 millones de pesos mensuales de ISR
 validados mediante cruce de metadatos XML del SAT. Los procesos
 manuales y en Excel quedaron sustituidos por sistemas automatizados.
+{: .nota}
 
 ## Qué aprendí
 

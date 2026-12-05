@@ -27,8 +27,8 @@ layout: default
   </div>
 
   {% if page.lang == "en" %}
-  <p class="home-more"><a class="btn btn-secondary" href="{{ "/en/projects/" | relative_url }}">View all case studies →</a></p>
+  <p class="home-more"><a class="btn btn-secondary" href="{{ "/en/projects/" | relative_url }}">View all case studies {% include arrow.html dir="right" %}</a></p>
   {% else %}
-  <p class="home-more"><a class="btn btn-secondary" href="{{ "/proyectos/" | relative_url }}">Ver todos los estudios de caso →</a></p>
+  <p class="home-more"><a class="btn btn-secondary" href="{{ "/proyectos/" | relative_url }}">Ver todos los estudios de caso {% include arrow.html dir="right" %}</a></p>
   {% endif %}
 </div>

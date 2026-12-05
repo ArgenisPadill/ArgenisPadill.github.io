@@ -45,6 +45,7 @@ computers.
 
 Active Directory server fully recovered, with zero data loss, and
 service restored for the 60 computers affected by the fiber cut.
+{: .nota}
 
 ## What I learned
 

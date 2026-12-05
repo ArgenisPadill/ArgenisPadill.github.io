@@ -47,6 +47,7 @@ of the central SITE.
 ## Results
 
 From 9 to 83 or more biometric stations in operation.
+{: .nota}
 
 ## What I learned
 

@@ -12,8 +12,12 @@ lang_ref: /en/
       <h1>Argenis Alain Gustavo Padilla Córdoba</h1>
       <p class="pitch">Director de <span class="pitch-highlight">Proyectos de TI</span>. Lidero equipos y sistemas de
       misión crítica, del diseño a la operación, con resultados medibles.</p>
-      <p class="hero-meta">Xalapa, Veracruz, México · Remoto, México y América Latina ·
-      Jornada completa · Inicio inmediato</p>
+      <ul class="hero-pills">
+        <li><svg class="hero-pill-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Xalapa, Veracruz, México</li>
+        <li><svg class="hero-pill-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Remoto, México y América Latina</li>
+        <li><svg class="hero-pill-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Jornada completa</li>
+        <li><svg class="hero-pill-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Inicio inmediato</li>
+      </ul>
       <p class="hero-actions">
         <a class="btn btn-primary" href="{{ "/proyectos/" | relative_url }}">Ver estudios de caso</a>
         <a class="btn btn-secondary" href="{{ "/contacto/" | relative_url }}">Contacto</a>
@@ -23,10 +27,10 @@ lang_ref: /en/
 
   <p class="eyebrow">EN NÚMEROS</p>
   <ul class="metrics">
-    <li class="metric"><strong>12+ años</strong><span>De experiencia formal en TI, desde febrero de 2014</span></li>
-    <li class="metric"><strong>212</strong><span>Oficialías en la red estatal que dirigí en Registro Civil</span></li>
-    <li class="metric"><strong>~150,000</strong><span>CURP validadas con el sistema SIRVER</span></li>
-    <li class="metric"><strong>9 → 83+</strong><span>Estaciones biométricas en operación</span></li>
+    <li class="metric"><span class="metric-label">AÑOS</span><strong>12+ años</strong><span>Desde febrero de 2014</span></li>
+    <li class="metric"><span class="metric-label">OFICIALÍAS</span><strong>212</strong><span>Red estatal del Registro Civil</span></li>
+    <li class="metric"><span class="metric-label">CURP</span><strong>~150,000</strong><span>Validadas con el sistema SIRVER</span></li>
+    <li class="metric"><span class="metric-label">ESTACIONES</span><strong>9 → 83+</strong><span>Biométricas en operación</span></li>
   </ul>
 </div>
 
@@ -62,4 +66,4 @@ el problema, lo que yo hice, las decisiones que tomé y los resultados.
 {% endfor %}
 </div>
 
-<p><a class="btn btn-secondary btn-small" href="{{ "/sobre-mi/" | relative_url }}">Más sobre mí →</a></p>
+<p><a class="btn btn-secondary btn-small" href="{{ "/sobre-mi/" | relative_url }}">Más sobre mí {% include arrow.html dir="right" %}</a></p>

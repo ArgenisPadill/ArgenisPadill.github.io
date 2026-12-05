@@ -23,6 +23,6 @@
       {% endfor %}
     </ul>
     {% endif %}
-    <p><a href="{{ include.project.url | relative_url }}">{% if include.project.lang == "en" %}Read the case study →{% else %}Leer el estudio de caso →{% endif %}</a></p>
+    <p><a class="case-link" href="{{ include.project.url | relative_url }}">{% if include.project.lang == "en" %}Read the case study {% include arrow.html dir="right" %}{% else %}Leer el estudio de caso {% include arrow.html dir="right" %}{% endif %}</a></p>
   </div>
 </article>

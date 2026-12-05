@@ -54,6 +54,7 @@ Approximately 50,000 biweekly payments processed and validated for
 30 users, and approximately $3 million MXN per month of ISR validated
 by cross-checking SAT XML metadata. The manual processes and Excel
 were replaced by automated systems.
+{: .nota}
 
 ## What I learned
 

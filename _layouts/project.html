@@ -3,6 +3,11 @@ layout: default
 ---
 
 <article class="project">
+  {% if page.lang == "en" %}
+  <p class="case-back-top"><a href="{{ "/en/projects/" | relative_url }}">{% include arrow.html dir="left" %} Back to all case studies</a></p>
+  {% else %}
+  <p class="case-back-top"><a href="{{ "/proyectos/" | relative_url }}">{% include arrow.html dir="left" %} Volver a todos los estudios de caso</a></p>
+  {% endif %}
   <header>
     {% if page.metrics %}
     <div class="project-hero-band">
@@ -38,9 +43,9 @@ layout: default
     {% endif %}
     {% if page.live_url or page.repo_url %}
     <p>
-      {% if page.live_url %}<a href="{{ page.live_url }}">{% if page.lang == "en" %}View live →{% else %}Ver en vivo →{% endif %}</a>{% endif %}
+      {% if page.live_url %}<a href="{{ page.live_url }}">{% if page.lang == "en" %}View live {% include arrow.html dir="right" %}{% else %}Ver en vivo {% include arrow.html dir="right" %}{% endif %}</a>{% endif %}
       {% if page.live_url and page.repo_url %} · {% endif %}
-      {% if page.repo_url %}<a href="{{ page.repo_url }}">{% if page.lang == "en" %}Code on GitHub →{% else %}Código en GitHub →{% endif %}</a>{% endif %}
+      {% if page.repo_url %}<a href="{{ page.repo_url }}">{% if page.lang == "en" %}Code on GitHub {% include arrow.html dir="right" %}{% else %}Código en GitHub {% include arrow.html dir="right" %}{% endif %}</a>{% endif %}
     </p>
     {% endif %}
   </header>
@@ -70,16 +75,16 @@ layout: default
 
   <nav class="case-nav" aria-label="{% if page.lang == 'en' %}Case study navigation{% else %}Navegación de estudios de caso{% endif %}">
     {% if next_case %}
-    <a class="case-nav-next" href="{{ next_case.url | relative_url }}">{% if page.lang == "en" %}Next case study: {{ next_case.title }} →{% else %}Siguiente caso: {{ next_case.title }} →{% endif %}</a>
+    <a class="case-nav-next" href="{{ next_case.url | relative_url }}">{% if page.lang == "en" %}Next case study: {{ next_case.title }} {% include arrow.html dir="right" %}{% else %}Siguiente caso: {{ next_case.title }} {% include arrow.html dir="right" %}{% endif %}</a>
     {% elsif page.lang == "en" %}
-    <a class="case-nav-next" href="{{ "/en/projects/" | relative_url }}">View all projects →</a>
+    <a class="case-nav-next" href="{{ "/en/projects/" | relative_url }}">View all projects {% include arrow.html dir="right" %}</a>
     {% else %}
-    <a class="case-nav-next" href="{{ "/proyectos/" | relative_url }}">Ver todos los proyectos →</a>
+    <a class="case-nav-next" href="{{ "/proyectos/" | relative_url }}">Ver todos los proyectos {% include arrow.html dir="right" %}</a>
     {% endif %}
     {% if page.lang == "en" %}
-    <a class="case-nav-all" href="{{ "/en/projects/" | relative_url }}">← Back to all case studies</a>
+    <a class="case-nav-all" href="{{ "/en/projects/" | relative_url }}">{% include arrow.html dir="left" %} Back to all case studies</a>
     {% else %}
-    <a class="case-nav-all" href="{{ "/proyectos/" | relative_url }}">← Volver a todos los estudios de caso</a>
+    <a class="case-nav-all" href="{{ "/proyectos/" | relative_url }}">{% include arrow.html dir="left" %} Volver a todos los estudios de caso</a>
     {% endif %}
   </nav>
 </article>

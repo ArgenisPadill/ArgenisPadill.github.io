@@ -49,6 +49,7 @@ oficialías.
 
 Aproximadamente 150,000 CURP validadas en las 212 oficialías entre
 enero y julio de 2026.
+{: .nota}
 
 ## Qué aprendí
 

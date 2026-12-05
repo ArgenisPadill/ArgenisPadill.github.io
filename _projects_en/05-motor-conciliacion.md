@@ -48,6 +48,7 @@ Approximately $2 million MXN of ISR collected per year and
 $22.4 million MXN collected in total accumulated. Both figures are
 correct in their frame: one is annual and the other is the
 accumulated total.
+{: .nota}
 
 ## What I learned
 

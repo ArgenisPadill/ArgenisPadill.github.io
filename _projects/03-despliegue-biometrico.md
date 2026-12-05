@@ -46,6 +46,7 @@ modernización del SITE central.
 ## Resultados
 
 De 9 a 83 o más estaciones biométricas en operación.
+{: .nota}
 
 ## Qué aprendí
 
