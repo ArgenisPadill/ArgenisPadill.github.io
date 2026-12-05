@@ -78,9 +78,9 @@
   --action-text: #0f172a;
   --border: #334155;
   --shadow: rgba(0, 0, 0, 0.45);
-  --panel: #1e3a8a;
-  --panel-grid: rgba(255, 255, 255, 0.1);
-  --panel-line: rgba(147, 197, 253, 0.55);
+  --panel: #0f172a;
+  --panel-grid: rgba(147, 197, 253, 0.16);
+  --panel-line: rgba(147, 197, 253, 0.45);
   --panel-text: #ffffff;
   --panel-muted: rgba(255, 255, 255, 0.82);
   --motif: #bfdbfe;
@@ -126,8 +126,21 @@ h2 {
   font-weight: 800;
   margin-top: 2.5rem;
   padding-bottom: 0.4rem;
-  border-bottom: 3px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
   display: inline-block;
+}
+
+/* Barra azul de 3 px solo en los títulos de sección del inicio
+   (V11, 5 dic 2026): la base queda en 2 px para el resto de
+   páginas; Sobre mí usa layout page y queda con la barra de 2 px. */
+.home h2 {
+  border-bottom: 3px solid var(--accent);
+}
+
+/* Más aire en las páginas de caso (V11): el h2 respira más
+   después de la banda y las métricas. */
+.project h2 {
+  margin-top: 3rem;
 }
 
 h3 {
@@ -203,6 +216,14 @@ button:focus-visible {
 
 ::selection {
   background: var(--accent);
+  color: #ffffff;
+}
+
+/* Selección en oscuro (V17, 5 dic 2026): en oscuro --accent es
+   #60a5fa y el blanco sobre él queda en ~2.5:1; el azul marino
+   #1e3a8a devuelve el contraste. En claro no se toca. */
+[data-theme="dark"] ::selection {
+  background: #1e3a8a;
   color: #ffffff;
 }
 
@@ -577,6 +598,17 @@ a.btn-primary:visited {
   color: var(--action-text);
 }
 
+/* Foco visible sobre el botón dorado (V16, 5 dic 2026): el anillo
+   dorado de la regla base no se ve sobre fondo dorado. Contorno
+   azul marino desplazado 3 px para que el anillo quede separado
+   del fondo: en claro #1e3a8a sobre dorado #b45309, en oscuro
+   #60a5fa sobre ámbar #f59e0b. Solo el primario; anclado al
+   elemento (a.btn-primary:focus-visible) para ganar a minima. */
+a.btn-primary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .btn-secondary {
   border: 2px solid var(--accent);
   color: var(--accent);
@@ -819,6 +851,16 @@ a.btn-secondary:visited {
   padding: 1.1rem 1rem;
   box-shadow: 0 2px 8px var(--shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Tarjetas de métricas en oscuro (V14, 5 dic 2026): #1e293b sobre
+   el hero #16233a se fundían. Vía (b): borde más marcado solo en
+   oscuro (#475569 en vez de var(--border) #334155). No se tocó el
+   fondo del hero (vía (a)): --bg-soft lo comparten el hero,
+   .other-card, .project-meta y el pie, así que oscurecerlo habría
+   movido cuatro superficies a la vez. En claro no cambia nada. */
+[data-theme="dark"] .metric {
+  border-color: #475569;
 }
 
 .metric strong {
@@ -1381,6 +1423,40 @@ a .icon-arrow--right,
   font-size: 0.95rem;
 }
 
+/* Contenedor flex de los botones del caso (V22, 5 dic 2026): "Ver en vivo" / "Código en GitHub". Sin estilos
+   de botón: los botones ya existen (.btn / .btn-small /
+   .btn-primary / .btn-secondary). La plantilla usa esta clase
+   tal cual; no cambiar el nombre. */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+}
+
+/* Franja meta compacta del caso (V23, 5 dic 2026): agrupa
+   .project-meta, .tags y .project-links en una fila; dentro de
+   ella los márgenes de los tres se resetean a 0. */
+.project-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.project-meta-strip .project-meta {
+  margin-bottom: 0;
+}
+
+.project-meta-strip .tags {
+  margin: 0;
+}
+
+.project-meta-strip .project-links {
+  margin: 0;
+}
+
 /* Rol del caso como etiqueta mono (V12, 5 dic 2026): misma pila
    mono y estilo eyebrow que .eyebrow; el texto del rol viene del
    front matter y se mayusculiza con text-transform. */
@@ -1571,14 +1647,75 @@ html[lang="en"] .project-meta::before {
 
 /* ---------- Pie ---------- */
 
+/* ---------- Pie (V35/V36, 5 dic 2026) ---------- */
+
+/* El pie es panel azul marino sólido con rejilla tenue, igual que
+   .card-band: mismo --panel en ambos temas (#0f172a), así que el
+   pie se ve igual en claro y en oscuro. Sustituye el fondo
+   var(--bg-soft) anterior. Los enlaces van en blanco con
+   subrayado; el nombre, en dorado. */
 .site-footer {
-  border-top: 1px solid var(--border);
-  background: var(--bg-soft);
+  background-color: var(--panel);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 27px, var(--panel-grid) 27px 28px),
+    repeating-linear-gradient(90deg, transparent 0 27px, var(--panel-grid) 27px 28px);
+  color: var(--panel-text);
+  border-top: 2px solid var(--panel-line);
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .site-footer p {
-  color: var(--muted);
+  color: var(--panel-text);
+}
+
+.site-footer small {
+  color: var(--panel-muted);
+}
+
+.site-footer a {
+  color: var(--panel-text);
+  text-decoration: underline;
+}
+
+.site-footer a:hover {
+  color: var(--gold-panel);
+}
+
+/* Nombre en dorado (contrato V35/V36: la plantilla usa esta
+   clase tal cual; no cambiar el nombre). */
+.footer-name {
+  color: var(--gold-panel);
+  font-weight: 700;
+}
+
+/* Fila de 5 enlaces de navegación (contrato V35/V36). */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0;
+}
+
+/* Fila de iconos LinkedIn/GitHub + correo como texto
+   (contrato V35/V36). Los iconos los pone la plantilla; aquí
+   solo tamaño y color heredado (currentColor). */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.footer-social svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 /* Botón "volver arriba": fijo abajo a la derecha, aparece al bajar

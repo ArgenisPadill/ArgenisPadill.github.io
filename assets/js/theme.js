@@ -248,3 +248,103 @@
     }
   });
 })();
+
+// Conteo animado de las cifras al entrar en pantalla (V27, 5 dic 2026):
+// los <strong> de .metric y .band-metric animan desde 0 hasta el
+// valor que ya trae el HTML. Sin JS, el valor final se ve tal cual:
+// el JS nunca escribe valores, solo anima. Con "reducir movimiento"
+// activado, no anima (queda el valor final). Solo cifras numéricas
+// simples: prefijo opcional "~" o "$", dígitos con comas de miles
+// opcionales, sufijo opcional "+". Cualquier otra cifra (rangos con
+// flecha, "12+ años", "$2M") queda estática.
+// Anima una sola vez por elemento (~900 ms, ease-out).
+(function () {
+  "use strict";
+
+  var DURATION = 900;
+  // Prefijo "~" o "$" (opcional), dígitos con comas de miles
+  // opcionales, sufijo "+" (opcional). Nada más: sin decimales,
+  // sin letras, sin flechas.
+  var PATTERN = /^(~|\$)?(\d{1,3}(,\d{3})*|\d+)(\+)?$/;
+
+  function reducedMotion() {
+    return (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  // Devuelve { prefix, target, suffix } o null si no encaja.
+  function parseValue(text) {
+    var match = PATTERN.exec(text);
+    if (!match) {
+      return null;
+    }
+    var target = parseInt(match[2].replace(/,/g, ""), 10);
+    if (isNaN(target)) {
+      return null;
+    }
+    return {
+      prefix: match[1] || "",
+      target: target,
+      suffix: match[3] || ""
+    };
+  }
+
+  function format(value) {
+    return value.toLocaleString("en-US");
+  }
+
+  function animate(el, parsed) {
+    var start = null;
+
+    function frame(now) {
+      if (start === null) {
+        start = now;
+      }
+      var t = Math.min((now - start) / DURATION, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var current = Math.round(parsed.target * eased);
+      el.textContent = parsed.prefix + format(current) + parsed.suffix;
+      if (t < 1) {
+        window.requestAnimationFrame(frame);
+      }
+    }
+
+    window.requestAnimationFrame(frame);
+  }
+
+  // Sin movimiento reducido no hay nada que animar: el valor final
+  // ya está en el HTML. Sin IntersectionObserver o sin
+  // requestAnimationFrame, también se deja el valor final.
+  if (reducedMotion()) {
+    return;
+  }
+
+  var elements = document.querySelectorAll(".metric strong, .band-metric strong");
+  if (!elements.length) {
+    return;
+  }
+  if (!("IntersectionObserver" in window) || !window.requestAnimationFrame) {
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) {
+        return;
+      }
+      var el = entry.target;
+      observer.unobserve(el);
+      var parsed = parseValue(el.textContent.replace(/^\s+|\s+$/g, ""));
+      if (!parsed) {
+        return;
+      }
+      animate(el, parsed);
+    });
+  });
+
+  for (var i = 0; i < elements.length; i++) {
+    observer.observe(elements[i]);
+  }
+})();
