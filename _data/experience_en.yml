@@ -5,6 +5,7 @@
   actual: true
   organizacion: Universidad UX
   periodo: Mar 2026 – Present
+  anio: 2026
   alcance: Part-time university teaching
   logros:
     - "Courses: Databases for Applications, Database Management, Operating Systems and Servers II, Tools for Website Design and Construction, Information Technologies, Communication and Digital Learning, among others."
@@ -12,16 +13,18 @@
 - puesto: Head of Information Technology
   organizacion: Dirección General del Registro Civil del Estado de Veracruz (Segob)
   periodo: Jan 2025 – Aug 2026
+  anio: 2025
   alcance: Statewide network of 212 civil registry offices, 185+ users, team of 5
   logros:
-    - SIRVER system and validation of approximately 150,000 CURP across 212 civil registry offices.
-    - "Statewide biometric rollout: from 9 to 83+ stations."
-    - "SID registry audit: from 2,000 to 1,350 document-controlled accounts."
+    - "SIRVER system and validation of approximately <strong>150,000</strong> CURP across <strong>212</strong> civil registry offices."
+    - "Statewide biometric rollout: from <strong>9 to 83+</strong> stations."
+    - "SID registry audit: from <strong>2,000 to 1,350</strong> document-controlled accounts."
     - Active Directory recovery with Clonezilla, zero data loss.
 
 - puesto: Specialized Analyst (IT area)
   organizacion: Comisión Municipal de Agua Potable y Saneamiento de Xalapa (CMAS Xalapa)
   periodo: Nov 2022 – Dec 2024
+  anio: 2022
   alcance: Technical support for a fleet of 200+ computers
   logros:
     - "Full user support: hardware, software, printers and network."
@@ -32,20 +35,22 @@
   periodo: Mar 2022 – Oct 2022
   alcance: Payroll and ISR (income tax) reconciliation
   logros:
-    - Automation of the reconciliation of approximately 2,500 biweekly payroll and ISR payments.
-    - "ISR collection: approximately $2 million per year; $22.4 million MXN in total accumulated."
+    - "Automation of the reconciliation of approximately <strong>2,500</strong> biweekly payroll and ISR payments."
+    - "ISR collection: approximately <strong>$2 million</strong> per year; <strong>$22.4 million</strong> MXN in total accumulated."
 
 - puesto: Programmer / Database Administrator
   organizacion: Servicios de Salud de Veracruz (SESVER)
   periodo: May 2018 – Mar 2022
+  anio: 2018
   alcance: Payments Systematization area, 20 hospitals, 30 users
   logros:
-    - "Design and development from scratch, with another programmer, of 3 mission-critical systems: Payroll Disbursement, ISR Reconciliation and Payroll Reporting."
-    - Processing and validation of approximately 50,000 biweekly payments for 16 payrolls.
+    - "Design and development from scratch, with another programmer, of <strong>3</strong> mission-critical systems: Payroll Disbursement, ISR Reconciliation and Payroll Reporting."
+    - "Processing and validation of approximately <strong>50,000</strong> biweekly payments for <strong>16</strong> payrolls."
 
 - puesto: Technical Support and Infrastructure Specialist
   organizacion: Secretaría de Desarrollo Social (SEDESOL) Federal — Delegación Veracruz
   periodo: Feb 2014 – Apr 2017
+  anio: 2014
   alcance: Network of approximately 200 workstations
   logros:
     - Full technical support and business continuity; switches, VLANs, Active Directory and structured cabling.

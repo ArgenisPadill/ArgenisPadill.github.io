@@ -5,6 +5,7 @@ layout: default
 <div class="home">
   {{ content }}
 
+  <section class="home-band"><div class="home-band-inner">
   {% if page.lang == "en" %}
   <p class="eyebrow">CASE STUDIES</p>
   <h2>Featured case studies</h2>
@@ -31,4 +32,5 @@ layout: default
   {% else %}
   <p class="home-more"><a class="btn btn-secondary" href="{{ "/proyectos/" | relative_url }}">Ver todos los estudios de caso {% include arrow.html dir="right" %}</a></p>
   {% endif %}
+  </div></section>
 </div>

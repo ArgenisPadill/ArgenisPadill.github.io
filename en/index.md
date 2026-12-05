@@ -34,6 +34,7 @@ lang_ref: /
   </ul>
 </div>
 
+<section class="home-section" markdown="1">
 <p class="eyebrow">METHOD</p>
 
 ## How I work
@@ -47,7 +48,10 @@ and, once delivered, they came together to complete the main task.
 
 This portfolio does not repeat my CV: it proves it. Each case study
 shows the problem, what I did, the decisions I made and the results.
+</section>
 
+<section class="home-band" markdown="1">
+<div class="home-band-inner" markdown="1">
 <p class="eyebrow">SKILLS</p>
 
 ## Skills at a glance
@@ -67,3 +71,5 @@ shows the problem, what I did, the decisions I made and the results.
 </div>
 
 <p><a class="btn btn-secondary btn-small" href="{{ "/en/about/" | relative_url }}">More about me {% include arrow.html dir="right" %}</a></p>
+</div>
+</section>

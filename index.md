@@ -34,6 +34,7 @@ lang_ref: /en/
   </ul>
 </div>
 
+<section class="home-section" markdown="1">
 <p class="eyebrow">MÉTODO</p>
 
 ## Cómo trabajo
@@ -47,7 +48,10 @@ se unían para terminar la tarea principal.
 
 Este portafolio no repite mi CV: lo prueba. Cada estudio de caso muestra
 el problema, lo que yo hice, las decisiones que tomé y los resultados.
+</section>
 
+<section class="home-band" markdown="1">
+<div class="home-band-inner" markdown="1">
 <p class="eyebrow">HABILIDADES</p>
 
 ## Habilidades, en resumen
@@ -67,3 +71,5 @@ el problema, lo que yo hice, las decisiones que tomé y los resultados.
 </div>
 
 <p><a class="btn btn-secondary btn-small" href="{{ "/sobre-mi/" | relative_url }}">Más sobre mí {% include arrow.html dir="right" %}</a></p>
+</div>
+</section>

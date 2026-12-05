@@ -14,6 +14,7 @@ con logros medidos, está en mi CV.
 
 <div class="timeline">
 {% for puesto in site.data.experience %}
+  {% if puesto.anio %}<span class="timeline-year">{{ puesto.anio }}</span>{% endif %}
   <article class="timeline-item">
     <span class="timeline-dot" aria-hidden="true"></span>
     <p class="timeline-date">{{ puesto.periodo }}</p>
@@ -27,4 +28,5 @@ con logros medidos, está en mi CV.
     </ul>
   </article>
 {% endfor %}
+<span class="timeline-end" aria-hidden="true"></span>
 </div>
