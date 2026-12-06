@@ -6,9 +6,10 @@ lang: en
 lang_ref: /contacto/
 ---
 
+<!-- DRAFT R5 (Dec 6, 2026): the headline is the audit's draft, pending Argenis's confirmation. -->
 <div class="cta-card" markdown="1">
 
-# Contact
+# Great projects begin with a conversation.
 
 Do you have a vacancy or a project in mind? Write to me.
 

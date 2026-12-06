@@ -4,29 +4,4 @@ layout: default
 
 <div class="home">
   {{ content }}
-
-  <section class="home-band"><div class="home-band-inner">
-  {% if page.lang == "en" %}
-  <p class="eyebrow">CASE STUDIES</p>
-  <h2>Case studies</h2>
-
-  {% assign ordered = site.projects_en | sort: "date" | reverse %}
-  {% else %}
-  <p class="eyebrow">CASOS</p>
-  <h2>Estudios de caso</h2>
-
-  {% assign ordered = site.projects | sort: "date" | reverse %}
-  {% endif %}
-  <div class="projects-grid">
-  {% for project in ordered %}
-    {% include project-card.html project=project featured=forloop.first %}
-  {% endfor %}
-  </div>
-
-  {% if page.lang == "en" %}
-  <p class="home-more"><a class="btn btn-secondary" href="{{ "/en/projects/" | relative_url }}">View all case studies {% include arrow.html dir="right" %}</a></p>
-  {% else %}
-  <p class="home-more"><a class="btn btn-secondary" href="{{ "/proyectos/" | relative_url }}">Ver todos los estudios de caso {% include arrow.html dir="right" %}</a></p>
-  {% endif %}
-  </div></section>
 </div>

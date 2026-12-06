@@ -27,7 +27,7 @@ collections:
     output: true
     permalink: /en/projects/:name/
 
-# Los estudios de caso se ordenan por fecha, de más reciente a más antiguo.
+# Los estudios de caso se ordenan por impacto (R4, auditoría 6 dic 2026): 01 SIRVER … 06 Learn English. El número del archivo define el orden.
 # La fecha de cada caso es su fecha de inicio (ver _projects/ y _projects_en/).
 defaults:
   - scope:

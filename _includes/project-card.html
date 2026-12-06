@@ -14,6 +14,7 @@
   {% endif %}
   <div class="card-body">
     <p class="eyebrow">{% if include.project.lang == "en" %}Case study · {{ include.project.date | date: "%Y" }}{% else %}Estudio de caso · {{ include.project.date | date: "%Y" }}{% endif %}</p>
+    {% if include.project.role %}<p class="card-role">{{ include.project.role }}</p>{% endif %}
     <h3><a href="{{ include.project.url | relative_url }}">{{ include.project.title }}</a></h3>
     <p>{{ include.project.excerpt | strip_html | truncate: 220 }}</p>
     {% if include.project.metrics.size > 1 %}
@@ -23,6 +24,6 @@
       {% endfor %}
     </ul>
     {% endif %}
-    <p><a class="case-link" href="{{ include.project.url | relative_url }}">{% if include.project.lang == "en" %}Read the case study {% include arrow.html dir="right" %}{% else %}Leer el estudio de caso {% include arrow.html dir="right" %}{% endif %}</a></p>
+    <p><a class="case-link" href="{{ include.project.url | relative_url }}">{% if include.project.lang == "en" %}Read case {% include arrow.html dir="right" %}{% else %}Leer caso {% include arrow.html dir="right" %}{% endif %}</a></p>
   </div>
 </article>

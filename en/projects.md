@@ -8,10 +8,15 @@ lang_ref: /proyectos/
 
 # Case studies
 
-{% assign ordered = site.projects_en | sort: "date" | reverse %}
+{% assign ordered = site.projects_en | sort: "path" %}
 <div class="projects-grid">
 {% for project in ordered %}
-  {% include project-card.html project=project featured=forloop.first %}
+  {% assign odd = forloop.index | modulo: 2 %}
+  {% if odd == 1 %}
+  {% include project-card.html project=project featured=true %}
+  {% else %}
+  {% include project-card.html project=project %}
+  {% endif %}
 {% endfor %}
 </div>
 

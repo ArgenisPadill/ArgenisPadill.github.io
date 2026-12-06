@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     // Tema antes del primer pintado: evita el destello claro/oscuro.
-    // 1) preferencia guardada por el usuario; 2) si no hay, la del
-    // sistema (prefers-color-scheme); 3) si nada aplica, claro.
+    // R1 (auditoría 6 dic 2026): oscuro predeterminado.
+    // 1) preferencia guardada por el usuario; 2) si no hay, se
+    // respeta que el sistema pida claro explícitamente
+    // (prefers-color-scheme: light); 3) en cualquier otro caso,
+    // oscuro (también si el sistema no declara preferencia).
     (function () {
       try {
         var saved = window.localStorage.getItem("portfolio-theme");
-        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
         document.documentElement.setAttribute("data-theme", theme);
       } catch (e) {
-        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.setAttribute("data-theme", "dark");
       }
     })();
   </script>

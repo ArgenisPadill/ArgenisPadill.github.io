@@ -19,11 +19,17 @@ Tengo 12+ años de experiencia formal en TI, desde febrero de 2014.
     <h2>{{ puesto.puesto }}{% if puesto.actual %} <span class="badge-current">Actual</span>{% endif %}</h2>
     <p><strong>{{ puesto.organizacion }}</strong></p>
     <p>{{ puesto.alcance }}</p>
+    {% if puesto.resultado %}
+    <p class="timeline-result"><span class="timeline-result-label">Resultado principal</span>{{ puesto.resultado }}</p>
+    {% endif %}
+    {% assign resto_logros = puesto.logros | where_exp: "logro", "logro != puesto.resultado" %}
+    {% if resto_logros.size > 0 %}
     <ul>
-    {% for logro in puesto.logros %}
+    {% for logro in resto_logros %}
       <li>{{ logro }}</li>
     {% endfor %}
     </ul>
+    {% endif %}
     {% if puesto.casos %}
     <ul class="timeline-cases">
     {% for caso in puesto.casos %}

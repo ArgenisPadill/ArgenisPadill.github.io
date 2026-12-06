@@ -6,6 +6,7 @@
   periodo: mar 2026 – actualidad
   anio: 2026
   alcance: Docencia universitaria a tiempo parcial
+  resultado: "Materias: Bases de Datos para Aplicaciones, Gestión de Bases de Datos, Sistemas Operativos y Servidores II, Herramientas para el Diseño y Construcción de Sitios Web, Tecnologías de la Información, Comunicación y Aprendizaje Digitales, entre otras."
   logros:
     - "Materias: Bases de Datos para Aplicaciones, Gestión de Bases de Datos, Sistemas Operativos y Servidores II, Herramientas para el Diseño y Construcción de Sitios Web, Tecnologías de la Información, Comunicación y Aprendizaje Digitales, entre otras."
 
@@ -14,9 +15,10 @@
   periodo: ene 2025 – ago 2026
   anio: 2025
   alcance: Red estatal de 212 oficialías, más de 185 usuarios, equipo de 5 personas
+  resultado: "Auditoría del padrón SID: de <strong>2,000 a 1,350</strong> cuentas controladas documentalmente."
   casos:
     - titulo: "SIRVER — Validación masiva de CURP"
-      url: /proyectos/02-sirver/
+      url: /proyectos/01-sirver/
     - titulo: "Despliegue biométrico estatal"
       url: /proyectos/03-despliegue-biometrico/
     - titulo: "Disaster Recovery y estabilización de infraestructura crítica"
@@ -32,6 +34,7 @@
   periodo: nov 2022 – dic 2024
   anio: 2022
   alcance: Soporte técnico a un parque de más de 200 equipos
+  resultado: "Soporte integral a usuarios: hardware, software, impresoras y red."
   logros:
     - "Soporte integral a usuarios: hardware, software, impresoras y red."
     - Soporte de primera línea al sistema institucional de fugas y alcantarillado; operación y consulta en base de datos Firebird.
@@ -40,6 +43,7 @@
   organizacion: H. Ayuntamiento de Xalapa — Ejecución Fiscal
   periodo: mar 2022 – oct 2022
   alcance: Conciliación de nómina e ISR
+  resultado: "Recaudación de ISR: aproximadamente <strong>$2 millones</strong> anuales; <strong>$22.4 millones</strong> MXN en total acumulado."
   casos:
     - titulo: "Motor de conciliación financiera"
       url: /proyectos/05-motor-conciliacion/
@@ -52,9 +56,10 @@
   periodo: may 2018 – mar 2022
   anio: 2018
   alcance: Área de Sistematización de Pagos, 20 hospitales, 30 usuarios
+  resultado: "Procesamiento y validación de aproximadamente <strong>50,000</strong> pagos quincenales para <strong>16</strong> nóminas."
   casos:
     - titulo: "Dispersión de nómina y conciliación fiscal"
-      url: /proyectos/06-dispersion-nomina/
+      url: /proyectos/02-dispersion-nomina/
   logros:
     - "Diseño y desarrollo desde cero, con otro programador, de <strong>3</strong> sistemas de misión crítica: Dispersión de Nómina, Conciliación de ISR y Reportes de Nómina."
     - "Procesamiento y validación de aproximadamente <strong>50,000</strong> pagos quincenales para <strong>16</strong> nóminas."
@@ -64,5 +69,6 @@
   periodo: feb 2014 – abr 2017
   anio: 2014
   alcance: Red de aproximadamente 200 estaciones de trabajo
+  resultado: Soporte técnico integral y continuidad operativa; switches, VLANs, Active Directory y cableado estructurado.
   logros:
     - Soporte técnico integral y continuidad operativa; switches, VLANs, Active Directory y cableado estructurado.

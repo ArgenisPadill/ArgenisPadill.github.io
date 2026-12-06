@@ -91,7 +91,10 @@
   }
 
   function syncButton() {
-    var theme = root.getAttribute("data-theme") || "light";
+    // R1: el tema por defecto es oscuro; si el atributo no está
+    // (no debería pasar: lo fija el script en línea del <head>),
+    // el botón refleja oscuro, no claro.
+    var theme = root.getAttribute("data-theme") || "dark";
     button.setAttribute("aria-label", labelFor(theme));
     button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
   }

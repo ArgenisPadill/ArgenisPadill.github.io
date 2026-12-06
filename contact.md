@@ -6,9 +6,10 @@ lang: es
 lang_ref: /en/contact/
 ---
 
+<!-- BORRADOR R5 (6 dic 2026): el titular es el borrador de la auditoría, pendiente de confirmación de Argenis. -->
 <div class="cta-card" markdown="1">
 
-# Contacto
+# Los grandes proyectos comienzan con una conversación.
 
 ¿Tienes una vacante o un proyecto en mente? Escríbeme.
 

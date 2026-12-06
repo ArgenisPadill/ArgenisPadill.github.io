@@ -3,22 +3,74 @@
 
 @import "minima";
 
+/* ---------- Tipografías locales (R1, auditoría 6 dic 2026) ----------
+   Manrope (títulos) e Inter (contenido) como variable fonts de
+   Fontsource, servidas desde assets/fonts/ (sin scripts ni CDN en
+   tiempo de ejecución). IBM Plex Mono (etiquetas y métricas) no
+   tiene variable font en Fontsource: pesos estáticos 400/500/600.
+   Pesos usados: Manrope 500/700/800, Inter 400/500/600/700,
+   IBM Plex Mono 400/500/600 (la variable cubre todo su rango). */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+}
+
 /* ============================================================
-   Portafolio — Dirección visual A "Azul marino + dorado"
-   (4 dic 2026, decisión de Argenis)
+   Portafolio — Dirección "Executive Technology" (auditoría 6 dic
+   2026, decisiones 1-10 y 12-17 aprobadas por Argenis; lote R1)
    Venderlo a él: confianza, autoridad y resultados. El comprador
    (reclutador o directivo) tiene que sentirlo en 3 segundos.
 
    Regla 60-30-10 como PROPORCIÓN, no como colores fijos:
-   - 60% base: fondo y superficies grandes.
-   - 30% secundario: azul marino, en encabezados, paneles y
+   - 60% base: fondo y superficies grandes (marfil en claro,
+     Midnight Navy en oscuro).
+   - 30% secundario: Deep Slate, en encabezados, paneles y
      superficies que acompañan. No compite con el acento.
-   - 10% acento: dorado, SOLO en lo que vende: las métricas y el
-     CTA principal. Las tarjetas blancas son neutras, no cuentan.
+   - 10% acento: dorado champaña, SOLO en lo que vende: las
+     métricas y el CTA principal. En tema claro el dorado es una
+     variante oscura (#7A5C1E) para llegar al contraste AA; el
+     champaña claro (#C5A46D) solo va sobre fondos oscuros.
+     Las tarjetas claras son neutras, no cuentan.
 
-   El elemento memorable es la banda de plano técnico: panel azul
-   marino sólido con rejilla fina de plano y un motivo SVG dibujado
-   a mano por caso. Nada de degradados, nada de imágenes de IA.
+   El elemento memorable es la banda de plano técnico: panel
+   Midnight Navy sólido con rejilla fina de plano y un motivo SVG
+   dibujado a mano por caso. Nada de degradados, nada de imágenes
+   de IA.
    La transición claro/oscuro es un barrido circular desde el botón
    (View Transitions API); sin soporte, fundido; con movimiento
    reducido, cambio instantáneo (ver assets/js/theme.js).
@@ -27,71 +79,82 @@
 
 :root,
 [data-theme="light"] {
-  --bg: #f8fafc;
-  --bg-soft: #eef2f7;
+  /* Paleta R1 (auditoría 6 dic 2026): Ivory White #F5F5F0,
+     Midnight Navy #0B1120, Deep Slate #18253B, Champagne Gold
+     #C5A46D (solo sobre oscuro) y Slate Gray #64748B.
+     --gold/--accent en claro son la variante oscura #7A5C1E:
+     el champaña #C5A46D sobre marfil da 2.16:1 y no llega a AA.
+     --muted en claro es #54657A (gris pizarra oscurecido): el
+     #64748B de la paleta da 4.35:1 sobre marfil y no llega a
+     4.5:1; queda reservado a usos decorativos, no a texto. */
+  --bg: #f5f5f0;
+  --bg-soft: #edebe4;
   --surface: #ffffff;
-  --text: #1e293b;
-  --heading: #0f172a;
-  --muted: #475569;
-  --navy: #1e3a8a;
-  --navy-strong: #172e6e;
-  --accent: #1e3a8a;
-  --accent-strong: #172e6e;
-  --accent-soft: #e2e8f0;
-  --gold: #b45309;
-  --gold-strong: #92400e;
-  --gold-panel: #f59e0b;
-  --action: #b45309;
-  --action-hover: #92400e;
+  --text: #18253b;
+  --heading: #0b1120;
+  --muted: #54657a;
+  --accent: #7a5c1e;
+  --accent-strong: #6b4f1f;
+  --accent-soft: #e9e2d2;
+  --gold: #7a5c1e;
+  --gold-strong: #6b4f1f;
+  --gold-panel: #c5a46d;
+  --action: #7a5c1e;
+  --action-hover: #6b4f1f;
   --action-text: #ffffff;
-  --border: #cbd5e1;
-  --shadow: rgba(15, 23, 42, 0.1);
-  --panel: #0f172a;
-  --panel-grid: rgba(147, 197, 253, 0.16);
-  --panel-line: rgba(147, 197, 253, 0.45);
-  --panel-text: #ffffff;
-  --panel-muted: rgba(255, 255, 255, 0.78);
-  --motif: #93c5fd;
-  --chip-bg: #eef2f7;
-  --chip-text: #1e3a8a;
-  --code-bg: #eef2f7;
-  --hero-grid: rgba(30, 58, 138, 0.08);
+  --border: #d8d5cc;
+  --shadow: rgba(11, 17, 32, 0.1);
+  --panel: #0b1120;
+  --panel-grid: rgba(197, 164, 109, 0.16);
+  --panel-line: rgba(197, 164, 109, 0.45);
+  --panel-text: #f5f5f0;
+  --panel-muted: rgba(245, 245, 240, 0.78);
+  --motif: #c5a46d;
+  --chip-bg: #edebe4;
+  --chip-text: #18253b;
+  --code-bg: #edebe4;
+  --hero-grid: rgba(24, 37, 59, 0.08);
   /* Token de espaciado entre secciones (V48/V49/V51, lote 5, 5 dic
      2026): no varía por tema, así que vive solo en :root y se hereda
-     en oscuro; el bloque [data-theme="dark"] no lo redefine. */
-  --section-gap: 3rem;
+     en oscuro; el bloque [data-theme="dark"] no lo redefine.
+     R1 (auditoría): 5rem = 80 px, el mínimo del rango 80-120 px
+     entre secciones en escritorio. */
+  --section-gap: 5rem;
 }
 
 [data-theme="dark"] {
-  --bg: #0f172a;
-  --bg-soft: #16233a;
-  --surface: #1e293b;
-  --text: #f1f5f9;
+  /* Tema oscuro (predeterminado desde R1). --bg-soft #111B2E es
+     más oscuro que --surface #18253B a propósito: las tarjetas
+     de métricas (surface) tienen que distinguirse del fondo del
+     hero (bg-soft). --muted #A3ADBD es pizarra aclarada: el
+     #64748B de la paleta da 3.96:1 sobre #0B1120 y no llega a AA. */
+  --bg: #0b1120;
+  --bg-soft: #111b2e;
+  --surface: #18253b;
+  --text: #f5f5f0;
   --heading: #ffffff;
-  --muted: #94a3b8;
-  --navy: #60a5fa;
-  --navy-strong: #93c5fd;
-  --accent: #60a5fa;
-  --accent-strong: #93c5fd;
-  --accent-soft: rgba(96, 165, 250, 0.16);
-  --gold: #f59e0b;
-  --gold-strong: #d97706;
-  --gold-panel: #fbbf24;
-  --action: #f59e0b;
-  --action-hover: #fbbf24;
-  --action-text: #0f172a;
-  --border: #334155;
+  --muted: #a3adbd;
+  --accent: #c5a46d;
+  --accent-strong: #d9be8c;
+  --accent-soft: rgba(197, 164, 109, 0.16);
+  --gold: #c5a46d;
+  --gold-strong: #d9be8c;
+  --gold-panel: #c5a46d;
+  --action: #c5a46d;
+  --action-hover: #d9be8c;
+  --action-text: #0b1120;
+  --border: #2e3d57;
   --shadow: rgba(0, 0, 0, 0.45);
-  --panel: #0f172a;
-  --panel-grid: rgba(147, 197, 253, 0.16);
-  --panel-line: rgba(147, 197, 253, 0.45);
-  --panel-text: #ffffff;
-  --panel-muted: rgba(255, 255, 255, 0.82);
-  --motif: #bfdbfe;
-  --chip-bg: rgba(96, 165, 250, 0.14);
-  --chip-text: #bfdbfe;
-  --code-bg: #1e293b;
-  --hero-grid: rgba(147, 197, 253, 0.12);
+  --panel: #0b1120;
+  --panel-grid: rgba(197, 164, 109, 0.16);
+  --panel-line: rgba(197, 164, 109, 0.45);
+  --panel-text: #f5f5f0;
+  --panel-muted: rgba(245, 245, 240, 0.82);
+  --motif: #c5a46d;
+  --chip-bg: rgba(197, 164, 109, 0.14);
+  --chip-text: #e3cfa0;
+  --code-bg: #18253b;
+  --hero-grid: rgba(197, 164, 109, 0.12);
 }
 
 /* ---------- Base (gana a minima: estas reglas van después) ---------- */
@@ -103,18 +166,22 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.6;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, h4 {
+  font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--heading);
   transition: color 0.3s ease;
 }
 
 h1 {
-  font-size: clamp(2.05rem, 4.5vw, 2.85rem);
+  /* Titular principal 52-64 px (auditoría); móvil 32-38 px: el
+     mínimo del clamp es 2rem = 32 px y la media query de 800 px
+     lo fija en 2.375rem = 38 px. */
+  font-size: clamp(2rem, 5vw, 4rem);
   line-height: 1.08;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -122,9 +189,10 @@ h1 {
 }
 
 h2 {
-  /* Escala con clamp (V9): en móvil el H2 (1.8rem) era casi tan grande
-     como el H1 (1.9rem) y la jerarquía se perdía. */
-  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  /* Escala con clamp (V9): en móvil el H2 era casi tan grande
+     como el H1 y la jerarquía se perdía. R1 (auditoría): títulos
+     de sección 32-40 px (2rem-2.5rem). */
+  font-size: clamp(2rem, 3vw, 2.5rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
   font-weight: 800;
@@ -151,7 +219,7 @@ h2 {
 }
 
 h3 {
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   line-height: 1.25;
   letter-spacing: -0.015em;
   font-weight: 750;
@@ -172,15 +240,15 @@ h3 {
   max-width: 68ch;
 }
 
-/* Texto justificado (5 dic 2026): solo texto corrido — párrafos y
-   listas hijas directas de contenido, el cuerpo de la línea de
-   experiencia y de las tarjetas. NO encabezados, eyebrows,
-   navegación, botones, métricas, píldoras, pie ni tablas: esos
-   selectores ya los excluyen por construcción. Los <p> de una sola
-   línea (eyebrows, enlaces) no cambian visualmente con justify
-   (la última línea queda a la izquierda), así que no hacen falta
-   exclusiones :not(). La 404 queda fuera sola: sus párrafos viven
-   dentro de .not-found, no son hijos directos de .wrapper. */
+/* Texto alineado a la izquierda (R1, auditoría 6 dic 2026:
+   corrección obligatoria, se quita el justificado). Antes era
+   text-align: justify + hyphens (5 dic 2026). Solo texto corrido
+   — párrafos y listas hijas directas de contenido, el cuerpo de
+   la línea de experiencia y de las tarjetas. NO encabezados,
+   eyebrows, navegación, botones, métricas, píldoras, pie ni
+   tablas: esos selectores ya los excluyen por construcción.
+   La 404 queda fuera sola: sus párrafos viven dentro de
+   .not-found, no son hijos directos de .wrapper. */
 .project > p,
 .project > ul,
 .project > ol,
@@ -192,8 +260,7 @@ h3 {
 .timeline-item ul,
 .card-body > p,
 .other-card p {
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
 }
 
 /* Lección del lote 2 (5 dic 2026): el párrafo del botón centrado
@@ -226,10 +293,11 @@ button:focus-visible {
 }
 
 /* Selección en oscuro (V17, 5 dic 2026): en oscuro --accent es
-   #60a5fa y el blanco sobre él queda en ~2.5:1; el azul marino
-   #1e3a8a devuelve el contraste. En claro no se toca. */
+   champaña #c5a46d y el blanco sobre él queda en ~2.2:1; el
+   Deep Slate #18253b devuelve el contraste (15.37:1). En claro
+   no se toca: --accent #7a5c1e con blanco da 6.22:1. */
 [data-theme="dark"] ::selection {
-  background: #1e3a8a;
+  background: #18253b;
   color: #ffffff;
 }
 
@@ -251,10 +319,10 @@ body {
 
 /* Ancho de contenido: minima limita el wrapper a 800 px y en un
    monitor ancho la página queda como una columna estrecha con
-   márgenes vacíos enormes. En escritorio se ensancha a ~1160 px
-   (1200 px en pantallas muy anchas), sin ir de borde a borde. */
+   márgenes vacíos enormes. Retícula R1 (auditoría): 12 columnas,
+   máximo 1,280 px, sin ir de borde a borde. */
 .wrapper {
-  max-width: 1160px;
+  max-width: 1280px;
   padding-left: 24px;
   padding-right: 24px;
   box-sizing: border-box;
@@ -281,7 +349,7 @@ html.vt-wipe *::after {
 /* El fondo es var(--surface), opaco en los dos temas. El cristal
    translúcido con backdrop-filter no pintaba bien en el móvil
    (franja clara con los enlaces invisibles en modo oscuro) y no se
-   depende de él para leer el menú: claro #ffffff, oscuro #1e293b. */
+   depende de él para leer el menú: claro #ffffff, oscuro #18253b. */
 
 .site-header {
   position: sticky;
@@ -569,7 +637,9 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
      incluye su padding; sin esto, el 100% + 2.8rem de padding se
      salía de la tarjeta .cv-card por la derecha (defecto V38). */
   box-sizing: border-box;
-  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  /* R6: la transición incluye border-color para que el cambio de
+     borde del secundario al hover/activo sea suave, no instantáneo. */
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .btn:hover {
@@ -608,37 +678,39 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
    visitado (p. ej. "Volver al inicio" → /, siempre visitado, o "Ver
    estudios de caso" tras visitar /proyectos/) muestra el texto en azul
    sobre dorado. El texto sigue la variable del tema: blanco en claro
-   y azul marino oscuro en oscuro — sobre el ámbar más claro de oscuro
-   (#f59e0b) el blanco tendría poco contraste, así que ahí el par
+   y Midnight Navy en oscuro — sobre el champaña de oscuro
+   (#c5a46d) el blanco tendría poco contraste, así que ahí el par
    correcto es el texto oscuro.
    El selector va anclado al elemento (a.btn-primary:visited, (0,2,1))
    para que ningún a:visited lo pueda vencer: el botón de la página 404
    ya tenía la clase .btn-primary y la regla anterior ya ganaba en
    especificidad, así que un render que lo vio azul solo puede haber
    usado una main.css anterior al despliegue de esta regla (el commit
-   64ccb841 aterrizó 22:06:01Z, minutos antes de ese render). */
+   64ccb841 aterrizó 22:06:01Z, minutos antes de ese render).
+   R1: el texto es blanco en claro y Midnight Navy en oscuro — sobre
+   el dorado oscuro de claro (#7a5c1e) el blanco da 6.22:1, y sobre
+   el champaña de oscuro (#c5a46d) el #0b1120 da 7.98:1. */
 a.btn-primary:visited {
   color: var(--action-text);
 }
 
 /* Foco visible sobre el botón dorado (V16, 5 dic 2026): el anillo
    dorado de la regla base no se ve sobre fondo dorado. Contorno
-   azul marino desplazado 3 px para que el anillo quede separado
-   del fondo: en claro #1e3a8a sobre dorado #b45309. Solo el primario;
-   anclado al elemento (a.btn-primary:focus-visible) para ganar a minima.
-   En oscuro el acento es azul claro (#60a5fa), así que el anillo no
-   sería azul marino; y un anillo azul marino solo se perdería sobre
-   el fondo oscuro: doble anillo — contorno azul marino #0f172a +
-   anillo exterior claro #93c5fd que lo hace visible sobre el fondo
-   oscuro. */
+   del color de encabezado desplazado 3 px para que el anillo quede
+   separado del fondo: en claro #0b1120 sobre dorado #7a5c1e
+   (3.03:1) y además 17.22:1 contra el marfil que lo rodea. Solo
+   el primario; anclado al elemento (a.btn-primary:focus-visible)
+   para ganar a minima. En oscuro, doble anillo — contorno
+   Midnight Navy #0b1120 + anillo exterior champaña claro #d9be8c
+   (10.49:1 sobre el fondo oscuro) que lo hace visible. */
 a.btn-primary:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--heading);
   outline-offset: 3px;
 }
 
 [data-theme="dark"] a.btn-primary:focus-visible {
-  outline-color: #0f172a;
-  box-shadow: 0 0 0 5px #93c5fd;
+  outline-color: #0b1120;
+  box-shadow: 0 0 0 5px #d9be8c;
 }
 
 .btn-secondary {
@@ -650,6 +722,9 @@ a.btn-primary:focus-visible {
 .btn-secondary:hover {
   background: var(--accent-soft);
   color: var(--accent-strong);
+  /* R6: el borde se oscurece con el texto al hover (la transición
+     de border-color ya vive en .btn). */
+  border-color: var(--accent-strong);
 }
 
 /* Misma trampa de Minima que en .btn-primary: un botón secundario
@@ -788,15 +863,17 @@ a.btn-secondary:visited {
   /* El nombre baja a ~1.6rem: el titular es el puesto (V2, corrección
      4 dic 2026). Los números anteriores (nombre hasta 2.2rem, pitch
      hasta 1.55rem) dejaban el nombre como el texto más grande del
-     hero; ahora el pitch (hasta 2.05rem, peso 800, dorado) domina
+     hero; ahora el pitch (hasta 3.5rem, peso 800) domina
      visualmente en escritorio y en móvil. La semántica no cambia:
      sigue siendo el H1 de la página. */
   font-size: clamp(1.35rem, 3vw, 1.6rem);
 }
 
 .hero .pitch {
-  font-size: clamp(1.65rem, 4vw, 2.05rem);
-  line-height: 1.3;
+  /* Titular principal 52-64 px (auditoría, R1); móvil 32-38 px. */
+  font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.15;
   font-weight: 800;
   color: var(--heading);
   margin-bottom: 0.5rem;
@@ -810,7 +887,7 @@ a.btn-secondary:visited {
 /* Píldoras del hero (V5, 5 dic 2026): 4 datos clave como píldoras
    (ubicación, disponibilidad, modo de trabajo, idioma). Fondo
    var(--surface) + borde, no var(--chip-bg): el fondo del hero es
-   var(--bg-soft) (#eef2f7 en claro), igual que var(--chip-bg), y
+   var(--bg-soft) (#edebe4 en claro), igual que var(--chip-bg), y
    las píldoras se perderían en él. */
 .hero-pills {
   list-style: none;
@@ -881,19 +958,22 @@ a.btn-secondary:visited {
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 
-/* Tarjetas de métricas en oscuro (V14, 5 dic 2026): #1e293b sobre
-   el hero #16233a se fundían. Vía (b): borde más marcado solo en
-   oscuro (#475569 en vez de var(--border) #334155). No se tocó el
-   fondo del hero (vía (a)): --bg-soft lo comparten el hero,
-   .other-card, .project-meta y el pie, así que oscurecerlo habría
-   movido cuatro superficies a la vez. En claro no cambia nada. */
+/* Tarjetas de métricas en oscuro (V14, 5 dic 2026): la superficie
+   #18253b sobre el hero #111b2e se fundía. Vía (b): borde más
+   marcado solo en oscuro (#3a4a68 en vez de var(--border)
+   #2e3d57). R1: --bg-soft oscuro pasó a #111b2e, distinto de la
+   superficie #18253b, así que el borde es un refuerzo, no el
+   único contraste. En claro no cambia nada. */
 [data-theme="dark"] .metric {
-  border-color: #475569;
+  border-color: #3a4a68;
 }
 
 .metric strong {
   display: block;
-  font-size: 1.9rem;
+  /* Métricas destacadas 40-56 px (auditoría, R1); IBM Plex Mono
+     para métricas. */
+  font-family: "IBM Plex Mono", "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 2.5rem;
   line-height: 1.1;
   color: var(--gold);
   font-variant-numeric: tabular-nums;
@@ -915,8 +995,8 @@ a.btn-secondary:visited {
    y le ganaría al dorado. */
 .metric span.metric-label {
   display: block;
-  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.72rem;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -978,7 +1058,8 @@ a.btn-secondary:visited {
 
 .band-metric strong {
   display: block;
-  font-size: 2rem;
+  font-family: "IBM Plex Mono", "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 2.75rem;
   line-height: 1;
   font-weight: 800;
   color: var(--gold-panel);
@@ -1038,7 +1119,7 @@ a.btn-secondary:visited {
 
 .card-body h3 {
   margin-bottom: 0.25rem;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
 }
 
 .card-body h3 a {
@@ -1057,7 +1138,8 @@ a.btn-secondary:visited {
 }
 
 /* Enlace "Leer el estudio de caso" (V19, 5 dic 2026): la flecha
-   se desliza 4 px al pasar el cursor. El bloque global
+   se desliza 2 px al pasar el cursor (R6, auditoría 6 dic 2026:
+   moderado desde 4 px). El bloque global
    prefers-reduced-motion ya anula transiciones, así que el
    deslizamiento queda desactivado ahí automáticamente. */
 .case-link {
@@ -1072,7 +1154,7 @@ a.btn-secondary:visited {
 }
 
 .case-link:hover .icon-arrow {
-  transform: translateX(4px);
+  transform: translateX(2px);
 }
 
 /* Flechas SVG en línea (V40, 5 dic 2026): las emite
@@ -1171,12 +1253,14 @@ a .icon-arrow--right,
     box-shadow: inset 0 3px 0 var(--gold), 0 12px 28px var(--shadow);
   }
 
-  /* El motivo de la tarjeta crece y gira levemente (V20, 5 dic 2026):
+  /* El motivo de la tarjeta crece levemente (V20, 5 dic 2026;
+     R6, auditoría 6 dic 2026: moderado desde scale(1.06)
+     rotate(2deg) a solo scale(1.03), sin giro):
      solo escritorio, por el media query. Verificado: el motivo de la
      tarjeta lleva la clase .band-motif (_includes/motif.html, el
      <svg class="band-motif"> que incluye project-card.html). */
   .project-card:hover .band-motif {
-    transform: scale(1.06) rotate(2deg);
+    transform: scale(1.03);
   }
 
   .skill-box:hover {
@@ -1192,7 +1276,7 @@ a .icon-arrow--right,
    título de la página de caso: mono, mayúsculas, dorado. El año
    sale del `date` del caso (2026, 2025, 2022, 2018), no se inventa. */
 .eyebrow {
-  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1216,7 +1300,7 @@ a .icon-arrow--right,
    quitó — ninguna etiqueta eyebrow es ya hija directa de .home
    (hero: dentro de .hero; Método/Habilidades/Casos: dentro de sus
    secciones). El aire tras el hero lo da ahora .home-section con el
-   token --section-gap, 3rem por colapso de márgenes con el hero.) */
+   token --section-gap, 5rem por colapso de márgenes con el hero.) */
 
 /* Encabezado de cada caja de habilidades: ícono de línea + título. */
 .skill-box-head {
@@ -1284,7 +1368,7 @@ a .icon-arrow--right,
 .badge-current {
   display: inline-block;
   vertical-align: middle;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1470,7 +1554,7 @@ a .icon-arrow--right,
 }
 
 .project-hero-band .band-metric strong {
-  font-size: 2.2rem;
+  font-size: 3rem;
 }
 
 .project-hero-band .band-metric span {
@@ -1515,7 +1599,7 @@ a .icon-arrow--right,
    mono y estilo eyebrow que .eyebrow; el texto del rol viene del
    front matter y se mayusculiza con text-transform. */
 .project-meta {
-  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1548,7 +1632,8 @@ html[lang="en"] .project-meta::before {
 }
 
 .not-found-code {
-  font-size: 4rem;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 3.5rem;
   font-weight: 800;
   color: var(--gold);
   line-height: 1;
@@ -1603,8 +1688,9 @@ html[lang="en"] .project-meta::before {
    rejilla fina, texto blanco y métrica en dorado — a ancho completo
    (flex: 1 1 100% dentro del .case-nav con wrap). La flecha va en su
    propio ítem flex (.case-next-arrow), nunca suelta en una línea de
-   texto. Al hover, el título se subraya y la flecha avanza 4 px, como
-   el enlace .case-link; el panel no cambia de color para no romper
+   texto. Al hover, el título se subraya y la flecha avanza 2 px
+   (R6, auditoría 6 dic 2026: moderado desde 4 px, como el enlace
+   .case-link); el panel no cambia de color para no romper
    la paleta. El :visited y el :hover propios blindan el panel contra
    los a:visited / a:hover globales de Minima (color azul fijo y
    subrayado en todo el panel). */
@@ -1638,7 +1724,7 @@ html[lang="en"] .project-meta::before {
 }
 
 .case-next-panel:hover .case-next-arrow {
-  transform: translateX(4px);
+  transform: translateX(2px);
 }
 
 .case-next-text {
@@ -1648,8 +1734,8 @@ html[lang="en"] .project-meta::before {
 
 .case-next-label {
   display: block;
-  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.72rem;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1734,7 +1820,7 @@ html[lang="en"] .project-meta::before {
 /* ---------- Pie (V35/V36, 5 dic 2026) ---------- */
 
 /* El pie es panel azul marino sólido con rejilla tenue, igual que
-   .card-band: mismo --panel en ambos temas (#0f172a), así que el
+   .card-band: mismo --panel en ambos temas (#0b1120), así que el
    pie se ve igual en claro y en oscuro. Sustituye el fondo
    var(--bg-soft) anterior. Los enlaces van en blanco con
    subrayado; el nombre, en dorado. */
@@ -1894,10 +1980,11 @@ html[lang="en"] .project-meta::before {
   }
 }
 
-/* Pantallas muy anchas: un poco más de aire, sin pasarse. */
+/* Pantallas muy anchas: el máximo R1 es 1,280 px, así que no se
+   ensancha más; la regla queda como ancla explícita. */
 @media (min-width: 1400px) {
   .wrapper {
-    max-width: 1200px;
+    max-width: 1280px;
   }
 }
 
@@ -1995,7 +2082,8 @@ html[lang="en"] .project-meta::before {
   }
 
   h1 {
-    font-size: 1.9rem;
+    /* Titular en móvil 32-38 px (auditoría): 2.375rem = 38 px. */
+    font-size: 2.375rem;
   }
 
   .hero-avatar {
@@ -2189,7 +2277,7 @@ html[lang="en"] .project-meta::before {
    punto dorado del primer puesto y de su fecha en píldora. */
 .timeline-year {
   display: inline-block;
-  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -2215,52 +2303,6 @@ html[lang="en"] .project-meta::before {
   border: 3px solid var(--bg);
   box-shadow: 0 0 0 2px var(--accent);
   margin: 0.75rem 0 0 -2.32rem;
-}
-
-/* V44 — Barras de formación continua (Sobre mí): el ancho del
-   relleno lo pone la plantilla en línea (100% = 120 h, el mayor;
-   41.7% = 50 h; 36.7% = 44 h; 33.3% = 40 h; 18.3% = 22 h;
-   6.7% = 8 h). Pista suave, relleno dorado; legible en ambos temas
-   porque --accent-soft y --gold existen en los dos. */
-.training-bars {
-  list-style: none;
-  margin: 1.5rem 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-}
-
-/* Fila de etiqueta: nombre a la izquierda y horas a la derecha;
-   la barra baja a su propia fila. (Integración 5 dic 2026: el
-   selector era span:last-of-type y apuntaba a .training-bar, no a
-   las horas, porque la barra es el último span del <li>.) */
-.training-bars li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.75rem;
-}
-
-.training-bars li > .training-hours {
-  margin-left: auto;
-  font-weight: 700;
-}
-
-.training-bar {
-  flex: 1 1 100%;
-  height: 0.65rem;
-  background: var(--accent-soft);
-  border-radius: 999px;
-  overflow: hidden;
-  margin-top: 0.35rem;
-}
-
-.training-bar-fill {
-  display: block;
-  height: 100%;
-  background: var(--gold);
-  border-radius: 999px;
 }
 
 /* V44 — Total destacado (284 h): línea con filete superior, como
@@ -2304,7 +2346,7 @@ html[lang="en"] .project-meta::before {
 /* Píldora mono con el periodo: mismo tratamiento que .timeline-date. */
 .edu-period {
   display: inline-block;
-  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.85rem;
   font-weight: 700;
   background: var(--accent-soft);
@@ -2338,8 +2380,8 @@ html[lang="en"] .project-meta::before {
 
 .quick-fact-label {
   display: block;
-  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.72rem;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2374,13 +2416,13 @@ html[lang="en"] .project-meta::before {
   min-width: 0;
 }
 
-/* V47 — Los párrafos de la introducción de Sobre mí van justificados
-   como el resto del texto del cuerpo (regla del lote 2): al vivir
-   dentro de .about-intro > div ya no les alcanza
-   .page-content .wrapper > p, que solo cubre hijos directos. */
+/* V47 — Los párrafos de la introducción de Sobre mí van alineados
+   a la izquierda como el resto del texto del cuerpo (R1: se quita
+   el justificado): al vivir dentro de .about-intro > div ya no
+   les alcanza .page-content .wrapper > p, que solo cubre hijos
+   directos. */
 .about-intro p {
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
 }
 
 .about-intro > p {
@@ -2436,7 +2478,7 @@ html[lang="en"] .project-meta::before {
 /* Interior de la banda: mismo ancho máximo y mismo padding lateral
    que .wrapper, centrado. */
 .home-band-inner {
-  max-width: 1160px;
+  max-width: 1280px;
   margin: 0 auto;
   padding-left: 24px;
   padding-right: 24px;
@@ -2463,11 +2505,12 @@ html[lang="en"] .project-meta::before {
   }
 }
 
-/* El wrapper pasa a 1200 px en pantallas muy anchas; el interior de
-   la banda lo sigue para no quedar más estrecho que el resto. */
+/* El wrapper se queda en 1,280 px en pantallas muy anchas; el
+   interior de la banda lo sigue para no quedar más estrecho que
+   el resto. */
 @media (min-width: 1400px) {
   .home-band-inner {
-    max-width: 1200px;
+    max-width: 1280px;
   }
 }
 
@@ -2492,7 +2535,7 @@ html[lang="en"] .project-meta::before {
 .js-reveal .reveal {
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .js-reveal .reveal.is-visible {
@@ -2612,10 +2655,408 @@ html[lang="en"] .project-meta::before {
 }
 
 .other-tag {
-  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.72rem;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+/* ===== R6: microinteracciones y focos ===== */
+/* Auditoría 6 dic 2026, sección 4.10: mejorar botones y estados de
+   foco; moderar el desplazamiento de iconos (los desplazamientos
+   de flechas y del motivo ya se moderaron en sus reglas, arriba).
+   No se toca nada de reveal, barrido de tema, movimiento reducido
+   ni contadores; no se añade máquina de escribir, cursor
+   personalizado, partículas, 3D ni transiciones entre páginas. */
+
+/* Foco visible en todos los botones: anillo dorado de 3 px con
+   desplazamiento de 3 px, separado del fondo para que se vea en
+   ambos temas (claro: #7a5c1e sobre marfil, 6.22:1; oscuro:
+   #c5a46d sobre azul marino, 7.98:1). Gana a la regla global
+   a:focus-visible / button:focus-visible por especificidad
+   (0,2,0 frente a 0,1,1); el primario conserva su regla propia
+   a.btn-primary:focus-visible (0,2,1), más específica. */
+.btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Foco del botón secundario sobre el panel azul marino (.cta-card):
+   el anillo usa el dorado de panel #c5a46d, visible sobre #0b1120
+   (7.98:1) en ambos temas, porque el panel es oscuro siempre. */
+.cta-card .btn-panel:focus-visible {
+  outline: 3px solid var(--gold-panel);
+  outline-offset: 3px;
+}
+
+/* Estado presionado del secundario y del botón de panel: el
+   transformado y la sombra ya los da .btn:active; aquí solo se
+   refuerza el fondo/borde para que el pulsado se note. */
+.btn-secondary:active {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.cta-card .btn-panel:active {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Estado presionado de los controles del encabezado: el hover los
+   levanta 1 px; al pulsar vuelven a su sitio con un leve encogido. */
+.theme-toggle:active,
+.lang-toggle:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Estado presionado de "volver arriba": mismo gesto, sobre su
+   posición visible (translateY(0)); la transición de transformado
+   ya existe en .back-to-top. */
+.back-to-top.visible:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* ===== R4: tarjetas de casos y trayectoria ===== */
+
+/* Rol del caso en la tarjeta (auditoría §4.5: cada tarjeta muestra
+   rol, alcance —la ficha del band—, resultado —métricas— y enlace
+   «Leer caso»). Línea mono discreta entre el eyebrow y el título. */
+.card-role {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.35rem;
+}
+
+/* Resultado principal por puesto (auditoría §4.7): bloque destacado
+   con jerarquía superior a la lista de logros; va ANTES de la lista
+   en experience.md / en/experience.md. */
+.timeline-result {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 0.7rem 0.9rem;
+  margin: 0.6rem 0 0.75rem;
+}
+
+.timeline-result-label {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+/* ===== R2: hero editorial + monograma ===== */
+/* Hero editorial (auditoría §4.4, 6 dic 2026): retrato rectangular 4:5,
+   nombre comercial, titular dominante, descripción de 3 líneas como
+   máximo, dos acciones y una línea de disponibilidad. Las cifras
+   salen del bloque principal del hero (van a su propia sección, R3).
+   Monograma AP (§4.1): texto con la tipografía nueva, cuadrado con
+   borde dorado, coherente con la dirección Executive Technology. */
+
+/* Rejilla del hero: una columna en móvil (se apila, sin desplazamiento
+   horizontal), dos columnas en escritorio. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+/* Línea de disponibilidad: etiqueta mono en dorado, con punto. */
+.hero-availability {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.75rem;
+}
+
+.hero-availability::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-right: 0.5rem;
+  vertical-align: 0.05rem;
+}
+
+/* Nombre comercial: el titular dominante es el de propuesta de valor;
+   el nombre queda como H1 sobrio, por encima del titular. Esta regla
+   va después de la .hero h1 original y de su media query, así que
+   prevalece a todos los tamaños. */
+.hero h1 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 750;
+  margin-bottom: 0.75rem;
+}
+
+/* Titular dominante: 52-64 px en escritorio, 32-38 px en móvil
+   (auditoría §4.3). */
+.hero-headline {
+  font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.12;
+  font-weight: 800;
+  color: var(--heading);
+  margin: 0 0 0.75rem;
+}
+
+/* Descripción: 3 líneas como máximo a ancho de escritorio. */
+.hero-description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+}
+
+/* Retrato editorial rectangular 4:5 (assets/images/profile-editorial.jpg).
+   En móvil se centra y se limita a 320 px de ancho; en escritorio va
+   a la derecha, a 300 px. */
+.hero-portrait {
+  margin: 0 auto;
+  max-width: 320px;
+}
+
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+/* Monograma AP de la marca: "AP" en Manrope 800 dentro de un cuadrado
+   con borde dorado. El ancla .site-title pasa a flex para alinear el
+   monograma con el nombre; navegación, idioma y tema no se tocan. */
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.site-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 4px;
+  color: var(--gold);
+  font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero-portrait {
+    max-width: 300px;
+    justify-self: end;
+  }
+}
+
+/* ===== R5: Sobre mí y Contacto ===== */
+
+/* R5 — Facetas de Sobre mí (Profesional / Académica / Personal):
+   tarjetas discretas; misma superficie, borde, radio y sombra que
+   .edu-card / .skill-box. El h2 de la faceta va dentro de la
+   tarjeta; los h3 agrupan su contenido. */
+.facet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 2px 8px var(--shadow);
+  margin: 1.5rem 0;
+}
+
+.facet > h2:first-child {
+  margin-top: 0;
+}
+
+.facet > :last-child {
+  margin-bottom: 0;
+}
+
+/* R5 — Formación continua expandible: <details>/<summary> nativo,
+   sin JavaScript. En el sitio no existía un patrón <details> previo;
+   se usa el elemento HTML nativo con estilo discreto. */
+.training-details {
+  margin: 1rem 0 0;
+}
+
+.training-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0.5rem 0;
+}
+
+.training-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* R5 — Lista de formación continua sin barras (ítem 2: las barras
+   se eliminaron; los cursos y las horas siguen como lista de texto):
+   nombre a la izquierda, horas en mono a la derecha, filete entre
+   filas. */
+.training-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.training-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.training-list li:last-child {
+  border-bottom: 0;
+}
+
+.training-list .training-hours {
+  margin-left: auto;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ===== R3: inicio, Bento Grid y secciones ===== */
+
+/* Bento Grid de Especialización (auditoría §4.6): bloque principal
+   a ancho completo con distinta importancia visual; el resto en
+   2 columnas en escritorio, 1 en móvil. Reutiliza .skill-box. */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.bento-main {
+  border-top: 3px solid var(--gold);
+}
+
+.bento-evidence {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.5rem;
+}
+
+.bento-grid h4 {
+  font-size: 0.95rem;
+  margin: 1rem 0 0.5rem;
+  color: var(--heading);
+}
+
+.bento-grid h4:first-of-type {
+  margin-top: 0.25rem;
+}
+
+/* Fases de Metodología (auditoría §7, orden 07): solo los nombres
+   de fase, sin descripciones inventadas. Contador mono dorado. */
+.method-phases {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  counter-reset: phase;
+}
+
+.method-phases li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  counter-increment: phase;
+}
+
+.method-phases li::before {
+  content: "0" counter(phase);
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.method-phases li strong {
+  font-size: 1.05rem;
+}
+
+/* Trayectoria: lista compacta de los 3 puestos más recientes
+   (datos de _data/experience*.yml, sin reproducir el CV). */
+.trajectory-list {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+
+.trajectory-list li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.trajectory-list li span {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 801px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-main {
+    grid-column: 1 / -1;
+  }
+
+  .method-phases {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

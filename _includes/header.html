@@ -1,7 +1,7 @@
 <header class="site-header">
   <div class="wrapper site-header-inner">
     {% if page.lang == "en" %}
-    <a class="site-title" href="{{ "/en/" | relative_url }}"><span class="site-title-full">{{ site.title }}</span><span class="site-title-short">Argenis Padilla</span></a>
+    <a class="site-title" href="{{ "/en/" | relative_url }}"><span class="site-monogram" aria-hidden="true">AP</span><span class="site-title-full">{{ site.title }}</span><span class="site-title-short">Argenis Padilla</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="{{ "/en/" | relative_url }}"{% if page.url == "/en/" %} aria-current="page"{% endif %}>Home</a>
       <a href="{{ "/en/projects/" | relative_url }}"{% if page.url == "/en/projects/" %} aria-current="page"{% endif %}>Projects</a>
@@ -10,7 +10,7 @@
       <a href="{{ "/en/contact/" | relative_url }}"{% if page.url == "/en/contact/" %} aria-current="page"{% endif %}>Contact</a>
     </nav>
     {% else %}
-    <a class="site-title" href="{{ "/" | relative_url }}"><span class="site-title-full">{{ site.title }}</span><span class="site-title-short">Argenis Padilla</span></a>
+    <a class="site-title" href="{{ "/" | relative_url }}"><span class="site-monogram" aria-hidden="true">AP</span><span class="site-title-full">{{ site.title }}</span><span class="site-title-short">Argenis Padilla</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
       <a href="{{ "/" | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Inicio</a>
       <a href="{{ "/proyectos/" | relative_url }}"{% if page.url == "/proyectos/" %} aria-current="page"{% endif %}>Proyectos</a>

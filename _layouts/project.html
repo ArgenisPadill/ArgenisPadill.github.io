@@ -83,14 +83,14 @@ layout: default
   {{ content }}
 
   {% comment %}
-    Navegación entre estudios de caso: el siguiente en orden (de más
-    reciente a más antiguo: Learn English, SIRVER, Despliegue
-    biométrico, Disaster Recovery, Motor de conciliación, Dispersión
-    de nómina); en el último caso, el enlace vuelve al índice de
-    proyectos. Se ordena por ruta (01–06) para no depender del orden
-    en que Jekyll lea la colección, y funciona igual en las dos
-    colecciones (projects / projects_en) porque el siguiente caso se
-    busca dentro de la colección de la página actual.
+    Navegación entre estudios de caso: el siguiente en orden por
+    impacto (01 SIRVER, 02 Dispersión de nómina, 03 Despliegue
+    biométrico, 04 Disaster Recovery, 05 Motor de conciliación,
+    06 Learn English); en el último caso, el enlace vuelve al índice
+    de proyectos. Se ordena por ruta (01–06) para no depender del
+    orden en que Jekyll lea la colección, y funciona igual en las
+    dos colecciones (projects / projects_en) porque el siguiente
+    caso se busca dentro de la colección de la página actual.
   {% endcomment %}
   {% assign cases = site[page.collection] | sort: "path" %}
   {% assign next_case = nil %}
@@ -139,10 +139,10 @@ layout: default
     {% endif %}
     {% comment %}
       "Caso anterior" es el inverso de "Siguiente caso": el caso
-      anterior en el orden (de más reciente a más antiguo). En el
-      primer caso del orden, Learn English (el más reciente), no hay
-      anterior y el enlace apunta al índice de proyectos, igual que
-      hace "Siguiente caso" en el último (Dispersión de nómina).
+      anterior en el orden por impacto. En el primer caso del orden,
+      SIRVER, no hay anterior y el enlace apunta al índice de
+      proyectos, igual que hace "Siguiente caso" en el último
+      (Learn English).
     {% endcomment %}
     {% if prev_case %}
     <a class="case-nav-prev" href="{{ prev_case.url | relative_url }}">{% include arrow.html dir="left" %} {% if page.lang == "en" %}Previous case: {{ prev_case.title }}{% else %}Caso anterior: {{ prev_case.title }}{% endif %}</a>
