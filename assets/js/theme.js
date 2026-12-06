@@ -1,3 +1,60 @@
+// Reveal al hacer scroll (V52, lote 6): fundido + subida de 12 px al
+// entrar en pantalla, una sola vez por elemento. El JS añade la clase
+// `reveal` a cada objetivo y `js-reveal` a <html>; el estado oculto
+// inicial solo existe bajo `js-reveal`, así que sin JS todo el
+// contenido se ve tal cual (nada queda oculto). Con "reducir
+// movimiento" o sin IntersectionObserver no se añade la clase y no
+// hay animación. No toca el conteo V27 (sus <strong> animan por su
+// cuenta) ni el barrido circular de tema.
+(function () {
+  "use strict";
+
+  function reducedMotion() {
+    return (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  if (reducedMotion()) {
+    return;
+  }
+  if (!("IntersectionObserver" in window)) {
+    return;
+  }
+
+  var root = document.documentElement;
+  root.classList.add("js-reveal");
+
+  var SELECTOR =
+    ".home-section, .home-band, .metric, .project-card, " +
+    ".timeline-item, .timeline-year, .edu-card, .quick-fact, " +
+    ".training-bars li";
+  var elements = document.querySelectorAll(SELECTOR);
+  if (!elements.length) {
+    return;
+  }
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) {
+          return;
+        }
+        var el = entry.target;
+        observer.unobserve(el);
+        el.classList.add("is-visible");
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  for (var i = 0; i < elements.length; i++) {
+    elements[i].classList.add("reveal");
+    observer.observe(elements[i]);
+  }
+})();
+
 // Interruptor claro / oscuro del portafolio.
 // El tema inicial ya lo fijó el script en línea del <head> (antes del
 // primer pintado) para evitar el destello: preferencia guardada en
@@ -154,6 +211,13 @@
   // nulo: si no hay .site-header, solo no se pone la clase.
   var header = document.querySelector(".site-header");
 
+  // V53 (lote 6): el botón se oculta al bajar y se muestra al subir
+  // o al detenerse 1 s. Se guarda la última posición y un temporizador
+  // que se reinicia en cada evento de scroll: mientras se baja, el
+  // botón lleva .hidden; al subir o al pasar 1 s sin scroll, se quita.
+  var lastScrollY = window.scrollY || 0;
+  var hideTimer = null;
+
   function reducedMotion() {
     return (
       window.matchMedia &&
@@ -176,9 +240,29 @@
     // hacer scroll, simplemente no aparece, como es debido.
     if (window.scrollY > 300) {
       button.classList.add("visible");
+      if (window.scrollY > lastScrollY) {
+        // Bajando: ocultar para no tapar la esquina.
+        button.classList.add("hidden");
+      } else if (window.scrollY < lastScrollY) {
+        // Subiendo: mostrar de inmediato.
+        button.classList.remove("hidden");
+      }
+      // Al detenerse 1 s, volver a mostrar.
+      if (hideTimer) {
+        window.clearTimeout(hideTimer);
+      }
+      hideTimer = window.setTimeout(function () {
+        button.classList.remove("hidden");
+      }, 1000);
     } else {
       button.classList.remove("visible");
+      button.classList.remove("hidden");
+      if (hideTimer) {
+        window.clearTimeout(hideTimer);
+        hideTimer = null;
+      }
     }
+    lastScrollY = window.scrollY;
   }
 
   button.addEventListener("click", function () {
