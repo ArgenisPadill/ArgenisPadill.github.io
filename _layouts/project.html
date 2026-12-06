@@ -42,6 +42,35 @@ layout: default
     </p>
     {% endif %}
     </div>
+    {% comment %}
+      Mini-índice (UX7): los 5 apartados de cada caso, con las anclas
+      que kramdown genera de los h2 (verificadas en el HTML real en
+      vivo: "Decisiones y compromisos" → #decisiones-y-compromisos,
+      "Qué aprendí" → #qué-aprendí; en inglés "Decisions and
+      trade-offs" → #decisions-and-trade-offs). Los 6 casos en los
+      dos idiomas usan los mismos 5 h2, así que el índice es fijo.
+    {% endcomment %}
+    {% if page.lang == "en" %}
+    <nav class="case-toc" aria-label="On this page">
+      <ul>
+        <li><a href="#the-problem">The problem</a></li>
+        <li><a href="#what-i-did">What I did</a></li>
+        <li><a href="#decisions-and-trade-offs">Decisions</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#what-i-learned">What I learned</a></li>
+      </ul>
+    </nav>
+    {% else %}
+    <nav class="case-toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#problema">Problema</a></li>
+        <li><a href="#lo-que-yo-hice">Lo que yo hice</a></li>
+        <li><a href="#decisiones-y-compromisos">Decisiones</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#qué-aprendí">Qué aprendí</a></li>
+      </ul>
+    </nav>
+    {% endif %}
     {% if page.metrics.size > 1 %}
     <ul class="metrics">
       {% for metric in page.metrics offset:1 %}
@@ -65,11 +94,16 @@ layout: default
   {% endcomment %}
   {% assign cases = site[page.collection] | sort: "path" %}
   {% assign next_case = nil %}
+  {% assign prev_case = nil %}
   {% for c in cases %}
     {% if c.url == page.url %}
       {% assign next_index = forloop.index0 | plus: 1 %}
       {% if next_index < cases.size %}
         {% assign next_case = cases[next_index] %}
+      {% endif %}
+      {% assign prev_index = forloop.index0 | minus: 1 %}
+      {% if prev_index >= 0 %}
+        {% assign prev_case = cases[prev_index] %}
       {% endif %}
     {% endif %}
   {% endfor %}
@@ -102,6 +136,20 @@ layout: default
       </span>
       <span class="case-next-arrow">{% include arrow.html dir="right" %}</span>
     </a>
+    {% endif %}
+    {% comment %}
+      "Caso anterior" es el inverso de "Siguiente caso": el caso
+      anterior en el orden (de más reciente a más antiguo). En el
+      primer caso del orden, Learn English (el más reciente), no hay
+      anterior y el enlace apunta al índice de proyectos, igual que
+      hace "Siguiente caso" en el último (Dispersión de nómina).
+    {% endcomment %}
+    {% if prev_case %}
+    <a class="case-nav-prev" href="{{ prev_case.url | relative_url }}">{% include arrow.html dir="left" %} {% if page.lang == "en" %}Previous case: {{ prev_case.title }}{% else %}Caso anterior: {{ prev_case.title }}{% endif %}</a>
+    {% elsif page.lang == "en" %}
+    <a class="case-nav-prev" href="{{ "/en/projects/" | relative_url }}">{% include arrow.html dir="left" %} View all projects</a>
+    {% else %}
+    <a class="case-nav-prev" href="{{ "/proyectos/" | relative_url }}">{% include arrow.html dir="left" %} Ver todos los proyectos</a>
     {% endif %}
     {% if page.lang == "en" %}
     <a class="case-nav-all" href="{{ "/en/projects/" | relative_url }}">{% include arrow.html dir="left" %} Back to all case studies</a>

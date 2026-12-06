@@ -15,6 +15,13 @@
   periodo: Jan 2025 – Aug 2026
   anio: 2025
   alcance: Statewide network of 212 civil registry offices, 185+ users, team of 5
+  casos:
+    - titulo: "SIRVER — Mass CURP Validation"
+      url: /en/projects/02-sirver/
+    - titulo: "Statewide Biometric Rollout"
+      url: /en/projects/03-despliegue-biometrico/
+    - titulo: "Disaster Recovery and Stabilization of Critical Infrastructure"
+      url: /en/projects/04-disaster-recovery/
   logros:
     - "SIRVER system and validation of approximately <strong>150,000</strong> CURP across <strong>212</strong> civil registry offices."
     - "Statewide biometric rollout: from <strong>9 to 83+</strong> stations."
@@ -34,6 +41,9 @@
   organizacion: H. Ayuntamiento de Xalapa — Ejecución Fiscal
   periodo: Mar 2022 – Oct 2022
   alcance: Payroll and ISR (income tax) reconciliation
+  casos:
+    - titulo: "Financial Reconciliation Engine"
+      url: /en/projects/05-motor-conciliacion/
   logros:
     - "Automation of the reconciliation of approximately <strong>2,500</strong> biweekly payroll and ISR payments."
     - "ISR collection: approximately <strong>$2 million</strong> per year; <strong>$22.4 million</strong> MXN in total accumulated."
@@ -43,6 +53,9 @@
   periodo: May 2018 – Mar 2022
   anio: 2018
   alcance: Payments Systematization area, 20 hospitals, 30 users
+  casos:
+    - titulo: "Payroll Disbursement and Tax Reconciliation"
+      url: /en/projects/06-dispersion-nomina/
   logros:
     - "Design and development from scratch, with another programmer, of <strong>3</strong> mission-critical systems: Payroll Disbursement, ISR Reconciliation and Payroll Reporting."
     - "Processing and validation of approximately <strong>50,000</strong> biweekly payments for <strong>16</strong> payrolls."

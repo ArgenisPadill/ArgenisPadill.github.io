@@ -24,7 +24,23 @@ Tengo 12+ años de experiencia formal en TI, desde febrero de 2014.
       <li>{{ logro }}</li>
     {% endfor %}
     </ul>
+    {% if puesto.casos %}
+    <ul class="timeline-cases">
+    {% for caso in puesto.casos %}
+      <li>{{ caso.titulo }} · <a href="{{ caso.url | relative_url }}">Ver el caso {% include arrow.html dir="right" %}</a></li>
+    {% endfor %}
+    </ul>
+    {% endif %}
   </article>
 {% endfor %}
 <span class="timeline-end" aria-hidden="true"></span>
+</div>
+
+<div class="cta-card" markdown="1">
+
+¿Tienes una vacante o un proyecto en mente? Escríbeme.
+
+[Escríbeme](mailto:argenispadill@proton.me){: .btn .btn-primary}
+[Descargar CV (PDF)]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-panel}
+
 </div>

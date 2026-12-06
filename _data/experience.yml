@@ -14,6 +14,13 @@
   periodo: ene 2025 – ago 2026
   anio: 2025
   alcance: Red estatal de 212 oficialías, más de 185 usuarios, equipo de 5 personas
+  casos:
+    - titulo: "SIRVER — Validación masiva de CURP"
+      url: /proyectos/02-sirver/
+    - titulo: "Despliegue biométrico estatal"
+      url: /proyectos/03-despliegue-biometrico/
+    - titulo: "Disaster Recovery y estabilización de infraestructura crítica"
+      url: /proyectos/04-disaster-recovery/
   logros:
     - "Sistema SIRVER y validación de aproximadamente <strong>150,000</strong> CURP en <strong>212</strong> oficialías."
     - "Despliegue biométrico estatal: de <strong>9 a 83+</strong> estaciones."
@@ -33,6 +40,9 @@
   organizacion: H. Ayuntamiento de Xalapa — Ejecución Fiscal
   periodo: mar 2022 – oct 2022
   alcance: Conciliación de nómina e ISR
+  casos:
+    - titulo: "Motor de conciliación financiera"
+      url: /proyectos/05-motor-conciliacion/
   logros:
     - "Automatización de la conciliación de aproximadamente <strong>2,500</strong> pagos quincenales de nómina e ISR."
     - "Recaudación de ISR: aproximadamente <strong>$2 millones</strong> anuales; <strong>$22.4 millones</strong> MXN en total acumulado."
@@ -42,6 +52,9 @@
   periodo: may 2018 – mar 2022
   anio: 2018
   alcance: Área de Sistematización de Pagos, 20 hospitales, 30 usuarios
+  casos:
+    - titulo: "Dispersión de nómina y conciliación fiscal"
+      url: /proyectos/06-dispersion-nomina/
   logros:
     - "Diseño y desarrollo desde cero, con otro programador, de <strong>3</strong> sistemas de misión crítica: Dispersión de Nómina, Conciliación de ISR y Reportes de Nómina."
     - "Procesamiento y validación de aproximadamente <strong>50,000</strong> pagos quincenales para <strong>16</strong> nóminas."

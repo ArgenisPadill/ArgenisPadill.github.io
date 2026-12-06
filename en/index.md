@@ -21,6 +21,7 @@ lang_ref: /
       <p class="hero-actions">
         <a class="btn btn-primary" href="{{ "/en/projects/" | relative_url }}">View case studies</a>
         <a class="btn btn-secondary" href="{{ "/en/contact/" | relative_url }}">Contact</a>
+        <a class="btn btn-secondary" href="{{ "/assets/files/cv-en.pdf" | relative_url }}">Download CV (PDF)</a>
       </p>
     </div>
   </div>

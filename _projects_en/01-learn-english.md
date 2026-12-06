@@ -7,8 +7,8 @@ role: "Creator"
 scale: "Live"
 tech: ["TypeScript", "React", "Vite", "Tailwind", "Rust", "Axum", "MongoDB Atlas", "Gemini API", "Firebase Hosting", "Railway"]
 metrics:
-  - { value: "20", label: "Placement test questions" }
   - { value: "5", label: "A1 lessons with vocabulary, phrases, grammar and audio" }
+  - { value: "20", label: "Placement test questions" }
   - { value: "20", label: "Words in the English–Spanish dictionary" }
 motif: "book"
 featured: true

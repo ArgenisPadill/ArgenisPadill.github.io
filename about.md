@@ -82,3 +82,12 @@ Ninguno es una certificación con examen.
 Profesor de asignatura en la Universidad UX desde marzo de 2026.
 Imparto materias de bases de datos, sistemas operativos y servidores,
 soporte a las tecnologías de la información y diseño web, entre otras.
+
+<div class="cta-card" markdown="1">
+
+¿Tienes una vacante o un proyecto en mente? Escríbeme.
+
+[Escríbeme](mailto:argenispadill@proton.me){: .btn .btn-primary}
+[Descargar CV (PDF)]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-panel}
+
+</div>

@@ -23,6 +23,10 @@ lang_ref: /en/contact/
   <li>{% include skill-icon.html icon="clock" %}<span class="contact-label">Disponibilidad:</span> Remoto, México y América Latina, jornada completa, inicio inmediato</li>
 </ul>
 
+<p>Respondo a cada mensaje personalmente.</p>
+
+<p>Expectativa salarial: desde $20,000 netos/mes.</p>
+
 </div>
 
 <div class="cv-card">

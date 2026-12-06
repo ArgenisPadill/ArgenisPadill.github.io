@@ -24,7 +24,23 @@ I have 12+ years of formal IT experience, since February 2014.
       <li>{{ logro }}</li>
     {% endfor %}
     </ul>
+    {% if puesto.casos %}
+    <ul class="timeline-cases">
+    {% for caso in puesto.casos %}
+      <li>{{ caso.titulo }} · <a href="{{ caso.url | relative_url }}">See the case {% include arrow.html dir="right" %}</a></li>
+    {% endfor %}
+    </ul>
+    {% endif %}
   </article>
 {% endfor %}
 <span class="timeline-end" aria-hidden="true"></span>
+</div>
+
+<div class="cta-card" markdown="1">
+
+Do you have a vacancy or a project in mind? Write to me.
+
+[Write to me](mailto:argenispadill@proton.me){: .btn .btn-primary}
+[Download CV (PDF)]({{ "/assets/files/cv-en.pdf" | relative_url }}){: .btn .btn-panel}
+
 </div>

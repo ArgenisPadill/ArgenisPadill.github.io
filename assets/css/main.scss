@@ -145,6 +145,9 @@ h2 {
    después de la banda y las métricas. */
 .project h2 {
   margin-top: 3rem;
+  /* Salto del mini-índice (UX7, lote 7): el encabezado fijo mide
+     ~60 px; 5 rem deja el título visible bajo él al saltar. */
+  scroll-margin-top: 5rem;
 }
 
 h3 {
@@ -379,6 +382,23 @@ html.vt-wipe *::after {
    el color de los enlaces del menú; siguen la variable del tema. */
 .site-nav a:visited {
   color: var(--text);
+}
+
+/* Página actual en la navegación (UX8, lote 7): subrayado dorado
+   de 2 px + peso 800, en escritorio y en el panel hamburguesa (el
+   panel reutiliza .site-nav a, así que un solo selector cubre
+   ambos). Va después de .site-nav a:visited para ganarle en
+   igualdad de especificidad (ambos 0,2,1). text-decoration en vez
+   de border-bottom para no mover el layout al aparecer el
+   subrayado; el color es el del encabezado, no el del acento,
+   para que no se confunda con un enlace sin visitar. */
+.site-nav a[aria-current="page"] {
+  font-weight: 800;
+  color: var(--heading);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 /* ---------- Interruptor claro / oscuro ---------- */
@@ -1640,8 +1660,11 @@ html[lang="en"] .project-meta::before {
   height: 1em;
 }
 
-/* "Ver todos": tratamiento secundario visible, no texto plano. */
-.case-nav-all {
+/* "Ver todos" y "Caso anterior" (UX6, lote 7): tratamiento
+   secundario visible, no texto plano. Misma píldora para los dos
+   enlaces del pie del caso; el anterior lleva el título del caso. */
+.case-nav-all,
+.case-nav-prev {
   color: var(--muted);
   font-weight: 600;
   border: 1px solid var(--border);
@@ -1650,9 +1673,36 @@ html[lang="en"] .project-meta::before {
   text-decoration: none;
 }
 
-.case-nav-all:hover {
+.case-nav-all:hover,
+.case-nav-prev:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* Mini-índice del caso (UX7, lote 7): bajo los tags, 5 enlaces en
+   fila separados por "·", que envuelven en móvil. */
+.case-toc {
+  margin: 0 0 1.25rem;
+}
+
+.case-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.case-toc li + li::before {
+  content: "·";
+  margin-right: 0.5rem;
+  color: var(--muted);
+}
+
+.case-toc a {
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 /* ---------- Pie ---------- */

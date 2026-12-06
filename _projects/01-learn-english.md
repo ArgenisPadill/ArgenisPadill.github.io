@@ -7,8 +7,8 @@ role: "Creador"
 scale: "En vivo"
 tech: ["TypeScript", "React", "Vite", "Tailwind", "Rust", "Axum", "MongoDB Atlas", "Gemini API", "Firebase Hosting", "Railway"]
 metrics:
-  - { value: "20", label: "Preguntas de la prueba de nivel" }
   - { value: "5", label: "Lecciones de A1 con vocabulario, frases, gramática y audio" }
+  - { value: "20", label: "Preguntas de la prueba de nivel" }
   - { value: "20", label: "Palabras del diccionario inglés–español" }
 motif: "book"
 featured: true

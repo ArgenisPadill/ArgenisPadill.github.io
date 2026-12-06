@@ -82,3 +82,12 @@ or completion. None of them is a certification with an exam.
 Adjunct Professor at Universidad UX since March 2026. I teach
 database, operating systems and servers, IT support and web design
 courses, among others.
+
+<div class="cta-card" markdown="1">
+
+Do you have a vacancy or a project in mind? Write to me.
+
+[Write to me](mailto:argenispadill@proton.me){: .btn .btn-primary}
+[Download CV (PDF)]({{ "/assets/files/cv-en.pdf" | relative_url }}){: .btn .btn-panel}
+
+</div>

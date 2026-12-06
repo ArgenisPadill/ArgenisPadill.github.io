@@ -23,6 +23,10 @@ Do you have a vacancy or a project in mind? Write to me.
   <li>{% include skill-icon.html icon="clock" %}<span class="contact-label">Availability:</span> Remote, Mexico and Latin America, full-time, immediate start</li>
 </ul>
 
+<p>I reply to every message personally.</p>
+
+<p>Salary expectation: from $20,000 MXN net/month.</p>
+
 </div>
 
 <div class="cv-card">

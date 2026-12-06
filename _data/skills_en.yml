@@ -53,9 +53,3 @@
   linea: true
   items:
     - "English: reading and writing comprehension, no spoken conversation, no certification"
-
-- grupo: Certifications
-  icon: award
-  nota: true
-  items:
-    - No verified certifications
