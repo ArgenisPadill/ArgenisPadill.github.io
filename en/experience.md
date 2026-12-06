@@ -27,7 +27,7 @@ I have 12+ years of formal IT experience, since February 2014.
     {% if puesto.casos %}
     <ul class="timeline-cases">
     {% for caso in puesto.casos %}
-      <li>{{ caso.titulo }} · <a href="{{ caso.url | relative_url }}">See the case {% include arrow.html dir="right" %}</a></li>
+      <li>{{ caso.titulo }} <span class="timeline-case-link">· <a href="{{ caso.url | relative_url }}">See the case {% include arrow.html dir="right" %}</a></span></li>
     {% endfor %}
     </ul>
     {% endif %}

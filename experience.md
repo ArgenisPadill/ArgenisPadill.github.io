@@ -27,7 +27,7 @@ Tengo 12+ años de experiencia formal en TI, desde febrero de 2014.
     {% if puesto.casos %}
     <ul class="timeline-cases">
     {% for caso in puesto.casos %}
-      <li>{{ caso.titulo }} · <a href="{{ caso.url | relative_url }}">Ver el caso {% include arrow.html dir="right" %}</a></li>
+      <li>{{ caso.titulo }} <span class="timeline-case-link">· <a href="{{ caso.url | relative_url }}">Ver el caso {% include arrow.html dir="right" %}</a></span></li>
     {% endfor %}
     </ul>
     {% endif %}

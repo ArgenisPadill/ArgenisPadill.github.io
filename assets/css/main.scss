@@ -1383,6 +1383,30 @@ a .icon-arrow--right,
   margin-bottom: 0.5rem;
 }
 
+/* Listas de casos de UX2 (arreglo 6 dic 2026): se veían como una
+   continuación de los logros (misma viñeta, sangría y espaciado).
+   Sin viñeta, con filete superior que las separa de los logros y
+   texto alineado a la izquierda, para que no se confundan con el
+   texto justificado de los logros. El selector lleva .timeline-item
+   para ganarle a .timeline-item ul en text-align. */
+.timeline-item ul.timeline-cases {
+  list-style: none;
+  margin: 0.75rem 0 0.5rem;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+.timeline-item ul.timeline-cases li {
+  padding-left: 0;
+}
+
+/* El "· Ver el caso" no se parte: el separador no queda colgando
+   al inicio de la línea siguiente en móvil. */
+.timeline-case-link {
+  white-space: nowrap;
+}
+
 /* ---------- Otros proyectos y CTA ---------- */
 
 .other-card {
