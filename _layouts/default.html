@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     // Tema antes del primer pintado: evita el destello claro/oscuro.
-    // R1 (auditoría 6 dic 2026): oscuro predeterminado.
-    // 1) preferencia guardada por el usuario; 2) si no hay, se
-    // respeta que el sistema pida claro explícitamente
-    // (prefers-color-scheme: light); 3) en cualquier otro caso,
-    // oscuro (también si el sistema no declara preferencia).
+    // R1 (auditoría 6 dic 2026, decisión 4): oscuro predeterminado.
+    // 1) preferencia guardada por el usuario; 2) si no hay, oscuro
+    // siempre (la primera visita abre en oscuro; el claro queda
+    // disponible con el interruptor). Corrección 6 dic 2026: la
+    // versión anterior respetaba prefers-color-scheme: light y la
+    // verificación de escritorio abrió en claro en primera carga.
     (function () {
       try {
         var saved = window.localStorage.getItem("portfolio-theme");
-        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        var theme = saved || "dark";
         document.documentElement.setAttribute("data-theme", theme);
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
