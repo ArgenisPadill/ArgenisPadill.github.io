@@ -12,11 +12,20 @@ metrics:
   - { value: "5", label: "Personas en el equipo de informática" }
 motif: "network"
 featured: true
+category: desarrollo
+scope: institucional
+related: ["02-dispersion-nomina", "03-despliegue-biometrico"]
 lang: es
 lang_ref: /en/projects/01-sirver/
 ---
 
 Diseñé e implementé el sistema institucional SIRVER y su módulo de validación masiva de CURP en la red estatal de 212 oficialías.
+
+
+> **Resumen ejecutivo:** Como Jefe de Tecnologías de la Información en la Dirección General del Registro Civil del Estado de Veracruz, diseñé e implementé SIRVER y su módulo de validación masiva de CURP para la red estatal de 212 oficialías. Entre enero y julio de 2026 se validaron aproximadamente 150,000 CURP, con el mismo rigor documental aplicado en la auditoría del padrón SID, que redujo los accesos controlados de 2,000 a 1,350.
+>
+> **Mi contribución:** diseñé el sistema y su módulo de validación masiva, incluido el diseño de la base de datos, y coordiné al equipo de 5 personas de informática y el trabajo con las 212 oficialías.
+{: .case-summary}
 
 ## Problema
 

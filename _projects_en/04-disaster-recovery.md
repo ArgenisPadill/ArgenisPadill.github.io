@@ -11,11 +11,20 @@ metrics:
   - { value: "60", label: "Computers affected by the resolved fiber cut" }
 motif: "server"
 featured: true
+category: infraestructura
+scope: institucional
+related: ["03-despliegue-biometrico", "01-sirver"]
 lang: en
 lang_ref: /proyectos/04-disaster-recovery/
 ---
 
 I recovered an Active Directory server damaged by a lightning strike and stabilized the agency's critical infrastructure.
+
+
+> **Executive summary:** As Head of Information Technology, I recovered an Active Directory server damaged by a lightning strike and stabilized the critical infrastructure of the Civil Registry, on which 212 civil registry offices depend. The recovery by cloning with Clonezilla was completed with zero data loss, and service to the 60 computers affected by a fiber cut between the MDF and the IDF was restored with a temporary Cat 6 cabling fix.
+>
+> **My contribution:** I fully recovered the Active Directory server by cloning it with Clonezilla, diagnosed and resolved the broadcast problem between two switches that was affecting the firewall, and restored service to the 60 computers with Cat 6 cabling.
+{: .case-summary}
 
 ## The problem
 

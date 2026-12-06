@@ -11,11 +11,20 @@ metrics:
   - { value: "60", label: "Equipos afectados por el corte de fibra resuelto" }
 motif: "server"
 featured: true
+category: infraestructura
+scope: institucional
+related: ["03-despliegue-biometrico", "01-sirver"]
 lang: es
 lang_ref: /en/projects/04-disaster-recovery/
 ---
 
 Recuperé un servidor de Active Directory dañado por una descarga eléctrica y estabilicé la infraestructura crítica de la dependencia.
+
+
+> **Resumen ejecutivo:** Como Jefe de Tecnologías de la Información, recuperé un servidor de Active Directory dañado por una descarga eléctrica y estabilicé la infraestructura crítica de la Dirección General del Registro Civil, de la que dependen 212 oficialías. La recuperación por clonación con Clonezilla se hizo sin perder datos, y el servicio de los 60 equipos afectados por un corte de fibra entre el MDF y el IDF se restableció con una solución temporal de cableado Cat 6.
+>
+> **Mi contribución:** recuperé totalmente el servidor de Active Directory mediante clonación con Clonezilla, diagnosticé y resolví el problema de broadcast entre dos switches que afectaba al firewall y restablecí el servicio a los 60 equipos con cableado Cat 6.
+{: .case-summary}
 
 ## Problema
 

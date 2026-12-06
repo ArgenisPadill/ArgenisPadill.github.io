@@ -12,6 +12,9 @@ metrics:
   - { value: "20", label: "Palabras del diccionario inglés–español" }
 motif: "book"
 featured: true
+category: personal
+scope: personal
+related: ["01-sirver", "02-dispersion-nomina"]
 lang: es
 lang_ref: /en/projects/06-learn-english/
 live_url: "https://learn-english-sine.web.app"
@@ -21,6 +24,12 @@ repo_url: "https://github.com/ArgenisPadill/Learn-English"
 Creé un sitio web gratuito para aprender inglés (niveles A1–B2) para
 hispanohablantes, en vivo en
 [learn-english-sine.web.app](https://learn-english-sine.web.app).
+
+
+> **Resumen ejecutivo:** Creé Learn English, un sitio web gratuito para aprender inglés (niveles A1–B2) para hispanohablantes, en vivo en learn-english-sine.web.app desde noviembre de 2026. El sitio combina un frontend en TypeScript, React, Vite y Tailwind, un backend propio en Rust y Axum con MongoDB Atlas y la API de Gemini, y un tutor de IA (Sine), sin cuentas ni datos personales; es un proyecto personal en desarrollo y su piloto aún no está validado.
+>
+> **Mi contribución:** como creador, diseñé y construí el sitio completo —frontend, backend, base de datos e integración de IA— con prueba de nivel, lecciones de A1, diccionario, práctica rápida y tutor de IA.
+{: .case-summary}
 
 ## Problema
 

@@ -1,0 +1,23 @@
+---
+layout: default
+title: Privacy
+permalink: /en/privacy/
+lang: en
+lang_ref: /privacidad/
+---
+
+# Privacy
+
+## What is measured
+
+This site uses Google Analytics to measure anonymous usage statistics: it counts visits and page views. The measurement is Google Analytics' standard one, with the identifier G-MZQ6MXT3LG, and it does not identify anyone by name.
+
+Google Analytics uses first-party cookies to count visits.
+
+## What is not measured
+
+This site has no custom Google Analytics events: its code does not record emails, CV downloads or identifiers. No data is sold.
+
+## Contact
+
+This site has no forms and does not store messages: if you write, you do so from your own email or from LinkedIn, and your message stays in your email or on LinkedIn, not on this site.

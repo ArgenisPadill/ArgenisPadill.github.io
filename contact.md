@@ -16,6 +16,8 @@ lang_ref: /en/contact/
 [Escríbeme](mailto:argenispadill@proton.me){: .btn .btn-primary}
 [LinkedIn](https://mx.linkedin.com/in/argenispadill){: .btn .btn-panel}
 
+<p class="copy-email-row"><button type="button" class="copy-email-btn" data-email="argenispadill@proton.me">Copiar correo</button> <span class="copy-status" aria-live="polite"></span></p>
+
 <ul class="contact-list">
   <li>{% include skill-icon.html icon="mail" %}<span class="contact-label">Correo:</span> <a href="mailto:argenispadill@proton.me">argenispadill@proton.me</a></li>
   <li>{% include skill-icon.html icon="linkedin" %}<span class="contact-label">LinkedIn:</span> <a href="https://mx.linkedin.com/in/argenispadill">mx.linkedin.com/in/argenispadill</a></li>
@@ -32,7 +34,7 @@ lang_ref: /en/contact/
   <h2>CV en PDF</h2>
   <p>Descarga mi CV en PDF:</p>
   <div class="cv-buttons">
-    <a class="btn btn-primary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV (Español)</a>
-    <a class="btn btn-secondary" href="{{ "/assets/files/cv-en.pdf" | relative_url }}">Download CV (English)</a>
+    <a class="btn btn-primary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV en español (PDF)</a>
+    <a class="btn btn-secondary" href="{{ "/assets/files/cv-en.pdf" | relative_url }}">Download CV in English (PDF)</a>
   </div>
 </div>

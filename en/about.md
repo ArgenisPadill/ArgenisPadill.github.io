@@ -9,7 +9,7 @@ lang_ref: /sobre-mi/
 # About me
 
 <div class="about-intro">
-<img class="about-photo" src="{{ "/assets/images/profile.jpg" | relative_url }}" alt="Photo of Argenis Alain Gustavo Padilla Córdoba">
+<img class="about-photo" src="{{ "/assets/images/profile-editorial.jpg" | relative_url }}" alt="Photo of Argenis Alain Gustavo Padilla Córdoba">
 <div>
 <p>I'm an IT Project Director, with over 12 years of formal IT experience since February 2014. I have led the technology area of a state agency with 212 civil registry offices, a team of 5 people and mission-critical systems, and I have built from scratch payroll and tax reconciliation systems that process tens of thousands of payments.</p>
 

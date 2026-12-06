@@ -10,7 +10,8 @@ lang_ref: /en/
     <div class="hero-copy">
       <p class="hero-availability">Disponible para oportunidades</p>
       <h1>Argenis Padilla</h1>
-      <!-- BORRADOR R2 (6 dic 2026): el titular es el borrador de la auditoría, pendiente de confirmación de Argenis. -->
+      <p class="hero-specialty">Liderazgo tecnológico — Infraestructura, datos y desarrollo</p>
+      <!-- Titular aprobado por Argenis el 6 dic 2026 (decisión 6, auditoría 01): «Tecnología que resuelve. Sistemas que perduran.» -->
       <p class="hero-headline">Tecnología que resuelve. Sistemas que perduran.</p>
       <p class="hero-description">Director de Proyectos de TI. Lidero equipos y sistemas de
       misión crítica, del diseño a la operación, con resultados medibles.</p>
@@ -26,7 +27,7 @@ lang_ref: /en/
 </div>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">IMPACTO EN CIFRAS</p>
+<p class="eyebrow">01</p>
 
 ## Impacto en cifras
 
@@ -39,7 +40,7 @@ lang_ref: /en/
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">PROYECTOS DESTACADOS</p>
+<p class="eyebrow">02</p>
 
 ## Proyectos destacados
 
@@ -57,7 +58,7 @@ lang_ref: /en/
 
 <section class="home-band" markdown="1">
 <div class="home-band-inner" markdown="1">
-<p class="eyebrow">ESPECIALIZACIÓN</p>
+<p class="eyebrow">03</p>
 
 ## Especialización
 
@@ -79,10 +80,12 @@ lang_ref: /en/
     <ul class="chips">
       {% for item in gestion.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    <p class="bento-result">Resultado: <a href="{{ "/proyectos/01-sirver/" | relative_url }}">SIRVER</a> — ~150,000 CURP validadas</p>
     <h4>Infraestructura</h4>
     <ul class="chips">
       {% for item in infra.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    <p class="bento-result">Resultado: <a href="{{ "/proyectos/04-disaster-recovery/" | relative_url }}">Disaster Recovery</a> — servidor de Active Directory recuperado, cero pérdida de datos</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -92,6 +95,7 @@ lang_ref: /en/
     <ul class="chips">
       {% for item in datos.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    <p class="bento-result">Resultado: <a href="{{ "/proyectos/05-motor-conciliacion/" | relative_url }}">Motor de conciliación</a> — ~2,500 pagos quincenales conciliados</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -101,6 +105,7 @@ lang_ref: /en/
     <ul class="chips">
       {% for item in desarrollo.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    <p class="bento-result">Resultado: <a href="{{ "/proyectos/01-sirver/" | relative_url }}">SIRVER</a> — ~150,000 CURP validadas</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -110,6 +115,7 @@ lang_ref: /en/
     <ul class="chips">
       {% for item in ia.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    <p class="bento-result">Resultado: <a href="{{ "/proyectos/06-learn-english/" | relative_url }}">Learn English</a> — app en vivo, piloto sin validar</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -132,36 +138,29 @@ lang_ref: /en/
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">TRAYECTORIA</p>
+<p class="eyebrow">04</p>
 
 ## Trayectoria
 
-Más de 12 años de experiencia formal en TI desde febrero de 2014.
-Jefe de Tecnologías de la Información en la Dirección General del
-Registro Civil del Estado de Veracruz (enero de 2025 – agosto de
-2026), al frente de la red estatal de 212 oficialías y un equipo de
-5 personas. Hoy profesor de asignatura en la Universidad UX desde
-marzo de 2026.
-
 <ul class="trajectory-list">
-{% for puesto in site.data.experience limit:3 %}
-  <li><strong>{{ puesto.puesto }}</strong> — {{ puesto.organizacion }} <span>{{ puesto.periodo }}</span></li>
-{% endfor %}
+  <li><strong>2014</strong> — Inicio formal en TI: comienzo de la experiencia profesional en tecnología, en febrero de 2014.</li>
+  <li><strong>2025</strong> — Jefe de TI del Registro Civil: al frente de la red estatal de 212 oficialías; con SIRVER se validaron ~150,000 CURP.</li>
+  <li><strong>2026</strong> — Docente en la Universidad UX: profesor de asignatura desde marzo de 2026.</li>
 </ul>
 
 <p><a class="btn btn-secondary" href="{{ "/experiencia/" | relative_url }}">Ver experiencia completa {% include arrow.html dir="right" %}</a></p>
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">METODOLOGÍA</p>
+<p class="eyebrow">05</p>
 
 ## Metodología
 
 <ol class="method-phases">
-<li><strong>Análisis</strong></li>
-<li><strong>Diseño</strong></li>
-<li><strong>Implementación</strong></li>
-<li><strong>Operación</strong></li>
+<li><strong>Análisis</strong><p>Diagnóstico del problema y del alcance: qué se necesita resolver y con qué datos se cuenta.</p></li>
+<li><strong>Diseño</strong><p>Diseño de la solución y de la estructura de datos antes de escribir código.</p></li>
+<li><strong>Implementación</strong><p>Construcción del sistema en tareas independientes que se unen al final para completar el trabajo.</p></li>
+<li><strong>Operación</strong><p>Verificación de los resultados y operación del sistema en producción.</p></li>
 </ol>
 
 Trabajo por fases y por tareas, con ciclos claros y entregas que se unen
@@ -173,7 +172,7 @@ se unían para terminar la tarea principal.
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">LABORATORIO TECNOLÓGICO</p>
+<p class="eyebrow">06</p>
 
 ## Laboratorio tecnológico
 
@@ -193,6 +192,10 @@ Gemini, DeepSeek) y Obsidian como fuente de verdad. Repo público:
 **Home lab personal, no producción empresarial: sin SLA, sin equipo
 ni cliente.**
 
+<p class="lab-status">Estado: Home lab personal</p>
+
+<p><a class="btn btn-primary" href="https://github.com/ArgenisPadill/SineOS">Ver repositorio {% include arrow.html dir="right" %}</a></p>
+
 </div>
 
 </div>
@@ -201,10 +204,14 @@ ni cliente.**
 {% assign learn = site.projects | where: "url", "/proyectos/06-learn-english/" | first %}
 {% include project-card.html project=learn %}
 </div>
+
+<p class="lab-status">Estado: Proyecto personal en desarrollo — piloto sin validar</p>
+
+<p><a class="btn btn-primary" href="https://learn-english-sine.web.app">Abrir la app en vivo {% include arrow.html dir="right" %}</a> <a class="btn btn-secondary" href="https://github.com/ArgenisPadill/Learn-English">Ver repositorio</a></p>
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">FORMACIÓN Y DOCENCIA</p>
+<p class="eyebrow">07</p>
 
 ## Formación y docencia
 
@@ -219,7 +226,7 @@ Profesor de asignatura en la Universidad UX desde marzo de 2026.
 
 <section class="home-band" markdown="1">
 <div class="home-band-inner" markdown="1">
-<p class="eyebrow">CONTACTO</p>
+<p class="eyebrow">08</p>
 
 ## Contacto
 

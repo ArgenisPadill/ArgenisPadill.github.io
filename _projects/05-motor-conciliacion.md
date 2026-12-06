@@ -12,11 +12,20 @@ metrics:
   - { value: "$22.4M", label: "MXN de ISR recaudado en total acumulado" }
 motif: "ledger-check"
 featured: true
+category: datos
+scope: institucional
+related: ["02-dispersion-nomina", "01-sirver"]
 lang: es
 lang_ref: /en/projects/05-motor-conciliacion/
 ---
 
 Diseñé y construí una base de datos relacional y un motor de análisis y conciliación de datos financieros para Ejecución Fiscal.
+
+
+> **Resumen ejecutivo:** Como Analista de Datos en Ejecución Fiscal del H. Ayuntamiento de Xalapa, diseñé y construí una base de datos relacional y un motor de análisis y conciliación de datos financieros que sustituyó los procesos manuales y en Excel. La conciliación automática de aproximadamente 2,500 pagos quincenales de nómina e ISR, cruzando los metadatos XML del SAT, recaudó unos $2 millones MXN de ISR al año y $22.4 millones MXN en total acumulado.
+>
+> **Mi contribución:** diseñé y construí la base de datos relacional para extraer, centralizar y procesar la información con consultas SQL y automaticé la conciliación de los pagos quincenales de nómina e ISR.
+{: .case-summary}
 
 ## Problema
 

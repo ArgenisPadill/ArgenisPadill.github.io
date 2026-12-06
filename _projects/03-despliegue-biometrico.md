@@ -11,11 +11,20 @@ metrics:
   - { value: "83", label: "Estaciones biométricas adquiridas" }
 motif: "fingerprint"
 featured: true
+category: infraestructura
+scope: institucional
+related: ["04-disaster-recovery", "01-sirver"]
 lang: es
 lang_ref: /en/projects/03-despliegue-biometrico/
 ---
 
 Modernicé la infraestructura y coordiné el despliegue biométrico a nivel estatal: adquisición de estaciones, registro de operadores y municipios, vinculación ante RENAPO y modernización del SITE central.
+
+
+> **Resumen ejecutivo:** Como Jefe de Tecnologías de la Información, coordiné el despliegue biométrico estatal de la Dirección General del Registro Civil: la adquisición de 83 estaciones, las campañas estatales de validación con RENAPO, el registro de operadores y municipios y la modernización del SITE central y del cableado estructurado LAN/VLAN. La validación biométrica del estado pasó de 9 a 83 o más estaciones en operación entre agosto de 2025 y julio de 2026.
+>
+> **Mi contribución:** coordiné la adquisición de las 83 estaciones y las campañas estatales de validación biométrica con RENAPO, con el registro de operadores y municipios, la vinculación ante RENAPO y la modernización del SITE central.
+{: .case-summary}
 
 ## Problema
 

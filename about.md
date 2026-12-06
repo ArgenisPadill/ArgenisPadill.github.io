@@ -9,7 +9,7 @@ lang_ref: /en/about/
 # Sobre mí
 
 <div class="about-intro">
-<img class="about-photo" src="{{ "/assets/images/profile.jpg" | relative_url }}" alt="Foto de Argenis Alain Gustavo Padilla Córdoba">
+<img class="about-photo" src="{{ "/assets/images/profile-editorial.jpg" | relative_url }}" alt="Foto de Argenis Alain Gustavo Padilla Córdoba">
 <div>
 <p>Soy Director de Proyectos de TI, con más de 12 años de experiencia formal en TI desde febrero de 2014. He dirigido el área de tecnología de una dependencia estatal con 212 oficialías, un equipo de 5 personas y sistemas de misión crítica, y he desarrollado desde cero sistemas de nómina y conciliación fiscal que procesan decenas de miles de pagos.</p>
 

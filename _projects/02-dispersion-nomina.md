@@ -12,11 +12,20 @@ metrics:
   - { value: "$3M", label: "MXN mensuales de ISR validados, aproximadamente" }
 motif: "ledger-fan"
 featured: true
+category: datos
+scope: institucional
+related: ["05-motor-conciliacion", "01-sirver"]
 lang: es
 lang_ref: /en/projects/02-dispersion-nomina/
 ---
 
 Diseñé y desarrollé desde cero 3 sistemas institucionales de misión crítica —Dispersión de Nómina, Conciliación de ISR y Reportes de Nómina— para SESVER.
+
+
+> **Resumen ejecutivo:** Junto con otro programador, diseñé y desarrollé desde cero tres sistemas institucionales de misión crítica para SESVER —Dispersión de Nómina, Conciliación de ISR y Reportes de Nómina— en SQL Server, ASP.NET, C#, C++ y Java. En ciclos operativos de 10 días, los sistemas procesaron y validaron aproximadamente 50,000 pagos quincenales de 16 nóminas en más de 20 hospitales y validaron unos $3 millones MXN mensuales de ISR mediante el cruce de metadatos XML del SAT, sustituyendo los procesos manuales y en Excel.
+>
+> **Mi contribución:** como Programador / Administrador de Bases de Datos, diseñé y desarrollé los tres sistemas desde cero —modelo entidad-relación, vistas, stored procedures y triggers— trabajando primero el análisis de las reglas de conciliación y después la programación de cada módulo.
+{: .case-summary}
 
 ## Problema
 

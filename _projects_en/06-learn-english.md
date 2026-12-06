@@ -12,6 +12,9 @@ metrics:
   - { value: "20", label: "Words in the English–Spanish dictionary" }
 motif: "book"
 featured: true
+category: personal
+scope: personal
+related: ["01-sirver", "02-dispersion-nomina"]
 lang: en
 lang_ref: /proyectos/06-learn-english/
 live_url: "https://learn-english-sine.web.app"
@@ -21,6 +24,12 @@ repo_url: "https://github.com/ArgenisPadill/Learn-English"
 I built a free website for learning English (levels A1–B2) for Spanish
 speakers, live at
 [learn-english-sine.web.app](https://learn-english-sine.web.app).
+
+
+> **Executive summary:** I created Learn English, a free website for learning English (levels A1–B2) for Spanish speakers, live at learn-english-sine.web.app since November 2026. The site combines a TypeScript, React, Vite and Tailwind frontend, a Rust and Axum backend of my own with MongoDB Atlas and the Gemini API, and an AI tutor (Sine), with no accounts and no personal data; it is a personal project in development and its pilot is not yet validated.
+>
+> **My contribution:** as creator, I designed and built the complete site —frontend, backend, database and AI integration— with a placement test, A1 lessons, a dictionary, quick practice and an AI tutor.
+{: .case-summary}
 
 ## The problem
 

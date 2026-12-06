@@ -8,6 +8,23 @@ lang_ref: /proyectos/
 
 # Case studies
 
+{% comment %}
+  Lote A4 (auditoría 02, decisión 11): light category filters.
+  Without JS all cases are shown; with JS, assets/js/project-filters.js
+  filters without reloading and without changing links or URLs. The
+  styles (.project-filter-bar, .card-tags) live in
+  assets/css/main.scss (lote A6), so the tags are styled on the home
+  page too.
+{% endcomment %}
+
+<div class="project-filter-bar" data-project-filters role="group" aria-label="Filter by category">
+  <button type="button" data-filter="all" aria-pressed="true" class="is-active">All</button>
+  <button type="button" data-filter="infraestructura" aria-pressed="false">Infrastructure</button>
+  <button type="button" data-filter="datos" aria-pressed="false">Data</button>
+  <button type="button" data-filter="desarrollo" aria-pressed="false">Development</button>
+  <button type="button" data-filter="personal" aria-pressed="false">Personal</button>
+</div>
+
 {% assign ordered = site.projects_en | sort: "path" %}
 <div class="projects-grid">
 {% for project in ordered %}
@@ -41,3 +58,5 @@ no client.**
 </div>
 
 </div>
+
+<script src="{{ "/assets/js/project-filters.js" | relative_url }}" defer></script>

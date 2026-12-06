@@ -12,11 +12,20 @@ metrics:
   - { value: "$3M", label: "Monthly MXN of ISR validated, approximately" }
 motif: "ledger-fan"
 featured: true
+category: datos
+scope: institucional
+related: ["05-motor-conciliacion", "01-sirver"]
 lang: en
 lang_ref: /proyectos/02-dispersion-nomina/
 ---
 
 I designed and developed from scratch 3 mission-critical institutional systems — Payroll Disbursement, ISR Reconciliation and Payroll Reporting — for SESVER.
+
+
+> **Executive summary:** Together with another programmer, I designed and developed from scratch three mission-critical institutional systems for SESVER —Payroll Disbursement, ISR Reconciliation and Payroll Reporting— in SQL Server, ASP.NET, C#, C++ and Java. Working in 10-day operating cycles, the systems processed and validated approximately 50,000 biweekly payments across 16 payrolls in more than 20 hospitals and validated about $3 million MXN per month of ISR by cross-checking SAT XML metadata, replacing the manual processes and Excel.
+>
+> **My contribution:** as Programmer / Database Administrator, I designed and developed the three systems from scratch —entity-relationship model, views, stored procedures and triggers— working first on the analysis of the reconciliation rules and then on programming each module.
+{: .case-summary}
 
 ## The problem
 

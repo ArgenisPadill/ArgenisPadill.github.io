@@ -12,11 +12,20 @@ metrics:
   - { value: "$22.4M", label: "MXN of ISR collected in total, accumulated" }
 motif: "ledger-check"
 featured: true
+category: datos
+scope: institucional
+related: ["02-dispersion-nomina", "01-sirver"]
 lang: en
 lang_ref: /proyectos/05-motor-conciliacion/
 ---
 
 I designed and built a relational database and a financial data analysis and reconciliation engine for Tax Enforcement.
+
+
+> **Executive summary:** As Data Analyst in Tax Enforcement at the H. Ayuntamiento de Xalapa, I designed and built a relational database and a financial data analysis and reconciliation engine that replaced manual processes and Excel. The automated reconciliation of approximately 2,500 biweekly payroll and ISR payments, cross-checking SAT XML metadata, collected about $2 million MXN of ISR per year and $22.4 million MXN in total.
+>
+> **My contribution:** I designed and built the relational database to extract, centralize and process the information with SQL queries and automated the reconciliation of biweekly payroll and ISR payments.
+{: .case-summary}
 
 ## The problem
 

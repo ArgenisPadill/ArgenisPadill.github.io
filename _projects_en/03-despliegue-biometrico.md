@@ -11,11 +11,20 @@ metrics:
   - { value: "83", label: "Biometric stations acquired" }
 motif: "fingerprint"
 featured: true
+category: infraestructura
+scope: institucional
+related: ["04-disaster-recovery", "01-sirver"]
 lang: en
 lang_ref: /proyectos/03-despliegue-biometrico/
 ---
 
 I modernized the infrastructure and coordinated the statewide biometric rollout: station procurement, operator and municipality registration, linkage with RENAPO — Mexico's National Population Registry — and modernization of the central SITE.
+
+
+> **Executive summary:** As Head of Information Technology, I coordinated the statewide biometric rollout of the Civil Registry: the procurement of 83 stations, the statewide validation campaigns with RENAPO, operator and municipality registration, and the modernization of the central SITE and LAN/VLAN structured cabling. The state's biometric validation went from 9 to 83 or more stations in operation between August 2025 and July 2026.
+>
+> **My contribution:** I coordinated the procurement of the 83 stations and the statewide biometric validation campaigns with RENAPO, including operator and municipality registration, linkage with RENAPO and modernization of the central SITE.
+{: .case-summary}
 
 ## The problem
 

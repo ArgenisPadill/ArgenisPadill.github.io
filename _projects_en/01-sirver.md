@@ -12,11 +12,20 @@ metrics:
   - { value: "5", label: "People on the IT team" }
 motif: "network"
 featured: true
+category: desarrollo
+scope: institucional
+related: ["02-dispersion-nomina", "03-despliegue-biometrico"]
 lang: en
 lang_ref: /proyectos/01-sirver/
 ---
 
 I designed and implemented the in-house SIRVER system and its mass validation module for CURP — Mexico's unique population registry code (Clave Única de Registro de Población) — across the state's network of 212 civil registry offices.
+
+
+> **Executive summary:** As Head of Information Technology at the Dirección General del Registro Civil del Estado de Veracruz, I designed and implemented SIRVER and its mass CURP validation module for the statewide network of 212 civil registry offices. Between January and July 2026, approximately 150,000 CURP were validated, with the same document control applied in the SID registry audit, which reduced controlled access from 2,000 to 1,350 accounts.
+>
+> **My contribution:** I designed the system and its mass validation module, including the database design, and coordinated the 5-person IT team and the work with the 212 civil registry offices.
+{: .case-summary}
 
 ## The problem
 

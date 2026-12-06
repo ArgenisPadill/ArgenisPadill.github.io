@@ -4,19 +4,19 @@
     <a class="site-title" href="{{ "/en/" | relative_url }}"><span class="site-monogram" aria-hidden="true">AP</span><span class="site-title-full">{{ site.title }}</span><span class="site-title-short">Argenis Padilla</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="{{ "/en/" | relative_url }}"{% if page.url == "/en/" %} aria-current="page"{% endif %}>Home</a>
-      <a href="{{ "/en/projects/" | relative_url }}"{% if page.url == "/en/projects/" %} aria-current="page"{% endif %}>Projects</a>
-      <a href="{{ "/en/about/" | relative_url }}"{% if page.url == "/en/about/" %} aria-current="page"{% endif %}>About</a>
-      <a href="{{ "/en/experience/" | relative_url }}"{% if page.url == "/en/experience/" %} aria-current="page"{% endif %}>Experience</a>
-      <a href="{{ "/en/contact/" | relative_url }}"{% if page.url == "/en/contact/" %} aria-current="page"{% endif %}>Contact</a>
+      <a href="{{ "/en/projects/" | relative_url }}"{% if page.url contains "/en/projects/" %} aria-current="page"{% endif %}>Projects</a>
+      <a href="{{ "/en/about/" | relative_url }}"{% if page.url contains "/en/about/" %} aria-current="page"{% endif %}>About</a>
+      <a href="{{ "/en/experience/" | relative_url }}"{% if page.url contains "/en/experience/" %} aria-current="page"{% endif %}>Experience</a>
+      <a href="{{ "/en/contact/" | relative_url }}"{% if page.url contains "/en/contact/" %} aria-current="page"{% endif %}>Contact</a>
     </nav>
     {% else %}
     <a class="site-title" href="{{ "/" | relative_url }}"><span class="site-monogram" aria-hidden="true">AP</span><span class="site-title-full">{{ site.title }}</span><span class="site-title-short">Argenis Padilla</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
       <a href="{{ "/" | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Inicio</a>
-      <a href="{{ "/proyectos/" | relative_url }}"{% if page.url == "/proyectos/" %} aria-current="page"{% endif %}>Proyectos</a>
-      <a href="{{ "/sobre-mi/" | relative_url }}"{% if page.url == "/sobre-mi/" %} aria-current="page"{% endif %}>Sobre mí</a>
-      <a href="{{ "/experiencia/" | relative_url }}"{% if page.url == "/experiencia/" %} aria-current="page"{% endif %}>Experiencia</a>
-      <a href="{{ "/contacto/" | relative_url }}"{% if page.url == "/contacto/" %} aria-current="page"{% endif %}>Contacto</a>
+      <a href="{{ "/proyectos/" | relative_url }}"{% if page.url contains "/proyectos/" %} aria-current="page"{% endif %}>Proyectos</a>
+      <a href="{{ "/sobre-mi/" | relative_url }}"{% if page.url contains "/sobre-mi/" %} aria-current="page"{% endif %}>Sobre mí</a>
+      <a href="{{ "/experiencia/" | relative_url }}"{% if page.url contains "/experiencia/" %} aria-current="page"{% endif %}>Experiencia</a>
+      <a href="{{ "/contacto/" | relative_url }}"{% if page.url contains "/contacto/" %} aria-current="page"{% endif %}>Contacto</a>
     </nav>
     {% endif %}
     {% if page.lang_ref %}

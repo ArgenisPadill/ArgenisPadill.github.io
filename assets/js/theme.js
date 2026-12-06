@@ -209,6 +209,28 @@
     return;
   }
 
+  // A5 (auditoría 02, 6 dic 2026, decisión 10): visibilidad y
+  // tabulación van sincronizadas. El botón solo es tabulable
+  // cuando está visible: mientras está oculto (sin .visible, o con
+  // .hidden al bajar) lleva tabindex -1, así el foco de teclado
+  // nunca cae en un botón invisible. Si llega a tener el foco
+  // (por ejemplo, tras pulsarlo), no se oculta hasta que lo pierde.
+  function syncTab() {
+    var focusable =
+      button.classList.contains("visible") &&
+      !button.classList.contains("hidden");
+    button.tabIndex = focusable ? 0 : -1;
+  }
+
+  button.addEventListener("focus", function () {
+    button.classList.remove("hidden");
+    syncTab();
+  });
+
+  button.addEventListener("blur", function () {
+    onScroll();
+  });
+
   // Sombra del encabezado al hacer scroll (V33, 5 dic 2026): mismo
   // listener de scroll que el botón, sin duplicarlo. Guarda con
   // nulo: si no hay .site-header, solo no se pone la clase.
@@ -244,8 +266,12 @@
     if (window.scrollY > 300) {
       button.classList.add("visible");
       if (window.scrollY > lastScrollY) {
-        // Bajando: ocultar para no tapar la esquina.
-        button.classList.add("hidden");
+        // Bajando: ocultar para no tapar la esquina, salvo que el
+        // botón tenga el foco: un botón con foco nunca se oculta
+        // (A5, decisión 10).
+        if (document.activeElement !== button) {
+          button.classList.add("hidden");
+        }
       } else if (window.scrollY < lastScrollY) {
         // Subiendo: mostrar de inmediato.
         button.classList.remove("hidden");
@@ -256,16 +282,24 @@
       }
       hideTimer = window.setTimeout(function () {
         button.classList.remove("hidden");
+        syncTab();
       }, 1000);
     } else {
       button.classList.remove("visible");
       button.classList.remove("hidden");
+      // Al volver arriba el botón desaparece: si el foco estaba en
+      // él (tras pulsarlo), se suelta para no dejar el foco en un
+      // botón invisible.
+      if (document.activeElement === button) {
+        button.blur();
+      }
       if (hideTimer) {
         window.clearTimeout(hideTimer);
         hideTimer = null;
       }
     }
     lastScrollY = window.scrollY;
+    syncTab();
   }
 
   button.addEventListener("click", function () {

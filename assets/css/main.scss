@@ -115,10 +115,14 @@
   --code-bg: #edebe4;
   --hero-grid: rgba(24, 37, 59, 0.08);
   /* Token de espaciado entre secciones (V48/V49/V51, lote 5, 5 dic
-     2026): no varía por tema, así que vive solo en :root y se hereda
-     en oscuro; el bloque [data-theme="dark"] no lo redefine.
-     R1 (auditoría): 5rem = 80 px, el mínimo del rango 80-120 px
-     entre secciones en escritorio. */
+     2026; decisión 6, auditoría 02, lote A3, 6 dic 2026): no varía
+     por tema, así que vive solo en :root y se hereda en oscuro; el
+     bloque [data-theme="dark"] no lo redefine. El token es la
+     separación TOTAL entre secciones: .home-section y .home-band
+     lo reparten a la mitad por encima y por debajo de la línea,
+     así no se acumula (antes: 5 rem de margen + 5 rem de relleno
+     = 160 px). 5 rem = 80 px en escritorio (rango 64-96 px); en
+     móvil el token baja a 3 rem = 48 px (rango 40-56 px). */
   --section-gap: 5rem;
 }
 
@@ -745,13 +749,6 @@ a.btn-secondary:visited {
   font-size: 0.9rem;
 }
 
-/* Salida del inicio hacia el índice de casos (V32): botón centrado
-   que cierra la sección; sin límite de ancho de lectura (ver V10). */
-.home-more {
-  text-align: center;
-  margin-top: 1.5rem;
-}
-
 /* Las métricas del caso van a ancho completo como la banda y el título
    (V10, 4 dic 2026). La rejilla fija de 4 columnas dejaba 1–3 pistas
    vacías (SIRVER: 2 tarjetas en 4 pistas = ~568 px de ~1152 px), así
@@ -834,30 +831,6 @@ a.btn-secondary:visited {
   border-radius: 0 0 16px 16px;
 }
 
-.hero-top {
-  display: flex;
-  gap: 1.75rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.hero-avatar {
-  width: 160px;
-  height: 160px;
-  flex: 0 0 160px;
-  border-radius: 50%;
-  object-fit: cover;
-  /* Anillo dorado de verdad (V4, 4 dic 2026): antes era var(--accent),
-     azul marino en claro, no dorado. */
-  border: 4px solid var(--gold);
-  box-shadow: 0 8px 24px var(--shadow);
-}
-
-.hero-text {
-  flex: 1 1 22rem;
-  min-width: 0;
-}
-
 .hero h1 {
   margin-bottom: 0.5rem;
   /* El nombre baja a ~1.6rem: el titular es el puesto (V2, corrección
@@ -869,71 +842,15 @@ a.btn-secondary:visited {
   font-size: clamp(1.35rem, 3vw, 1.6rem);
 }
 
-.hero .pitch {
-  /* Titular principal 52-64 px (auditoría, R1); móvil 32-38 px. */
-  font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  line-height: 1.15;
-  font-weight: 800;
-  color: var(--heading);
-  margin-bottom: 0.5rem;
-}
-
 /* El puesto, en dorado: la frase que vende (V2). */
 .pitch-highlight {
   color: var(--gold);
-}
-
-/* Píldoras del hero (V5, 5 dic 2026): 4 datos clave como píldoras
-   (ubicación, disponibilidad, modo de trabajo, idioma). Fondo
-   var(--surface) + borde, no var(--chip-bg): el fondo del hero es
-   var(--bg-soft) (#edebe4 en claro), igual que var(--chip-bg), y
-   las píldoras se perderían en él. */
-.hero-pills {
-  list-style: none;
-  margin: 0 0 1.1rem;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.hero-pills li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--chip-text);
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 0.3rem 0.75rem;
-}
-
-.hero-pills .hero-pill-icon {
-  width: 1em;
-  height: 1em;
-  flex: none;
 }
 
 .hero-actions {
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
-}
-
-/* Etiqueta "EN NÚMEROS" / "BY THE NUMBERS" sobre las métricas (V6):
-   la etiqueta lleva el hueco superior y la lista de métricas se pega
-   a ella; sin esta regla, el margin-top de .metrics (2rem) separaría
-   la etiqueta de sus cifras. */
-.hero > .eyebrow {
-  margin-top: 1.75rem;
-  margin-bottom: 0.5rem;
-}
-
-.hero .eyebrow + .metrics {
-  margin-top: 0;
 }
 
 /* ---------- Métricas (tarjetas bento) ---------- */
@@ -1131,12 +1048,6 @@ a.btn-secondary:visited {
   text-decoration: none;
 }
 
-.project-card .meta {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin-bottom: 0.5rem;
-}
-
 /* Enlace "Leer el estudio de caso" (V19, 5 dic 2026): la flecha
    se desliza 2 px al pasar el cursor (R6, auditoría 6 dic 2026:
    moderado desde 4 px). El bloque global
@@ -1211,13 +1122,6 @@ a .icon-arrow--right,
 
 /* ---------- Habilidades: cajas agrupadas ---------- */
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin: 1.5rem 0;
-}
-
 .skill-box {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1250,7 +1154,7 @@ a .icon-arrow--right,
 
   .project-card:hover {
     transform: translateY(-4px);
-    box-shadow: inset 0 3px 0 var(--gold), 0 12px 28px var(--shadow);
+    box-shadow: inset 0 3px 0 var(--gold), 0 8px 20px var(--shadow);
   }
 
   /* El motivo de la tarjeta crece levemente (V20, 5 dic 2026;
@@ -1269,7 +1173,7 @@ a .icon-arrow--right,
 }
 
 .project-card:focus-within {
-  box-shadow: inset 0 3px 0 var(--gold), 0 12px 28px var(--shadow);
+  box-shadow: inset 0 3px 0 var(--gold), 0 8px 20px var(--shadow);
 }
 
 /* Etiqueta "plano técnico" sobre el título de cada caso y sobre el
@@ -1300,7 +1204,8 @@ a .icon-arrow--right,
    quitó — ninguna etiqueta eyebrow es ya hija directa de .home
    (hero: dentro de .hero; Método/Habilidades/Casos: dentro de sus
    secciones). El aire tras el hero lo da ahora .home-section con el
-   token --section-gap, 5rem por colapso de márgenes con el hero.) */
+   token --section-gap, repartido a la mitad entre margin-top y
+   padding-top (decisión 6, auditoría 02, lote A3).) */
 
 /* Encabezado de cada caja de habilidades: ícono de línea + título. */
 .skill-box-head {
@@ -1325,31 +1230,6 @@ a .icon-arrow--right,
 }
 
 .skill-icon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Nota al pie de las habilidades (V28, 5 dic 2026): línea en cursiva
-   y tenue con un ícono en línea, p. ej. la aclaración de nivel de
-   inglés. El ícono hereda 1.1em del tamaño de fuente de la nota. */
-.skills-note {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--muted);
-  font-style: italic;
-  font-size: 0.92rem;
-  margin: 0;
-}
-
-.skills-note-icon {
-  flex: none;
-  width: 1.1em;
-  height: 1.1em;
-}
-
-.skills-note-icon svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -1955,18 +1835,6 @@ html[lang="en"] .project-meta::before {
     padding-top: 1.75rem;
   }
 
-  .hero-top {
-    flex-wrap: nowrap;
-    gap: 2.5rem;
-  }
-
-  /* Retrato más grande en escritorio (V8, 5 dic 2026): de 180 a 200 px. */
-  .hero-avatar {
-    width: 200px;
-    height: 200px;
-    flex-basis: 200px;
-  }
-
   .hero h1 {
     font-size: 1.6rem;
   }
@@ -2027,13 +1895,6 @@ html[lang="en"] .project-meta::before {
   }
 }
 
-/* Habilidades en 3 columnas solo cuando hay espacio de sobra. */
-@media (min-width: 1100px) {
-  .skills-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 /* El encabezado ya va justo a 1024 px (título + 5 enlaces + switch):
    por debajo de 1100 px se aprietan los huecos para que no se parta
    en dos filas ni se recorte. */
@@ -2077,19 +1938,17 @@ html[lang="en"] .project-meta::before {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
   h1 {
     /* Titular en móvil 32-38 px (auditoría): 2.375rem = 38 px. */
     font-size: 2.375rem;
   }
 
-  .hero-avatar {
-    width: 120px;
-    height: 120px;
-    flex-basis: 120px;
+  /* Retrato compacto en móvil (auditoría 02, decisión 5, lote A2):
+     máximo 180 px de ancho, misma proporción 4:5. El orden del DOM
+     ya lo pone después de los botones (titular y acciones primero);
+     en escritorio no cambia nada. */
+  .hero-portrait {
+    max-width: 180px;
   }
 
   /* ---------- Encabezado móvil: hamburguesa ---------- */
@@ -2322,7 +2181,7 @@ html[lang="en"] .project-meta::before {
 }
 
 /* V45 — Tarjetas de educación (Sobre mí): 2 columnas en escritorio,
-   1 en móvil (mismo corte de 800 px que .skills-grid). Misma
+   1 en móvil (mismo corte de 800 px que las métricas). Misma
    tarjeta que .skill-box: superficie, borde, radio y sombra. */
 .edu-cards {
   display: grid;
@@ -2356,53 +2215,14 @@ html[lang="en"] .project-meta::before {
   margin-bottom: 0.5rem;
 }
 
-/* V46 — Datos rápidos (Sobre mí): fila de 4 que envuelve en móvil.
-   flex 1 1 11rem: 4 por fila en escritorio, menos al estrechar, 1
-   por fila en móvil estrecho. Etiqueta mono tenue, valor en dorado
-   como las métricas del hero. */
-.quick-facts {
-  list-style: none;
-  margin: 1.5rem 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.quick-fact {
-  flex: 1 1 11rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-  box-shadow: 0 2px 8px var(--shadow);
-}
-
-.quick-fact-label {
-  display: block;
-  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 0.3rem;
-}
-
-.quick-fact-value {
-  display: block;
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--gold);
-  margin: 0;
-}
-
-/* V47 — Introducción de Sobre mí: foto + párrafos en flex, mismo
-   anillo dorado (var(--gold), como el hero) y misma sombra que
-   .hero-avatar, en 140 px en vez de 160. El texto vive en un div
-   hijo; si los párrafos fueran hijos directos, cada uno baja a su
-   propia fila a ancho completo en vez de sentarse lado a lado. */
+/* V47 — Introducción de Sobre mí: foto + párrafos en flex. Lote A2
+   (auditoría 02, decisión 5, 6 dic 2026): la foto circular se
+   sustituye por el mismo retrato editorial rectangular 4:5 del hero
+   (assets/images/profile-editorial.jpg), con las mismas esquinas
+   levemente redondeadas (6 px), borde fino y sombra del hero. El
+   texto vive en un div hijo; si los párrafos fueran hijos directos,
+   cada uno baja a su propia fila a ancho completo en vez de sentarse
+   lado a lado. */
 .about-intro {
   display: flex;
   flex-wrap: wrap;
@@ -2432,21 +2252,24 @@ html[lang="en"] .project-meta::before {
 
 .about-photo {
   width: 140px;
-  height: 140px;
+  height: auto;
+  aspect-ratio: 4 / 5;
   flex: 0 0 140px;
-  border-radius: 50%;
+  border-radius: 6px;
   object-fit: cover;
-  border: 4px solid var(--gold);
+  border: 1px solid var(--border);
   box-shadow: 0 8px 24px var(--shadow);
 }
 
 /* V48/V51 — Secciones del inicio: línea fina a todo lo ancho +
    aire del token por encima de la línea (margin-top) y por debajo
-   (padding-top). El primer hijo pierde su margin-top propio para
-   que no se sume al padding de la sección. */
+   (padding-top). Decisión 6, auditoría 02, lote A3: margen y
+   relleno son la mitad del token cada uno; el total es el token
+   (80 px en escritorio, 48 px en móvil). El primer hijo pierde su
+   margin-top propio para que no se sume al padding de la sección. */
 .home-section {
-  margin-top: var(--section-gap);
-  padding-top: var(--section-gap);
+  margin-top: calc(var(--section-gap) / 2);
+  padding-top: calc(var(--section-gap) / 2);
   border-top: 1px solid var(--border);
 }
 
@@ -2467,8 +2290,8 @@ html[lang="en"] .project-meta::before {
   margin-left: calc(50% - 50vw);
   background: var(--bg-soft);
   border-top: 1px solid var(--border);
-  padding-top: var(--section-gap);
-  padding-bottom: var(--section-gap);
+  padding-top: calc(var(--section-gap) / 2);
+  padding-bottom: calc(var(--section-gap) / 2);
 }
 
 .home-section.home-band {
@@ -2492,7 +2315,7 @@ html[lang="en"] .project-meta::before {
 /* ---------- Lote 5: responsive ---------- */
 
 /* Educación en 1 columna y foto de Sobre mí más chica, mismo corte
-   de 800 px que .skills-grid y .hero-avatar. */
+   de 800 px que las métricas. */
 @media (max-width: 800px) {
   .edu-cards {
     grid-template-columns: 1fr;
@@ -2500,8 +2323,13 @@ html[lang="en"] .project-meta::before {
 
   .about-photo {
     width: 120px;
-    height: 120px;
     flex-basis: 120px;
+  }
+
+  /* Decisión 6, auditoría 02, lote A3: en móvil el token baja a
+     3 rem = 48 px totales entre secciones (rango 40-56 px). */
+  :root {
+    --section-gap: 3rem;
   }
 }
 
@@ -2806,6 +2634,19 @@ html[lang="en"] .project-meta::before {
   margin-bottom: 0.75rem;
 }
 
+/* Línea de especialidad sobre el titular (auditoría 02, decisión 4,
+   lote A2, 6 dic 2026): posicionamiento visible en el hero. Va en
+   dorado porque es el elemento prioritario del hero junto con el
+   titular; en claro --gold es #7a5c1e (5.21:1 sobre el fondo del
+   hero #edebe4) y en oscuro #c5a46d (7.30:1 sobre #111b2e). */
+.hero-specialty {
+  font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0 0 0.75rem;
+}
+
 /* Titular dominante: 52-64 px en escritorio, 32-38 px en móvil
    (auditoría §4.3). */
 .hero-headline {
@@ -2827,8 +2668,9 @@ html[lang="en"] .project-meta::before {
 }
 
 /* Retrato editorial rectangular 4:5 (assets/images/profile-editorial.jpg).
-   En móvil se centra y se limita a 320 px de ancho; en escritorio va
-   a la derecha, a 300 px. */
+   En móvil se centra y se limita a 180 px de ancho (auditoría 02,
+   decisión 5, lote A2, 6 dic 2026: compacto y después de los
+   botones); en escritorio va a la derecha, a 300 px. */
 .hero-portrait {
   margin: 0 auto;
   max-width: 320px;
@@ -2992,6 +2834,42 @@ html[lang="en"] .project-meta::before {
   margin-top: 0.25rem;
 }
 
+/* Línea de resultado bajo cada área del Bento (decisión 13,
+   auditoría 02, lote A3): una frase breve con enlace al caso
+   relacionado. */
+.bento-result {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+}
+
+.bento-result a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Chips del Bento más compactos y menos prominentes (decisión 13):
+   ninguna habilidad se elimina; solo se acorta su presencia visual. */
+.bento-grid .chips {
+  gap: 0.3rem;
+}
+
+.bento-grid .chips li {
+  font-size: 0.78rem;
+  padding: 0.15rem 0.5rem;
+}
+
+/* Estado de madurez del Laboratorio (decisión 19, auditoría 02,
+   lote A3): línea mono dorada, como .bento-evidence. */
+.lab-status {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 1rem 0 0.75rem;
+}
+
 /* Fases de Metodología (auditoría §7, orden 07): solo los nombres
    de fase, sin descripciones inventadas. Contador mono dorado. */
 .method-phases {
@@ -3027,6 +2905,13 @@ html[lang="en"] .project-meta::before {
   font-size: 1.05rem;
 }
 
+/* Frase de entregable por fase (decisión 12, auditoría 02,
+   lote A3): una frase breve bajo el nombre de la fase. */
+.method-phases li p {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
 /* Trayectoria: lista compacta de los 3 puestos más recientes
    (datos de _data/experience*.yml, sin reproducir el CV). */
 .trajectory-list {
@@ -3059,4 +2944,219 @@ html[lang="en"] .project-meta::before {
   .method-phases {
     grid-template-columns: repeat(4, 1fr);
   }
+}
+
+/* === LOTE A5: CONTACTO Y ACCESIBILIDAD (auditoría 02, 6 dic 2026,
+   decisiones 9, 10 y 15) === */
+
+/* Decisión 10. Enlace "Saltar al contenido": invisible hasta
+   recibir el foco, y entonces visible arriba a la izquierda, por
+   encima del encabezado fijo. Es el primer elemento del
+   <body> (ver _layouts/default.html) y apunta a #main-content. */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--heading);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px var(--shadow);
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Decisión 10. Objetivos táctiles de mínimo 44 × 44 px en el
+   encabezado y el menú. Medidas antes del cambio: enlaces del
+   menú sin relleno (~20 px de alto), título e interruptores
+   ~33 px, hamburguesa 40 × 40 px, "volver arriba" 36 × 36 px.
+   Solo se añaden mínimos: nada cambia de aspecto en escritorio
+   salvo la altura del encabezado, que ya tenía holgura. */
+.site-nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-title {
+  min-height: 44px;
+}
+
+.lang-toggle,
+.theme-toggle {
+  min-height: 44px;
+}
+
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+}
+
+.back-to-top {
+  width: 44px;
+  height: 44px;
+}
+
+/* Decisión 10. Red de seguridad: aunque el JS marcara .hidden
+   con el foco puesto, el botón "volver arriba" se ve mientras
+   tiene el foco (el JS ya impide ocultarlo con foco; esto cubre
+   el caso de que la clase llegara por otra vía). */
+.back-to-top.visible.hidden:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Decisión 9. Botón "copiar correo": mismo lenguaje visual que
+   los botones secundarios del sitio; el aviso va en
+   .copy-status (aria-live) junto al botón, sin mover el layout
+   al aparecer (min-height reservada). */
+.copy-email-row {
+  margin-top: 1rem;
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--heading);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy-email-btn:hover,
+.copy-email-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.copy-status {
+  display: inline-block;
+  min-height: 1.5em;
+  margin-left: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* === LOTE A6: ESTILOS DE CASOS Y FILTROS (auditoría 02, 6 dic 2026,
+   decisión 11) === */
+/* Movidos aquí desde los bloques <style> de _layouts/project.html,
+   projects.md y en/projects.md (lote A4): mismos selectores y
+   reglas, sin cambiar su aspecto. Al vivir en la hoja global, las
+   etiquetas de categoría de las tarjetas (.card-tags) ya se ven
+   con estilo también en el inicio, que usa el mismo include
+   project-card.html. */
+
+/* Migas de pan de la página de caso. */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: .9rem;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: .35rem;
+  opacity: .6;
+}
+
+.breadcrumb [aria-current="page"] {
+  font-weight: 600;
+}
+
+/* Resumen ejecutivo y contribución al inicio de cada caso. */
+.case-summary {
+  border-left: 3px solid var(--border, #999);
+  padding: .25rem 0 .25rem 1rem;
+  margin: 1.5rem 0;
+}
+
+/* Casos relacionados al final de cada caso. */
+.case-related {
+  margin: 2.5rem 0 1.5rem;
+}
+
+/* Cifra del caso relacionado: línea secundaria tenue bajo el enlace,
+   no texto plano pegado al título. */
+.case-related-metric {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.case-related ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+}
+
+/* Bloque de contacto al final de cada caso. */
+.case-cta {
+  margin: 2rem 0 0;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--border, #999);
+  border-radius: 12px;
+}
+
+.case-cta .copy-email-btn {
+  cursor: pointer;
+}
+
+/* Barra de filtros por categoría del índice de proyectos. */
+.project-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0 0 1.5rem;
+}
+
+.project-filter-bar button {
+  cursor: pointer;
+  padding: .4rem .9rem;
+  border: 1px solid var(--border, #999);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.project-filter-bar button.is-active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Etiquetas de categoría y alcance en las tarjetas de caso
+   (index.md, projects.md y en/projects.md usan el mismo include). */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .5rem 0 0;
+}
+
+.card-tags span {
+  padding: .1rem .6rem;
+  border: 1px solid var(--border, #999);
+  border-radius: 999px;
+  font-size: .85rem;
 }

@@ -10,7 +10,8 @@ lang_ref: /
     <div class="hero-copy">
       <p class="hero-availability">Available for opportunities</p>
       <h1>Argenis Padilla</h1>
-      <!-- BORRADOR R2 (6 dic 2026): el titular es el borrador de la auditoría, pendiente de confirmación de Argenis. -->
+      <p class="hero-specialty">Technology leadership — Infrastructure, data and development</p>
+      <!-- Headline approved by Argenis on 6 Dec 2026 (decision 6, audit 01): «Technology that solves. Systems that endure.» -->
       <p class="hero-headline">Technology that solves. Systems that endure.</p>
       <p class="hero-description"><span class="pitch-highlight">IT Project Director</span>. I lead teams and mission-critical
       systems, from design to operations, with measurable results.</p>
@@ -26,7 +27,7 @@ lang_ref: /
 </div>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">IMPACT IN NUMBERS</p>
+<p class="eyebrow">01</p>
 
 ## Impact in numbers
 
@@ -39,7 +40,7 @@ lang_ref: /
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">FEATURED CASE STUDIES</p>
+<p class="eyebrow">02</p>
 
 ## Featured case studies
 
@@ -57,7 +58,7 @@ lang_ref: /
 
 <section class="home-band" markdown="1">
 <div class="home-band-inner" markdown="1">
-<p class="eyebrow">SPECIALIZATION</p>
+<p class="eyebrow">03</p>
 
 ## Specialization
 
@@ -79,10 +80,12 @@ lang_ref: /
     <ul class="chips">
       {% for item in gestion.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    <p class="bento-result">Result: <a href="{{ "/en/projects/01-sirver/" | relative_url }}">SIRVER</a> — ~150,000 CURP validated</p>
     <h4>Infrastructure</h4>
     <ul class="chips">
       {% for item in infra.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    <p class="bento-result">Result: <a href="{{ "/en/projects/04-disaster-recovery/" | relative_url }}">Disaster Recovery</a> — Active Directory server recovered, zero data loss</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -92,6 +95,7 @@ lang_ref: /
     <ul class="chips">
       {% for item in datos.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    <p class="bento-result">Result: <a href="{{ "/en/projects/05-motor-conciliacion/" | relative_url }}">Financial Reconciliation Engine</a> — ~2,500 biweekly payments reconciled</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -101,6 +105,7 @@ lang_ref: /
     <ul class="chips">
       {% for item in desarrollo.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    <p class="bento-result">Result: <a href="{{ "/en/projects/01-sirver/" | relative_url }}">SIRVER</a> — ~150,000 CURP validated</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -110,6 +115,7 @@ lang_ref: /
     <ul class="chips">
       {% for item in ia.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    <p class="bento-result">Result: <a href="{{ "/en/projects/06-learn-english/" | relative_url }}">Learn English</a> — live app, unvalidated pilot</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -132,35 +138,29 @@ lang_ref: /
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">CAREER</p>
+<p class="eyebrow">04</p>
 
 ## Career
 
-Over 12 years of formal IT experience since February 2014. Head of
-Information Technology at the Dirección General del Registro Civil
-del Estado de Veracruz (January 2025 – August 2026), leading the
-statewide network of 212 offices and a team of 5 people. Today
-Adjunct Professor at Universidad UX since March 2026.
-
 <ul class="trajectory-list">
-{% for puesto in site.data.experience_en limit:3 %}
-  <li><strong>{{ puesto.puesto }}</strong> — {{ puesto.organizacion }} <span>{{ puesto.periodo }}</span></li>
-{% endfor %}
+  <li><strong>2014</strong> — Formal start in IT: beginning of professional technology experience, in February 2014.</li>
+  <li><strong>2025</strong> — Head of IT at the Civil Registry: leading the statewide network of 212 offices; SIRVER validated ~150,000 CURP.</li>
+  <li><strong>2026</strong> — Lecturer at Universidad UX: adjunct professor since March 2026.</li>
 </ul>
 
 <p><a class="btn btn-secondary" href="{{ "/en/experience/" | relative_url }}">View full experience {% include arrow.html dir="right" %}</a></p>
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">METHODOLOGY</p>
+<p class="eyebrow">05</p>
 
 ## Methodology
 
 <ol class="method-phases">
-<li><strong>Analysis</strong></li>
-<li><strong>Design</strong></li>
-<li><strong>Implementation</strong></li>
-<li><strong>Operations</strong></li>
+<li><strong>Analysis</strong><p>Diagnosis of the problem and its scope: what needs solving and what data is available.</p></li>
+<li><strong>Design</strong><p>Design of the solution and of the data structure before writing code.</p></li>
+<li><strong>Implementation</strong><p>Building the system in independent tasks that come together at the end to complete the work.</p></li>
+<li><strong>Operations</strong><p>Verification of results and operation of the system in production.</p></li>
 </ol>
 
 I work in phases and by tasks, with clear cycles and deliverables
@@ -172,7 +172,7 @@ and, once delivered, they came together to complete the main task.
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">TECHNOLOGY LAB</p>
+<p class="eyebrow">06</p>
 
 ## Technology lab
 
@@ -192,6 +192,10 @@ Gemini, DeepSeek) and Obsidian as source of truth. Public repo:
 **Personal home lab, not enterprise production: no SLA, no team,
 no client.**
 
+<p class="lab-status">Status: Personal home lab</p>
+
+<p><a class="btn btn-primary" href="https://github.com/ArgenisPadill/SineOS">View repository {% include arrow.html dir="right" %}</a></p>
+
 </div>
 
 </div>
@@ -200,10 +204,14 @@ no client.**
 {% assign learn = site.projects_en | where: "url", "/en/projects/06-learn-english/" | first %}
 {% include project-card.html project=learn %}
 </div>
+
+<p class="lab-status">Status: Personal project in development — unvalidated pilot</p>
+
+<p><a class="btn btn-primary" href="https://learn-english-sine.web.app">Open the live app {% include arrow.html dir="right" %}</a> <a class="btn btn-secondary" href="https://github.com/ArgenisPadill/Learn-English">View repository</a></p>
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">EDUCATION AND TEACHING</p>
+<p class="eyebrow">07</p>
 
 ## Education and teaching
 
@@ -219,7 +227,7 @@ March 2026.
 
 <section class="home-band" markdown="1">
 <div class="home-band-inner" markdown="1">
-<p class="eyebrow">CONTACT</p>
+<p class="eyebrow">08</p>
 
 ## Contact
 

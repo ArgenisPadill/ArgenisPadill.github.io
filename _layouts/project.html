@@ -2,7 +2,30 @@
 layout: default
 ---
 
+{% comment %}
+  Lote A4 (auditoría 02): breadcrumb, casos relacionados y CTA de
+  contacto. Sus estilos viven en assets/css/main.scss (lote A6):
+  .breadcrumb, .case-summary, .case-related y .case-cta.
+{% endcomment %}
+
 <article class="project">
+  {% if page.lang == "en" %}
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{{ "/en/" | relative_url }}">Home</a></li>
+      <li><a href="{{ "/en/projects/" | relative_url }}">Projects</a></li>
+      <li aria-current="page">Case</li>
+    </ol>
+  </nav>
+  {% else %}
+  <nav class="breadcrumb" aria-label="Migas de pan">
+    <ol>
+      <li><a href="{{ "/" | relative_url }}">Inicio</a></li>
+      <li><a href="{{ "/proyectos/" | relative_url }}">Proyectos</a></li>
+      <li aria-current="page">Caso</li>
+    </ol>
+  </nav>
+  {% endif %}
   {% if page.lang == "en" %}
   <p class="case-back-top"><a href="{{ "/en/projects/" | relative_url }}">{% include arrow.html dir="left" %} Back to all case studies</a></p>
   {% else %}
@@ -157,4 +180,54 @@ layout: default
     <a class="case-nav-all" href="{{ "/proyectos/" | relative_url }}">{% include arrow.html dir="left" %} Volver a todos los estudios de caso</a>
     {% endif %}
   </nav>
+
+  {% comment %}
+    Lote A4 (auditoría 02, decisión 11): casos relacionados por
+    afinidad temática real, definidos en el front matter `related`
+    de cada caso (máximo 2, sin repetir el actual). La búsqueda se
+    hace dentro de la colección de la página actual (`cases`, ya
+    ordenada por ruta), así que los enlaces son siempre del mismo
+    idioma. Si un slug no existe en la colección, simplemente no
+    aparece ningún enlace.
+  {% endcomment %}
+  {% if page.related %}
+  <section class="case-related" aria-labelledby="related-heading">
+    <h2 id="related-heading">{% if page.lang == "en" %}Related case studies{% else %}Casos relacionados{% endif %}</h2>
+    <ul>
+    {% for rel in page.related %}
+      {% for c in cases %}
+        {% if c.path contains rel %}
+        <li>
+          <a href="{{ c.url | relative_url }}">{{ c.title }}</a>
+          {% if c.metrics and c.metrics[0] %}
+          <span class="case-related-metric"><strong>{{ c.metrics[0].value }}</strong> {{ c.metrics[0].label }}</span>
+          {% endif %}
+        </li>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% comment %}
+    Lote A4 (auditoría 02, decisión 9, parte casos): contacto
+    contextual al final de cada caso. El botón "Copiar correo" usa
+    el contrato compartido con el lote A5: clase `copy-email-btn`
+    con `data-email` y un `copy-status` junto a él; el JS que lo
+    conecta lo crea A5. Aquí NO se crea ese JS.
+  {% endcomment %}
+  <section class="case-cta" aria-labelledby="case-cta-heading">
+    {% if page.lang == "en" %}
+    <h2 id="case-cta-heading">Have a project in mind? Write to me.</h2>
+    <p><a href="mailto:argenispadill@proton.me">argenispadill@proton.me</a></p>
+    <p><a href="{{ "/en/contact/" | relative_url }}">Contact</a></p>
+    <p><button type="button" class="copy-email-btn" data-email="argenispadill@proton.me">Copy email</button> <span class="copy-status" aria-live="polite"></span></p>
+    {% else %}
+    <h2 id="case-cta-heading">¿Tienes un proyecto en mente? Escríbeme.</h2>
+    <p><a href="mailto:argenispadill@proton.me">argenispadill@proton.me</a></p>
+    <p><a href="{{ "/contacto/" | relative_url }}">Contacto</a></p>
+    <p><button type="button" class="copy-email-btn" data-email="argenispadill@proton.me">Copiar correo</button> <span class="copy-status" aria-live="polite"></span></p>
+    {% endif %}
+  </section>
 </article>
