@@ -25,8 +25,6 @@ lang_ref: /en/contact/
 
 <p>Respondo a cada mensaje personalmente.</p>
 
-<p>Expectativa salarial: desde $20,000 netos/mes.</p>
-
 </div>
 
 <div class="cv-card">
