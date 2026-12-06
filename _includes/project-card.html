@@ -24,7 +24,8 @@
     {% if include.project.category %}
     <p class="card-tags">
       <span class="card-category">{% case include.project.category %}{% when "infraestructura" %}{% if include.project.lang == "en" %}Infrastructure{% else %}Infraestructura{% endif %}{% when "datos" %}{% if include.project.lang == "en" %}Data{% else %}Datos{% endif %}{% when "desarrollo" %}{% if include.project.lang == "en" %}Development{% else %}Desarrollo{% endif %}{% when "personal" %}Personal{% endcase %}</span>
-      <span class="card-scope">{% if include.project.scope == "personal" %}Personal{% else %}{% if include.project.lang == "en" %}Institutional{% else %}Institucional{% endif %}{% endif %}</span>
+      {% comment %} El alcance solo se muestra cuando aporta algo distinto de la categoría: en Learn English ambos son "Personal" y se vería dos veces. {% endcomment %}
+      {% if include.project.scope != include.project.category %}<span class="card-scope">{% if include.project.scope == "personal" %}Personal{% else %}{% if include.project.lang == "en" %}Institutional{% else %}Institucional{% endif %}{% endif %}</span>{% endif %}
     </p>
     {% endif %}
     {% if include.project.role %}<p class="card-role">{{ include.project.role }}</p>{% endif %}

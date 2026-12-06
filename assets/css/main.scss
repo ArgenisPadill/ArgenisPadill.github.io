@@ -1943,14 +1943,6 @@ html[lang="en"] .project-meta::before {
     font-size: 2.375rem;
   }
 
-  /* Retrato compacto en móvil (auditoría 02, decisión 5, lote A2):
-     máximo 180 px de ancho, misma proporción 4:5. El orden del DOM
-     ya lo pone después de los botones (titular y acciones primero);
-     en escritorio no cambia nada. */
-  .hero-portrait {
-    max-width: 180px;
-  }
-
   /* ---------- Encabezado móvil: hamburguesa ---------- */
   /* Fila 1: nombre corto + botón de idioma + interruptor de tema +
      hamburguesa, todo visible y tocable. El menú es un panel
@@ -2683,6 +2675,21 @@ html[lang="en"] .project-meta::before {
   border: 1px solid var(--border);
   border-radius: 6px;
   box-shadow: 0 8px 24px var(--shadow);
+}
+
+/* Retrato compacto en móvil (auditoría 02, decisión 5, lote A2):
+   máximo 180 px de ancho, misma proporción 4:5. Va DESPUÉS de la
+   regla base (.hero-portrait, 320 px): antes vivía en el bloque
+   @media (max-width: 800px) de más arriba y la regla base posterior
+   la anulaba por orden de cascada (misma especificidad), así que en
+   el teléfono el retrato se veía a 320 px. El orden del DOM ya lo
+   pone después de los botones (titular y acciones primero); en
+   escritorio no cambia nada (ahí manda el bloque min-width: 900px,
+   300 px, que va después). */
+@media (max-width: 800px) {
+  .hero-portrait {
+    max-width: 180px;
+  }
 }
 
 /* Monograma AP de la marca: "AP" en Manrope 800 dentro de un cuadrado
