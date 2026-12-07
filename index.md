@@ -34,7 +34,7 @@ lang_ref: /en/
 <ul class="metrics">
     <li class="metric"><span class="metric-label">AÑOS</span><strong>12+ años</strong><span>Desde febrero de 2014</span></li>
     <li class="metric"><span class="metric-label">OFICIALÍAS</span><strong>212</strong><span>Red estatal del Registro Civil</span></li>
-    <li class="metric"><span class="metric-label">CURP</span><strong>~150,000</strong><span>Validadas con el sistema SIRVER, ene–jul 2026</span></li>
+    <li class="metric"><span class="metric-label">CURP</span><strong>~150,000</strong><span>Validadas con el sistema SIRVER, <span class="nowrap">ene–jul 2026</span></span></li>
     <li class="metric"><span class="metric-label">ESTACIONES</span><strong>9 → 83+</strong><span>Biométricas en operación, ago 2025 – jul 2026</span></li>
   </ul>
 </section>

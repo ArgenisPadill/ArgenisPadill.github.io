@@ -956,6 +956,13 @@ a.btn-secondary:visited {
   margin-bottom: 0.25rem;
 }
 
+/* Utilidad: no cortar una fecha o cifra en el salto de línea
+   (hallazgo 11, auditoría visual, 7 dic 2026: la fecha de la
+   métrica CURP se cortaba tras el guion). */
+.nowrap {
+  white-space: nowrap;
+}
+
 /* ---------- Tarjetas de estudios de caso ---------- */
 
 /* Contenedor de tarjetas: 1 columna en móvil, 2 en escritorio

@@ -34,7 +34,7 @@ lang_ref: /
 <ul class="metrics">
     <li class="metric"><span class="metric-label">YEARS</span><strong>12+ years</strong><span>Since February 2014</span></li>
     <li class="metric"><span class="metric-label">OFFICES</span><strong>212</strong><span>Statewide network of the Civil Registry</span></li>
-    <li class="metric"><span class="metric-label">CURP</span><strong>~150,000</strong><span>Validated with the SIRVER system, Jan–Jul 2026</span></li>
+    <li class="metric"><span class="metric-label">CURP</span><strong>~150,000</strong><span>Validated with the SIRVER system, <span class="nowrap">Jan–Jul 2026</span></span></li>
     <li class="metric"><span class="metric-label">STATIONS</span><strong>9 → 83+</strong><span>Biometric, in operation, Aug 2025 – Jul 2026</span></li>
   </ul>
 </section>
