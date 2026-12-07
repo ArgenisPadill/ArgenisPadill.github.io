@@ -2977,8 +2977,9 @@ html[lang="en"] .project-meta::before {
   font-size: 0.95rem;
 }
 
-/* Trayectoria: lista compacta de los 3 puestos más recientes
-   (datos de _data/experience*.yml, sin reproducir el CV). */
+/* Trayectoria: 3 hitos (datos de _data/experience*.yml, sin reproducir
+   el CV). En móvil, lista vertical compacta; en escritorio, línea de
+   tiempo horizontal (hallazgo 16, auditoría visual). */
 .trajectory-list {
   list-style: none;
   margin: 1.5rem 0;
@@ -3000,6 +3001,48 @@ html[lang="en"] .project-meta::before {
 @media (min-width: 801px) {
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Línea de tiempo horizontal de Trayectoria (hallazgo 16,
+     auditoría visual): 3 hitos en fila con una línea continua y
+     un punto dorado por hito; el año va en dorado. En móvil sigue
+     la lista vertical. */
+  .trajectory-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    position: relative;
+  }
+
+  .trajectory-list::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--border);
+  }
+
+  .trajectory-list li {
+    border-top: 0;
+    padding: 1.25rem 0 0.7rem;
+    position: relative;
+  }
+
+  .trajectory-list li::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .trajectory-list li strong {
+    color: var(--gold);
   }
 
   .method-phases {
