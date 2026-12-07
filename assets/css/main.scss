@@ -1040,12 +1040,16 @@ a.btn-secondary:visited {
   color: var(--panel-muted);
   display: flex;
   flex-wrap: wrap;
+  /* Hallazgo 12, auditoría visual (7 dic 2026): cada bloque no se
+     corta por dentro (la escala trae «·», p. ej. «20+ hospitales ·
+     30 usuarios») y no hay separadores «|» que queden huérfanos al
+     saltar de línea: los bloques se separan solo con espacio
+     (1.2rem, lo mismo que antes sumaban margen + relleno). */
+  gap: 0.4rem 1.2rem;
 }
 
-.band-datasheet span + span {
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
-  margin-left: 0.6rem;
-  padding-left: 0.6rem;
+.band-datasheet span {
+  white-space: nowrap;
 }
 
 /* Motivo SVG del caso: trazo fino azul claro sobre el panel.
@@ -2430,20 +2434,13 @@ html[lang="en"] .project-meta::before {
 
 /* V55. Ficha técnica apilada en móvil estrecho (5 dic 2026):
    una sola media query ≤480 px: organización / periodo / escala
-   en vertical, sin bordes izquierdos, para que no parezca un
-   error al envolver. Solo la banda de la página de caso; la
+   en vertical. Solo la banda de la página de caso; la
    ficha de las tarjetas (.card-band) no se toca. En este ancho
    el motivo del caso baja a 80 px (sigue mayor que los 64 px de
    las tarjetas) para no apretar la banda. */
 @media (max-width: 480px) {
   .project-hero-band .band-datasheet {
     flex-direction: column;
-  }
-
-  .project-hero-band .band-datasheet span + span {
-    border-left: none;
-    margin-left: 0;
-    padding-left: 0;
   }
 
   .project-hero-band .band-motif {
