@@ -1905,6 +1905,27 @@ html[lang="en"] .project-meta::before {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Hallazgo 13, auditoría visual (7 dic 2026): la tarjeta huérfana
+     de la última fila va centrada a ancho de columna, no pegada a la
+     izquierda con la mitad derecha vacía. En .projects-grid la
+     destacada ocupa la primera fila, así que la última queda sola
+     cuando es hija par (casos normales impares); en .other-grid no
+     hay destacada y la última queda sola cuando es hija impar. En
+     móvil (1 columna) no aplica: cada tarjeta llena su fila. */
+  .projects-grid > .project-card:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: calc((100% - 1.5rem) / 2);
+  }
+
+  .other-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: calc((100% - 1.25rem) / 2);
+  }
+
   .project-card {
     margin-bottom: 0;
     display: flex;
