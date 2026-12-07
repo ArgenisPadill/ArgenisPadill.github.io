@@ -205,7 +205,8 @@ no client.**
 <p><a class="btn btn-primary" href="https://learn-english-sine.web.app">Open the live app {% include arrow.html dir="right" %}</a> <a class="btn btn-secondary" href="https://github.com/ArgenisPadill/Learn-English">View repository</a></p>
 </section>
 
-<section class="home-section" markdown="1">
+<section class="home-band" markdown="1">
+<div class="home-band-inner" markdown="1">
 <p class="eyebrow">07</p>
 
 ## Education and teaching
@@ -218,11 +219,6 @@ completion: 284 hours. Adjunct Professor at Universidad UX since
 March 2026.
 
 <p><a class="btn btn-secondary" href="{{ "/en/about/" | relative_url }}">More about me {% include arrow.html dir="right" %}</a></p>
-</section>
-
-<section class="home-band" markdown="1">
-<div class="home-band-inner" markdown="1">
-<p class="eyebrow">08</p>
 
 ## Contact
 

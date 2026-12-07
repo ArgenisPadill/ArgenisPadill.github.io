@@ -205,7 +205,8 @@ ni cliente.**
 <p><a class="btn btn-primary" href="https://learn-english-sine.web.app">Abrir la app en vivo {% include arrow.html dir="right" %}</a> <a class="btn btn-secondary" href="https://github.com/ArgenisPadill/Learn-English">Ver repositorio</a></p>
 </section>
 
-<section class="home-section" markdown="1">
+<section class="home-band" markdown="1">
+<div class="home-band-inner" markdown="1">
 <p class="eyebrow">07</p>
 
 ## Formación y docencia
@@ -217,11 +218,6 @@ México, UVM). Formación continua con constancia: 284 horas.
 Profesor de asignatura en la Universidad UX desde marzo de 2026.
 
 <p><a class="btn btn-secondary" href="{{ "/sobre-mi/" | relative_url }}">Más sobre mí {% include arrow.html dir="right" %}</a></p>
-</section>
-
-<section class="home-band" markdown="1">
-<div class="home-band-inner" markdown="1">
-<p class="eyebrow">08</p>
 
 ## Contacto
 
