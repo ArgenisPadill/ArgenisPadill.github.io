@@ -2865,9 +2865,9 @@ html[lang="en"] .project-meta::before {
 
 /* ===== R3: inicio, Bento Grid y secciones ===== */
 
-/* Bento Grid de Especialización (auditoría §4.6): bloque principal
-   a ancho completo con distinta importancia visual; el resto en
-   2 columnas en escritorio, 1 en móvil. Reutiliza .skill-box. */
+/* Bento Grid de Especialización (auditoría §4.6): 6 baldosas en
+   2 columnas en escritorio, 1 en móvil. La principal conserva el
+   borde dorado superior como marca de importancia. Reutiliza .skill-box. */
 .bento-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -3000,10 +3000,6 @@ html[lang="en"] .project-meta::before {
 @media (min-width: 801px) {
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .bento-main {
-    grid-column: 1 / -1;
   }
 
   .method-phases {
@@ -3272,15 +3268,6 @@ html[lang="en"] .project-meta::before {
 
 .card-meta .card-role {
   margin: 0;
-}
-
-/* V04: línea de información complementaria de Idiomas, debajo de
-   la rejilla Bento. Mismo tratamiento que `.skills-lang` (V29):
-   texto normal, sin cursiva ni tenue — es un dato, no una
-   aclaración. */
-.bento-lang-line {
-  margin: 0 0 1.25rem;
-  font-size: 0.95rem;
 }
 
 /* Lote B3 (auditoría 03, decisiones 7, 8 y 10): filtros de área y

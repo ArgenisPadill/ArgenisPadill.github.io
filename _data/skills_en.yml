@@ -46,6 +46,5 @@
 
 - grupo: Languages
   icon: globe
-  linea: true
   items:
     - "English: reading and writing comprehension, no spoken conversation, no certification"

@@ -124,10 +124,14 @@ lang_ref: /en/
     </div>
     <p>Profesor de asignatura en la Universidad UX desde marzo de 2026. Imparto materias de bases de datos, sistemas operativos y servidores, soporte a las tecnologías de la información y diseño web, entre otras.</p>
   </div>
+  <div class="skill-box">
+    <div class="skill-box-head">
+      <span class="skill-icon">{% include skill-icon.html icon="globe" %}</span>
+      <h3>{{ idiomas.grupo }}</h3>
+    </div>
+    <p>{{ idiomas.items[0] }}</p>
+  </div>
 </div>
-
-{% comment %} B2 (auditoría 03, V04): Idiomas ya no es baldosa del Bento; queda como línea de información complementaria debajo de la rejilla, con el mismo texto de los datos. {% endcomment %}
-<p class="bento-lang-line">{{ idiomas.items[0] }}</p>
 
 <p><a class="btn btn-secondary btn-small" href="{{ "/sobre-mi/" | relative_url }}">Más sobre mí {% include arrow.html dir="right" %}</a></p>
 </div>

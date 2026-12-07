@@ -124,10 +124,14 @@ lang_ref: /
     </div>
     <p>Adjunct Professor at Universidad UX since March 2026. I teach database, operating systems and servers, IT support and web design courses, among others.</p>
   </div>
+  <div class="skill-box">
+    <div class="skill-box-head">
+      <span class="skill-icon">{% include skill-icon.html icon="globe" %}</span>
+      <h3>{{ idiomas.grupo }}</h3>
+    </div>
+    <p>{{ idiomas.items[0] }}</p>
+  </div>
 </div>
-
-{% comment %} B2 (audit 03, V04): Languages is no longer a Bento tile; it stays as a complementary info line below the grid, with the same text from the data. {% endcomment %}
-<p class="bento-lang-line">{{ idiomas.items[0] }}</p>
 
 <p><a class="btn btn-secondary btn-small" href="{{ "/en/about/" | relative_url }}">More about me {% include arrow.html dir="right" %}</a></p>
 </div>
