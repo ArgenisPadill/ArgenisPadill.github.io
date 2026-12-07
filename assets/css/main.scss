@@ -3165,7 +3165,14 @@ html[lang="en"] .project-meta::before {
 .project-filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem;
+  /* Hallazgo 7, auditoría visual (7 dic 2026): los dos grupos
+     (Área y Alcance) se leían como una sola fila de botones
+     porque el espacio entre grupos era el mismo (8 px) que entre
+     botones del mismo grupo. La separación horizontal entre grupos
+     es de 40 px; el espacio entre filas y dentro de cada grupo
+     sigue en 8 px. */
+  row-gap: .5rem;
+  column-gap: 2.5rem;
   margin: 0 0 1.5rem;
 }
 
