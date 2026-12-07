@@ -6,7 +6,6 @@ lang: es
 lang_ref: /en/contact/
 ---
 
-<!-- BORRADOR R5 (6 dic 2026): el titular es el borrador de la auditoría, pendiente de confirmación de Argenis. -->
 <div class="cta-card" markdown="1">
 
 # Los grandes proyectos comienzan con una conversación.
@@ -16,6 +15,7 @@ lang_ref: /en/contact/
 [Escríbeme](mailto:argenispadill@proton.me){: .btn .btn-primary}
 [LinkedIn](https://mx.linkedin.com/in/argenispadill){: .btn .btn-panel}
 
+<ul class="contact-list">
   <li>{% include skill-icon.html icon="mail" %}<span class="contact-label">Correo:</span> <a href="mailto:argenispadill@proton.me">argenispadill@proton.me</a> <button type="button" class="copy-email-btn" data-email="argenispadill@proton.me">Copiar correo</button> <span class="copy-status" aria-live="polite"></span></li>
   <li>{% include skill-icon.html icon="linkedin" %}<span class="contact-label">LinkedIn:</span> <a href="https://mx.linkedin.com/in/argenispadill">mx.linkedin.com/in/argenispadill</a></li>
   <li>{% include skill-icon.html icon="github" %}<span class="contact-label">GitHub:</span> <a href="https://github.com/ArgenisPadill">github.com/ArgenisPadill</a></li>
