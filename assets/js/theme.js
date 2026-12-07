@@ -389,11 +389,13 @@
 // simples: prefijo opcional "~" o "$", dígitos con comas de miles
 // opcionales, sufijo opcional "+". Cualquier otra cifra (rangos con
 // flecha, "12+ años", "$2M") queda estática.
-// Anima una sola vez por elemento (~900 ms, ease-out).
+// Anima una sola vez por elemento (~400 ms, ease-out; hallazgo 5,
+// auditoría visual, 7 dic 2026: a 900 ms la primera impresión se
+// veía como cifras todavía cambiando).
 (function () {
   "use strict";
 
-  var DURATION = 900;
+  var DURATION = 400;
   // Prefijo "~" o "$" (opcional), dígitos con comas de miles
   // opcionales, sufijo "+" (opcional). Nada más: sin decimales,
   // sin letras, sin flechas.
