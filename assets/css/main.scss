@@ -500,6 +500,15 @@ html.vt-wipe *::after {
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.75rem;
+  /* Hallazgo 4, auditoría visual (7 dic 2026): altura explícita
+     de 44 px con border-box. Sin ella, el min-height: 44 px de la
+     Decisión 10 se interpretaba distinto en cada control: el
+     <button> lleva border-box del agente de usuario (44 px
+     totales) pero el <a> del idioma es content-box (44 px de
+     contenido + padding + borde ≈ 59 px). Con height fijo los
+     iconos interiores (18 px) ya no pueden estirar la píldora. */
+  height: 44px;
+  box-sizing: border-box;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
@@ -562,6 +571,14 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::before {
   align-items: center;
   gap: 0.35rem;
   padding: 0.4rem 0.75rem;
+  /* Hallazgo 4, auditoría visual (7 dic 2026): misma altura
+     explícita de 44 px con border-box que .theme-toggle. El <a>
+     no lleva el border-box del agente de usuario que sí tiene el
+     <button>, así que sin esto el min-height: 44 px de la
+     Decisión 10 medía solo el contenido y la píldora salía de
+     ~59 px. El globo (1em) cabe en la caja de contenido. */
+  height: 44px;
+  box-sizing: border-box;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
@@ -2997,7 +3014,12 @@ html[lang="en"] .project-meta::before {
    menú sin relleno (~20 px de alto), título e interruptores
    ~33 px, hamburguesa 40 × 40 px, "volver arriba" 36 × 36 px.
    Solo se añaden mínimos: nada cambia de aspecto en escritorio
-   salvo la altura del encabezado, que ya tenía holgura. */
+   salvo la altura del encabezado, que ya tenía holgura.
+   NOTA (7 dic 2026, hallazgo 4): el min-height de las dos
+   píldoras ya no vive aquí: ahora es height: 44px con
+   box-sizing: border-box en sus propias reglas, porque el
+   min-height medía distinto en el <button> (border-box del
+   agente de usuario) y en el <a> (content-box). */
 .site-nav a {
   min-height: 44px;
   display: inline-flex;
@@ -3005,11 +3027,6 @@ html[lang="en"] .project-meta::before {
 }
 
 .site-title {
-  min-height: 44px;
-}
-
-.lang-toggle,
-.theme-toggle {
   min-height: 44px;
 }
 
