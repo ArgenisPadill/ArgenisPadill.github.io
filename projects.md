@@ -19,14 +19,17 @@ lang_ref: /en/projects/
   filtrado: los filtros solo afectan a las 6 tarjetas del grid.
 {% endcomment %}
 
-<div class="project-filter-bar" data-project-filters role="group" aria-label="Filtrar estudios de caso" hidden>
-  <div class="filter-group" role="group" aria-label="Área">
+<div class="project-filter-bar" data-project-filters role="group" aria-labelledby="filter-bar-label" hidden>
+  <p class="filter-bar-label" id="filter-bar-label">Filtrar estudios de caso</p>
+  <div class="filter-group" role="group" aria-labelledby="filter-group-area">
+    <span class="filter-group-label" id="filter-group-area">Área</span>
     <button type="button" data-filter-group="area" data-filter="all" aria-pressed="true" class="is-active">Todos</button>
     <button type="button" data-filter-group="area" data-filter="infraestructura" aria-pressed="false">Infraestructura</button>
     <button type="button" data-filter-group="area" data-filter="datos" aria-pressed="false">Datos</button>
     <button type="button" data-filter-group="area" data-filter="desarrollo" aria-pressed="false">Desarrollo</button>
   </div>
-  <div class="filter-group" role="group" aria-label="Alcance">
+  <div class="filter-group" role="group" aria-labelledby="filter-group-scope">
+    <span class="filter-group-label" id="filter-group-scope">Alcance</span>
     <button type="button" data-filter-group="scope" data-filter="all" aria-pressed="true" class="is-active">Todos</button>
     <button type="button" data-filter-group="scope" data-filter="institucional" aria-pressed="false">Institucional</button>
     <button type="button" data-filter-group="scope" data-filter="personal" aria-pressed="false">Personal</button>

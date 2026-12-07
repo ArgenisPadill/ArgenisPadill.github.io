@@ -19,14 +19,17 @@ lang_ref: /proyectos/
   filtered catalogue: the filters only affect the 6 cards in the grid.
 {% endcomment %}
 
-<div class="project-filter-bar" data-project-filters role="group" aria-label="Filter case studies" hidden>
-  <div class="filter-group" role="group" aria-label="Area">
+<div class="project-filter-bar" data-project-filters role="group" aria-labelledby="filter-bar-label" hidden>
+  <p class="filter-bar-label" id="filter-bar-label">Filter case studies</p>
+  <div class="filter-group" role="group" aria-labelledby="filter-group-area">
+    <span class="filter-group-label" id="filter-group-area">Area</span>
     <button type="button" data-filter-group="area" data-filter="all" aria-pressed="true" class="is-active">All</button>
     <button type="button" data-filter-group="area" data-filter="infraestructura" aria-pressed="false">Infrastructure</button>
     <button type="button" data-filter-group="area" data-filter="datos" aria-pressed="false">Data</button>
     <button type="button" data-filter-group="area" data-filter="desarrollo" aria-pressed="false">Development</button>
   </div>
-  <div class="filter-group" role="group" aria-label="Scope">
+  <div class="filter-group" role="group" aria-labelledby="filter-group-scope">
+    <span class="filter-group-label" id="filter-group-scope">Scope</span>
     <button type="button" data-filter-group="scope" data-filter="all" aria-pressed="true" class="is-active">All</button>
     <button type="button" data-filter-group="scope" data-filter="institucional" aria-pressed="false">Institutional</button>
     <button type="button" data-filter-group="scope" data-filter="personal" aria-pressed="false">Personal</button>

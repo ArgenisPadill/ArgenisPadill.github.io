@@ -3230,6 +3230,33 @@ html[lang="en"] .project-meta::before {
   align-items: center;
 }
 
+/* Etiquetas visibles de la barra y de cada grupo (seguimiento
+   auditoría 03, 7 dic 2026): antes solo existían como aria-label y
+   a simple vista solo se veían los botones, con dos «Todos»
+   idénticos sin distinguir área de alcance. Mismo lenguaje de
+   etiquetas del sitio (IBM Plex Mono, mayúsculas, color atenuado
+   con contraste AA: --muted es #54657a en claro y #a3adbd en
+   oscuro). La etiqueta de la barra ocupa su propia fila; la de cada
+   grupo va en línea antes de sus botones y envuelve con ellos. */
+.filter-bar-label {
+  flex-basis: 100%;
+  margin: 0;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.filter-group-label {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 /* UX04: objetivo táctil mínimo de 44 px (decisión 10). */
 .project-filter-bar button,
 .filter-empty button {
