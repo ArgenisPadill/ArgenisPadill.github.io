@@ -2948,6 +2948,10 @@ html[lang="en"] .project-meta::before {
 }
 
 .method-phases li {
+  /* Columna flexible (hallazgo 17, auditoría visual): el
+     entregable se fija al pie con margin-top: auto. */
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -3569,7 +3573,11 @@ html.no-js .nav-toggle {
    Especificidad mayor que .method-phases li p para imponerse a su
    margen y tamaño. */
 .method-flow li p.method-deliverable {
-  margin: 0.6rem 0 0;
+  /* Al pie de la tarjeta: el margen superior automático absorbe el
+     espacio libre; el padding conserva el 0.6rem mínimo con la
+     descripción en la tarjeta más alta. */
+  margin: auto 0 0;
+  padding-top: 0.6rem;
   font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.85rem;
   font-weight: 700;
