@@ -1,4 +1,12 @@
-<article class="project-card{% if include.featured %} project-card--featured{% endif %}"{% if include.project.category %} data-category="{{ include.project.category }}" data-scope="{{ include.project.scope }}"{% endif %}>
+{% comment %}
+  B2 (auditoría 03, V03 + UX01): categorías como lista. `categories`
+  vive en el front matter de cada caso; si un caso aún trae solo la
+  `category:` antigua, se usa como valor único para no dejar la
+  tarjeta sin etiquetas ni data-categories.
+{% endcomment %}
+{% assign cats = include.project.categories %}
+{% if cats == nil %}{% assign cats = include.project.category | split: " " %}{% endif %}
+<article class="project-card{% if include.featured %} project-card--featured{% endif %}"{% if cats %} data-categories="{{ cats | join: " " }}" data-scope="{{ include.project.scope }}"{% endif %}>
   {% if include.project.metrics %}
   <div class="card-band">
     <div class="band-main">
@@ -14,22 +22,24 @@
   {% endif %}
   <div class="card-body">
     <p class="eyebrow">{% if include.project.lang == "en" %}Case study · {{ include.project.date | date: "%Y" }}{% else %}Estudio de caso · {{ include.project.date | date: "%Y" }}{% endif %}</p>
-    {% comment %}
-      Lote A4 (auditoría 02, decisión 11): etiqueta de categoría y
-      agrupación institucional/personal, desde el front matter
-      `category` / `scope` de cada caso. Los estilos (.card-tags)
-      viven en assets/css/main.scss (lote A6), así las etiquetas
-      se ven con estilo también en el inicio.
-    {% endcomment %}
-    {% if include.project.category %}
-    <p class="card-tags">
-      <span class="card-category">{% case include.project.category %}{% when "infraestructura" %}{% if include.project.lang == "en" %}Infrastructure{% else %}Infraestructura{% endif %}{% when "datos" %}{% if include.project.lang == "en" %}Data{% else %}Datos{% endif %}{% when "desarrollo" %}{% if include.project.lang == "en" %}Development{% else %}Desarrollo{% endif %}{% when "personal" %}Personal{% endcase %}</span>
-      {% comment %} El alcance solo se muestra cuando aporta algo distinto de la categoría: en Learn English ambos son "Personal" y se vería dos veces. {% endcomment %}
-      {% if include.project.scope != include.project.category %}<span class="card-scope">{% if include.project.scope == "personal" %}Personal{% else %}{% if include.project.lang == "en" %}Institutional{% else %}Institucional{% endif %}{% endif %}</span>{% endif %}
-    </p>
-    {% endif %}
-    {% if include.project.role %}<p class="card-role">{{ include.project.role }}</p>{% endif %}
     <h3><a href="{{ include.project.url | relative_url }}">{{ include.project.title }}</a></h3>
+    {% comment %}
+      B2 (auditoría 03, V03): línea secundaria con etiquetas de
+      categoría + cargo, en una sola línea (.card-meta; reglas en el
+      snippet B2 de auditoría 03). El alcance solo se muestra cuando
+      aporta algo distinto de las categorías: en Learn English las
+      categorías son [desarrollo] y el alcance es "personal", así que
+      se ven «Desarrollo» + «Personal» sin duplicar.
+    {% endcomment %}
+    <div class="card-meta">
+      {% if cats %}
+      <p class="card-tags">
+        {% for cat in cats %}<span class="card-category">{% case cat %}{% when "infraestructura" %}{% if include.project.lang == "en" %}Infrastructure{% else %}Infraestructura{% endif %}{% when "datos" %}{% if include.project.lang == "en" %}Data{% else %}Datos{% endif %}{% when "desarrollo" %}{% if include.project.lang == "en" %}Development{% else %}Desarrollo{% endif %}{% when "personal" %}Personal{% endcase %}</span>{% endfor %}
+        {% unless cats contains include.project.scope %}<span class="card-scope">{% if include.project.scope == "personal" %}Personal{% else %}{% if include.project.lang == "en" %}Institutional{% else %}Institucional{% endif %}{% endif %}</span>{% endunless %}
+      </p>
+      {% endif %}
+      {% if include.project.role %}<p class="card-role">{{ include.project.role }}</p>{% endif %}
+    </div>
     <p>{{ include.project.excerpt | strip_html | truncate: 220 }}</p>
     {% if include.project.metrics.size > 1 %}
     <ul class="metric-chips">

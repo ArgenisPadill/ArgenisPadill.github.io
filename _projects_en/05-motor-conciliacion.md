@@ -1,5 +1,6 @@
 ---
 title: "Financial Reconciliation Engine"
+short_title: "Reconciliation Engine"
 org: "H. Ayuntamiento de Xalapa — Ejecución Fiscal"
 year: "Apr – Oct 2022"
 date: 2022-04-01
@@ -12,7 +13,7 @@ metrics:
   - { value: "$22.4M", label: "MXN of ISR collected in total, accumulated" }
 motif: "ledger-check"
 featured: true
-category: datos
+categories: [datos]
 scope: institucional
 related: ["02-dispersion-nomina", "01-sirver"]
 lang: en

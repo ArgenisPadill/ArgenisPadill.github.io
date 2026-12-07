@@ -42,18 +42,22 @@
     return null;
   }
 
-  var clearTimer = null;
+  // Temporizador POR AVISO (auditoría 03, 6 dic 2026, decisión 11):
+  // cada <span class="copy-status"> guarda su propio temporizador
+  // en el elemento, para que el aviso de un botón no borre el de
+  // otro cuando hay varios botones en la página.
   function showStatus(button, message) {
     var status = statusElement(button);
     if (!status) {
       return;
     }
     status.textContent = message;
-    if (clearTimer) {
-      window.clearTimeout(clearTimer);
+    if (status._clearTimer) {
+      window.clearTimeout(status._clearTimer);
     }
-    clearTimer = window.setTimeout(function () {
+    status._clearTimer = window.setTimeout(function () {
       status.textContent = "";
+      status._clearTimer = null;
     }, 4000);
   }
 
@@ -109,7 +113,12 @@
       if (ok) {
         showStatus(button, MESSAGES.copied);
       } else {
-        selectVisibleEmail();
+        // selectVisibleEmail() ya selecciona el correo visible y le
+        // da foco al enlace; si no hay enlace visible, el foco
+        // vuelve al botón para no dejarlo perdido.
+        if (!selectVisibleEmail()) {
+          button.focus();
+        }
         showStatus(button, MESSAGES.failed);
       }
     }

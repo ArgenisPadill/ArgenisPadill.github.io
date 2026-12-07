@@ -115,15 +115,23 @@
   --code-bg: #edebe4;
   --hero-grid: rgba(24, 37, 59, 0.08);
   /* Token de espaciado entre secciones (V48/V49/V51, lote 5, 5 dic
-     2026; decisión 6, auditoría 02, lote A3, 6 dic 2026): no varía
-     por tema, así que vive solo en :root y se hereda en oscuro; el
-     bloque [data-theme="dark"] no lo redefine. El token es la
-     separación TOTAL entre secciones: .home-section y .home-band
-     lo reparten a la mitad por encima y por debajo de la línea,
-     así no se acumula (antes: 5 rem de margen + 5 rem de relleno
-     = 160 px). 5 rem = 80 px en escritorio (rango 64-96 px); en
-     móvil el token baja a 3 rem = 48 px (rango 40-56 px). */
-  --section-gap: 5rem;
+     2026; decisión 6, auditoría 02, lote A3, 6 dic 2026; decisión 3,
+     auditoría 03, 6 dic 2026, V02: UN solo padding por límite, no
+     margen + padding): no varía por tema, así que vive solo en
+     :root y se hereda en oscuro; el bloque [data-theme="dark"] no
+     lo redefine. El token es el aire TOTAL entre contenidos: cada
+     sección aporta la mitad por arriba y la mitad por abajo con
+     padding-block (ver .home-section), así no se duplica. 6vw da
+     48 px en móvil (piso 3rem, rango 48-56 px) y 72-96 px en
+     escritorio a partir de 1200 px (techo 6rem); a 1024 px da
+     ~61 px por lado. NOTA (coordinador, dic 2026): la especificación
+     literal de la auditoría era padding-block con el token
+     COMPLETO, pero eso duplica el aire entre secciones (96 px en
+     móvil, 144-192 px en escritorio, fuera del rango aprobado
+     48-56 / 72-96); por eso se aplica la mitad del token por lado.
+     Si Argenis prefiere la versión literal, es un cambio de una
+     línea por regla (quitar el / 2). */
+  --section-space: clamp(3rem, 6vw, 6rem);
 }
 
 [data-theme="dark"] {
@@ -842,11 +850,6 @@ a.btn-secondary:visited {
   font-size: clamp(1.35rem, 3vw, 1.6rem);
 }
 
-/* El puesto, en dorado: la frase que vende (V2). */
-.pitch-highlight {
-  color: var(--gold);
-}
-
 .hero-actions {
   display: flex;
   gap: 0.75rem;
@@ -1204,8 +1207,8 @@ a .icon-arrow--right,
    quitó — ninguna etiqueta eyebrow es ya hija directa de .home
    (hero: dentro de .hero; Método/Habilidades/Casos: dentro de sus
    secciones). El aire tras el hero lo da ahora .home-section con el
-   token --section-gap, repartido a la mitad entre margin-top y
-   padding-top (decisión 6, auditoría 02, lote A3).) */
+   token --section-space, en padding-block (decisión 3, auditoría
+   03, V02).) */
 
 /* Encabezado de cada caja de habilidades: ícono de línea + título. */
 .skill-box-head {
@@ -1533,22 +1536,9 @@ html[lang="en"] .project-meta::before {
   margin-top: 1.5rem;
 }
 
-/* Enlace "Volver a todos los estudios de caso" al inicio de cada
-   página de caso (V25, 5 dic 2026): discreto en gris, acento al
-   pasar el cursor. */
-.case-back-top {
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin: 0 0 1rem;
-}
-
-.case-back-top a {
-  color: var(--muted);
-}
-
-.case-back-top a:hover {
-  color: var(--accent);
-}
+/* (Auditoría 03, UX03: la clase .case-back-top se retiró — el HTML
+   de _layouts/project.html ya no usa ese enlace; el retorno es el
+   breadcrumb y la navegación siguiente/anterior.) */
 
 /* Navegación al final de cada estudio de caso: el siguiente caso
    (o todos los proyectos, en el último) + enlace a todos. */
@@ -1650,10 +1640,10 @@ html[lang="en"] .project-meta::before {
   height: 1em;
 }
 
-/* "Ver todos" y "Caso anterior" (UX6, lote 7): tratamiento
-   secundario visible, no texto plano. Misma píldora para los dos
-   enlaces del pie del caso; el anterior lleva el título del caso. */
-.case-nav-all,
+/* "Caso anterior" (UX6, lote 7; auditoría 03, UX03: el enlace "Ver
+   todos" se retiró del pie del caso, queda solo el anterior):
+   tratamiento secundario visible, no texto plano. El anterior
+   lleva el título del caso. */
 .case-nav-prev {
   color: var(--muted);
   font-weight: 600;
@@ -1663,7 +1653,6 @@ html[lang="en"] .project-meta::before {
   text-decoration: none;
 }
 
-.case-nav-all:hover,
 .case-nav-prev:hover {
   border-color: var(--accent);
   color: var(--accent);
@@ -2254,15 +2243,19 @@ html[lang="en"] .project-meta::before {
 }
 
 /* V48/V51 — Secciones del inicio: línea fina a todo lo ancho +
-   aire del token por encima de la línea (margin-top) y por debajo
-   (padding-top). Decisión 6, auditoría 02, lote A3: margen y
-   relleno son la mitad del token cada uno; el total es el token
-   (80 px en escritorio, 48 px en móvil). El primer hijo pierde su
-   margin-top propio para que no se sume al padding de la sección. */
+   aire del token en padding-block (decisión 3, auditoría 03, V02:
+   UN solo padding por límite, sin margin-top). Cada sección aporta
+   la mitad del token por arriba y por abajo; el total entre
+   contenidos es el token (48 px en móvil, 72-96 px en escritorio
+   a partir de 1200 px). scroll-margin-top evita que el salto a
+   anclas tape el título bajo el encabezado fijo (61 px de alto +
+   11 px de aire). El primer hijo pierde su margin-top propio para
+   que no se sume al padding de la sección. */
 .home-section {
-  margin-top: calc(var(--section-gap) / 2);
-  padding-top: calc(var(--section-gap) / 2);
+  margin-block: 0;
+  padding-block: calc(var(--section-space) / 2);
   border-top: 1px solid var(--border);
+  scroll-margin-top: 4.5rem;
 }
 
 .home-section > :first-child {
@@ -2272,22 +2265,17 @@ html[lang="en"] .project-meta::before {
 /* V48 — Banda de fondo suave a ancho completo: se sale del wrapper
    (1160 px) con la técnica 100vw + margin-left calc(50% - 50vw).
    El border-top va en la propia banda, por encima de su fondo, así
-   la línea divisoria se sigue viendo. El padding de la banda aporta
-   el aire: cuando una sección es banda (.home-section.home-band),
-   su margin-top se anula para no duplicar el espaciado. Sin la
-   clase .home-section, la banda se comporta igual: sin margin-top
-   y con su línea y su padding propios. */
+   la línea divisoria se sigue viendo. El aire es padding-block con
+   la mitad del token por lado (decisión 3, auditoría 03, V02), sin
+   margin vertical; scroll-margin-top igual que en .home-section. */
 .home-band {
   width: 100vw;
   margin-left: calc(50% - 50vw);
+  margin-block: 0;
   background: var(--bg-soft);
   border-top: 1px solid var(--border);
-  padding-top: calc(var(--section-gap) / 2);
-  padding-bottom: calc(var(--section-gap) / 2);
-}
-
-.home-section.home-band {
-  margin-top: 0;
+  padding-block: calc(var(--section-space) / 2);
+  scroll-margin-top: 4.5rem;
 }
 
 /* Interior de la banda: mismo ancho máximo y mismo padding lateral
@@ -2318,11 +2306,9 @@ html[lang="en"] .project-meta::before {
     flex-basis: 120px;
   }
 
-  /* Decisión 6, auditoría 02, lote A3: en móvil el token baja a
-     3 rem = 48 px totales entre secciones (rango 40-56 px). */
-  :root {
-    --section-gap: 3rem;
-  }
+  /* Auditoría 03, V02: el piso del clamp (3rem) ya cubre el móvil;
+     no hace falta redefinir el token. (Antes: --section-gap: 3rem;
+     eliminado con el token antiguo.) */
 }
 
 /* El wrapper se queda en 1,280 px en pantallas muy anchas; el
@@ -2541,7 +2527,8 @@ html[lang="en"] .project-meta::before {
 
 /* Rol del caso en la tarjeta (auditoría §4.5: cada tarjeta muestra
    rol, alcance —la ficha del band—, resultado —métricas— y enlace
-   «Leer caso»). Línea mono discreta entre el eyebrow y el título. */
+   «Leer caso»). Línea mono discreta en la línea secundaria bajo el
+   título (auditoría 03, V03: .card-meta). */
 .card-role {
   font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.8rem;
@@ -2626,26 +2613,36 @@ html[lang="en"] .project-meta::before {
   margin-bottom: 0.75rem;
 }
 
-/* Línea de especialidad sobre el titular (auditoría 02, decisión 4,
-   lote A2, 6 dic 2026): posicionamiento visible en el hero. Va en
-   dorado porque es el elemento prioritario del hero junto con el
-   titular; en claro --gold es #7a5c1e (5.21:1 sobre el fondo del
-   hero #edebe4) y en oscuro #c5a46d (7.30:1 sobre #111b2e). */
+/* Línea de especialidad (auditoría 02, decisión 4, lote A2, 6 dic
+   2026; auditoría 03, decisión 2, V01, 6 dic 2026; seguimiento,
+   decisión (c), 6 dic 2026): desde (c) es el TÍTULO DESCRIPTIVO
+   del hero y manda visualmente; el eslogan (.hero-headline) queda
+   como texto de apoyo, más chico. Va en dorado porque es el
+   elemento prioritario del hero; en claro --gold es #7a5c1e
+   (5.21:1 sobre el fondo del hero #edebe4, 5.69:1 sobre #f5f5f0)
+   y en oscuro #c5a46d (7.30:1 sobre #111b2e, 7.98:1 sobre
+   #0b1120): pasa AA como texto normal a cualquier tamaño. */
 .hero-specialty {
   font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 800;
   color: var(--gold);
   margin: 0 0 0.75rem;
 }
 
-/* Titular dominante: 52-64 px en escritorio, 32-38 px en móvil
-   (auditoría §4.3). */
+/* Eslogan como texto de apoyo (auditoría 03, decisión 2, V01;
+   seguimiento, decisión (c), 6 dic 2026): ya no es el titular
+   dominante; acompaña al título descriptivo en tamaño de apoyo,
+   en color de encabezado (15.79:1 en claro sobre #edebe4,
+   17.21:1 en oscuro sobre #111b2e). El h1 sigue siendo el nombre
+   («Argenis Padilla»): la jerarquía visual se logra por
+   tamaño/peso, sin cambiar la semántica del encabezado. */
 .hero-headline {
   font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  line-height: 1.12;
-  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  font-weight: 600;
   color: var(--heading);
   margin: 0 0 0.75rem;
 }
@@ -3024,10 +3021,9 @@ html[lang="en"] .project-meta::before {
 /* Decisión 9. Botón "copiar correo": mismo lenguaje visual que
    los botones secundarios del sitio; el aviso va en
    .copy-status (aria-live) junto al botón, sin mover el layout
-   al aparecer (min-height reservada). */
-.copy-email-row {
-  margin-top: 1rem;
-}
+   al aparecer (min-height reservada). (Auditoría 03, UX05: la
+   regla .copy-email-row se retiró — el botón ya no vive en un
+   párrafo aparte sino dentro del <li> del correo.) */
 
 .copy-email-btn {
   display: inline-flex;
@@ -3166,4 +3162,356 @@ html[lang="en"] .project-meta::before {
   border: 1px solid var(--border, #999);
   border-radius: 999px;
   font-size: .85rem;
+}
+
+/* ==========================================================================
+   AUDITORÍA 03 (6 dic 2026) — reglas de los lotes B2–B6, integradas por el
+   coordinador. Sin cambios de color ni de fuente: solo layout, espaciado
+   y accesibilidad, con variables existentes. El espaciado unificado (V02)
+   vive en :root / .home-section / .home-band (arriba), no aquí: la
+   especificación literal (padding-block con el token completo) duplicaba
+   el aire entre secciones (96 px móvil, 144-192 px escritorio, fuera del
+   rango 48-56 / 72-96 aprobado), así que se aplica la mitad del token
+   por lado (ver comentario del token).
+   ========================================================================== */
+
+/* B2 — Auditoría 03 (V03 tarjetas, V04 Bento).
+   Snippet para fusionar en assets/css/main.scss (lo integra el
+   coordinador; este worker NO toca main.scss directamente).
+   Sin cambios de color: solo layout y espaciado, reutilizando las
+   variables existentes. */
+
+/* V03: línea secundaria de la tarjeta — etiquetas de categoría +
+   cargo en una sola línea, bajo el título. `.card-tags` y
+   `.card-role` conservan sus estilos; aquí solo se ponen en línea
+   y se anulan sus márgenes verticales propios. */
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+  margin: 0.4rem 0 0.75rem;
+}
+
+.card-meta .card-tags {
+  margin: 0;
+}
+
+.card-meta .card-role {
+  margin: 0;
+}
+
+/* V04: línea de información complementaria de Idiomas, debajo de
+   la rejilla Bento. Mismo tratamiento que `.skills-lang` (V29):
+   texto normal, sin cursiva ni tenue — es un dato, no una
+   aclaración. */
+.bento-lang-line {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+}
+
+/* Lote B3 (auditoría 03, decisiones 7, 8 y 10): filtros de área y
+   alcance. Snippet para que el coordinador lo integre en
+   assets/css/main.scss. Sin colores nuevos: solo variables ya
+   existentes (--accent, --accent-soft, --border, --muted). */
+
+/* [hidden] debe ganar a .project-filter-bar { display: flex } de
+   main.scss: sin esta regla la barra se vería sin JS. */
+.project-filter-bar[hidden],
+.filter-empty[hidden] {
+  display: none;
+}
+
+/* Dos grupos (área y alcance) dentro de la barra. */
+.project-filter-bar .filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+
+/* UX04: objetivo táctil mínimo de 44 px (decisión 10). */
+.project-filter-bar button,
+.filter-empty button {
+  min-height: 44px;
+}
+
+/* UX04: estado seleccionado visible por borde y fondo, además de
+   aria-pressed + .is-active. Borde y fondo usan variables existentes. */
+.project-filter-bar button.is-active {
+  border-color: var(--accent);
+  border-width: 2px;
+  background: var(--accent-soft);
+}
+
+/* Contador de resultados visibles (con aria-live en el HTML). */
+.filter-count {
+  flex-basis: 100%;
+  margin: .25rem 0 0;
+  color: var(--muted);
+}
+
+/* UX02: las tarjetas filtradas se ocultan con [hidden], nunca con
+   style.display; !important gana a .project-card { display: flex }. */
+.project-card[hidden] {
+  display: none !important;
+}
+
+/* ============================================================
+   B4 — Lote B4, auditoría 03 (UX03 navegación de casos,
+   UX04 controles y foco). Snippet para el coordinador: pegar
+   al final de assets/css/main.scss (después de las reglas de
+   móvil y de .case-toc), sin cambiar ningún color ni fuente.
+   ============================================================ */
+
+/* --- UX03: índice compacto del caso (.case-toc) ---
+   No cambia los 5 enlaces ni sus anclas; solo compacta lo
+   visual: tipo un punto más pequeño, menos margen inferior y
+   dos filetes finos (var(--border), ya usado en el sitio) que
+   lo contienen como bloque. En móvil sigue envolviendo en
+   varias líneas (flex-wrap ya existe). */
+.case-toc {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-toc a {
+  font-size: 0.85rem;
+}
+
+/* --- UX04: menú móvil SIN JS ---
+   El <html> arranca con clase `no-js` (default.html) y theme.js
+   la retira al cargar. Sin JS, el botón #nav-toggle (muerto sin
+   JS) se oculta y .site-nav se muestra como el mismo panel
+   vertical que .site-nav.open (mismos valores: ancho completo
+   bajo el encabezado, fondo var(--surface), enlaces en bloque
+   con separadores). Con JS la clase desaparece antes de pintar
+   en la práctica (script con defer) y el comportamiento actual
+   no cambia: estas reglas solo aplican bajo html.no-js y su
+   especificidad (0,2,1) supera a .site-nav (0,1,0) y a
+   .site-nav.open (0,2,0) solo cuando no hay JS. */
+html.no-js .nav-toggle {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  html.no-js .site-nav {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px var(--shadow);
+    padding: 0.25rem 24px 0.5rem;
+  }
+
+  html.no-js .site-nav a {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: 1.05rem;
+  }
+
+  html.no-js .site-nav a + a {
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 480px) {
+  html.no-js .site-nav {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* === LOTE B5: BANNER DE CONSENTIMIENTO (auditoría 03, 6 dic 2026,
+   decisión 17) ===
+   Snippet para el coordinador: integrar en assets/css/main.scss.
+   Solo usa variables ya definidas (--surface, --text, --muted,
+   --border, --shadow); no cambia ningún color de la paleta.
+   El banner lo muestra assets/js/consent.js solo cuando no hay
+   elección guardada; sin JS queda oculto (hidden) y Analytics
+   no se carga. */
+
+/* El atributo hidden debe imponerse aunque otra regla ponga
+   display:flex en el banner. */
+.consent-banner[hidden] {
+  display: none;
+}
+
+.consent-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  color: var(--text);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 24px var(--shadow);
+}
+
+.consent-banner p {
+  flex: 1 1 20rem;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.consent-actions .btn {
+  min-height: 44px;
+}
+
+@media (max-width: 560px) {
+  .consent-banner {
+    padding: 1rem;
+  }
+
+  .consent-actions {
+    width: 100%;
+  }
+
+  .consent-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* Sin animación por defecto; si en el futuro se añade una
+   transición al banner, queda anulada aquí para quien prefiere
+   movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  .consent-banner,
+  .consent-banner * {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* === LOTE B5: BOTÓN COPIAR CORREO INTEGRADO (decisión 11) ===
+   El botón ya no vive en un párrafo aparte (.copy-email-row) sino
+   dentro del <li> del correo en contact.md / en/contact.md, con
+   las reglas existentes de .copy-email-btn y .copy-status.
+   No hace falta CSS nuevo: el botón es inline-flex y el aviso
+   inline-block con min-height reservada, así no mueve el layout
+   al aparecer. La regla .copy-email-row de main.scss queda sin
+   uso; se puede retirar en la limpieza de CSS (lote B6 / T01). */
+
+/* --------------------------------------------------------------------------
+   METODOLOGÍA COMO FLUJO HORIZONTAL (decisión 18 + C03, decisión 14)
+   .method-flow es la segunda clase del <ol class="method-phases">
+   de index.md y en/index.md (sección 05). Sigue siendo una lista
+   ordenada <ol> con 4 <li> (accesibilidad: el orden semántico no
+   cambia). La línea conectora es decorativa: va detrás de las
+   tarjetas (fondo opaco var(--surface)) y solo se ve en los huecos
+   entre pasos. Colores usados: var(--gold) y var(--muted), ya
+   existentes; ningún color nuevo.
+   -------------------------------------------------------------------------- */
+
+/* Base del flujo: el <ol> es el contexto de posicionado de la línea. */
+.method-flow {
+  position: relative;
+}
+
+/* Cada paso, por encima de la línea conectora. */
+.method-flow li {
+  position: relative;
+}
+
+/* Línea del entregable por fase (C03; seguimiento, decisión (e),
+   6 dic 2026: el entregable de Operación es «verificación»):
+   «Entregable: diagnóstico / diseño / construcción /
+   verificación». Mono dorada, como el número de fase.
+   Especificidad mayor que .method-phases li p para imponerse a su
+   margen y tamaño. */
+.method-flow li p.method-deliverable {
+  margin: 0.6rem 0 0;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+/* Nota breve de ciclos operativos (decisión 18): un párrafo sobrio
+   bajo el flujo; el detalle completo vive en about.md («Cómo
+   trabajo») y no se repite aquí. */
+.method-note {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Escritorio: 4 pasos en fila con la línea conectora horizontal.
+   La línea va a la altura del centro del número de fase («01»):
+   padding-top de la tarjeta (1rem) + mitad de la línea del número
+   (~0.5rem) ≈ 1.5rem desde el borde superior de la tarjeta. Al
+   estar detrás de las tarjetas, solo asoma en los 3 huecos de 1rem
+   entre pasos. */
+@media (min-width: 801px) {
+  .method-flow {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .method-flow::before {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gold);
+  }
+}
+
+/* Móvil (≤800 px): los 4 pasos se apilan en vertical y la línea
+   conectora baja en vertical por los huecos, alineada con el centro
+   del número de fase (padding-left 1.1rem + mitad del «01» en mono
+   0.8rem ≈ 1.6rem desde el borde izquierdo de la tarjeta). Cada
+   segmento mide 1rem, el hueco (gap) entre tarjetas. */
+@media (max-width: 800px) {
+  .method-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .method-flow::before {
+    display: none;
+  }
+
+  .method-flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 1.6rem;
+    top: 100%;
+    width: 2px;
+    height: 1rem;
+    background: var(--gold);
+  }
+}
+
+/* Movimiento reducido: el flujo no introduce ninguna animación ni
+   transición, así que no hay nada que anular; el bloque global
+   prefers-reduced-motion de main.scss (línea ~2047) ya anula
+   transiciones y animaciones en todo el sitio. Esta guarda explícita
+   deja el requisito cubierto aunque ese bloque cambie. */
+@media (prefers-reduced-motion: reduce) {
+  .method-flow,
+  .method-flow * {
+    transition: none;
+    animation: none;
+  }
 }

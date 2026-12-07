@@ -10,14 +10,14 @@ lang_ref: /en/
     <div class="hero-copy">
       <p class="hero-availability">Disponible para oportunidades</p>
       <h1>Argenis Padilla</h1>
-      <p class="hero-specialty">Liderazgo tecnológico — Infraestructura, datos y desarrollo</p>
+      <p class="hero-specialty">Liderazgo tecnológico para sistemas de misión crítica</p>
       <!-- Titular aprobado por Argenis el 6 dic 2026 (decisión 6, auditoría 01): «Tecnología que resuelve. Sistemas que perduran.» -->
       <p class="hero-headline">Tecnología que resuelve. Sistemas que perduran.</p>
-      <p class="hero-description">Director de Proyectos de TI. Lidero equipos y sistemas de
-      misión crítica, del diseño a la operación, con resultados medibles.</p>
+      <p class="hero-description">Busco un puesto de Director de Proyectos de TI, en remoto,
+      en México y Latinoamérica (GMT-6). Hoy soy profesor de asignatura en la Universidad UX.</p>
       <p class="hero-actions">
         <a class="btn btn-primary" href="{{ "/proyectos/" | relative_url }}">Explorar proyectos</a>
-        <a class="btn btn-secondary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV</a>
+        <a class="btn btn-secondary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV en español (PDF)</a>
       </p>
     </div>
     <figure class="hero-portrait">
@@ -34,8 +34,8 @@ lang_ref: /en/
 <ul class="metrics">
     <li class="metric"><span class="metric-label">AÑOS</span><strong>12+ años</strong><span>Desde febrero de 2014</span></li>
     <li class="metric"><span class="metric-label">OFICIALÍAS</span><strong>212</strong><span>Red estatal del Registro Civil</span></li>
-    <li class="metric"><span class="metric-label">CURP</span><strong>~150,000</strong><span>Validadas con el sistema SIRVER</span></li>
-    <li class="metric"><span class="metric-label">ESTACIONES</span><strong>9 → 83+</strong><span>Biométricas en operación</span></li>
+    <li class="metric"><span class="metric-label">CURP</span><strong>~150,000</strong><span>Validadas con el sistema SIRVER, ene–jul 2026</span></li>
+    <li class="metric"><span class="metric-label">ESTACIONES</span><strong>9 → 83+</strong><span>Biométricas en operación, ago 2025 – jul 2026</span></li>
   </ul>
 </section>
 
@@ -95,7 +95,7 @@ lang_ref: /en/
     <ul class="chips">
       {% for item in datos.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
-    <p class="bento-result">Resultado: <a href="{{ "/proyectos/05-motor-conciliacion/" | relative_url }}">Motor de conciliación</a> — ~2,500 pagos quincenales conciliados</p>
+    <p class="bento-result">Resultado: <a href="{{ "/proyectos/05-motor-conciliacion/" | relative_url }}">Motor de conciliación</a> — ~2,500 pagos quincenales conciliados, abr–oct 2022</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -105,7 +105,7 @@ lang_ref: /en/
     <ul class="chips">
       {% for item in desarrollo.items %}<li>{{ item }}</li>{% endfor %}
     </ul>
-    <p class="bento-result">Resultado: <a href="{{ "/proyectos/01-sirver/" | relative_url }}">SIRVER</a> — ~150,000 CURP validadas</p>
+    <p class="bento-result">Resultado: <a href="{{ "/proyectos/02-dispersion-nomina/" | relative_url }}">Dispersión de nómina</a> — ~50,000 pagos quincenales procesados y validados, jun 2018 – feb 2022</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -124,14 +124,10 @@ lang_ref: /en/
     </div>
     <p>Profesor de asignatura en la Universidad UX desde marzo de 2026. Imparto materias de bases de datos, sistemas operativos y servidores, soporte a las tecnologías de la información y diseño web, entre otras.</p>
   </div>
-  <div class="skill-box">
-    <div class="skill-box-head">
-      <span class="skill-icon">{% include skill-icon.html icon="globe" %}</span>
-      <h3>{{ idiomas.grupo }}</h3>
-    </div>
-    <p class="skills-lang">{{ idiomas.items[0] }}</p>
-  </div>
 </div>
+
+{% comment %} B2 (auditoría 03, V04): Idiomas ya no es baldosa del Bento; queda como línea de información complementaria debajo de la rejilla, con el mismo texto de los datos. {% endcomment %}
+<p class="bento-lang-line">{{ idiomas.items[0] }}</p>
 
 <p><a class="btn btn-secondary btn-small" href="{{ "/sobre-mi/" | relative_url }}">Más sobre mí {% include arrow.html dir="right" %}</a></p>
 </div>
@@ -156,19 +152,14 @@ lang_ref: /en/
 
 ## Metodología
 
-<ol class="method-phases">
-<li><strong>Análisis</strong><p>Diagnóstico del problema y del alcance: qué se necesita resolver y con qué datos se cuenta.</p></li>
-<li><strong>Diseño</strong><p>Diseño de la solución y de la estructura de datos antes de escribir código.</p></li>
-<li><strong>Implementación</strong><p>Construcción del sistema en tareas independientes que se unen al final para completar el trabajo.</p></li>
-<li><strong>Operación</strong><p>Verificación de los resultados y operación del sistema en producción.</p></li>
+<ol class="method-phases method-flow">
+<li><strong>Análisis</strong><p>Diagnóstico del problema y del alcance: qué se necesita resolver y con qué datos se cuenta.</p><p class="method-deliverable">Entregable: diagnóstico</p></li>
+<li><strong>Diseño</strong><p>Diseño de la solución y de la estructura de datos antes de escribir código.</p><p class="method-deliverable">Entregable: diseño</p></li>
+<li><strong>Implementación</strong><p>Construcción del sistema en tareas independientes que se unen al final para completar el trabajo.</p><p class="method-deliverable">Entregable: construcción</p></li>
+<li><strong>Operación</strong><p>Verificación de los resultados y operación del sistema en producción.</p><p class="method-deliverable">Entregable: verificación</p></li>
 </ol>
 
-Trabajo por fases y por tareas, con ciclos claros y entregas que se unen
-al final. En SESVER trabajábamos en ciclos operativos de 10 días: Nómina
-entregaba los archivos cada 10 días y teníamos 10 días para la
-conciliación. En Registro Civil se asignaban 3–4 tareas por semana a
-cada miembro del equipo; las tareas eran independientes y al entregar
-se unían para terminar la tarea principal.
+<p class="method-note">En la práctica, los ciclos son operativos: en SESVER trabajábamos en ciclos de 10 días —Nómina entregaba los archivos cada 10 días y teníamos 10 días para la conciliación— y en Registro Civil se asignaban 3–4 tareas por semana a cada miembro del equipo.</p>
 </section>
 
 <section class="home-section" markdown="1">
@@ -232,10 +223,10 @@ Profesor de asignatura en la Universidad UX desde marzo de 2026.
 
 <div class="cta-card" markdown="1">
 
-¿Tienes una vacante o un proyecto en mente? Escríbeme.
+Busco un puesto de Director de Proyectos de TI, en remoto, en México y Latinoamérica. Si tienes una vacante o un proyecto de ese tipo en mente, hablemos.
 
 [Escríbeme](mailto:argenispadill@proton.me){: .btn .btn-primary}
-[Descargar CV (PDF)]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-panel}
+[Descargar CV en español (PDF)]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-panel}
 
 </div>
 </div>

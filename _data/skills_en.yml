@@ -9,7 +9,6 @@
     - Vendor and budget management
     - Technical assessments and expert reports
     - Business continuity and recovery of critical services
-    - Direct reporting to executive leadership
 
 - grupo: Data and BI
   icon: database
@@ -19,7 +18,6 @@
     - Entity-relationship (ER) modeling and ETL
     - Statistical dashboards and Business Intelligence
     - Data reconciliation and information auditing
-    - Power BI, Python, R, statistics
 
 - grupo: Infrastructure
   icon: server
@@ -29,7 +27,6 @@
     - Perimeter firewalls, Fortinet and Cisco
     - Physical and virtual servers, Hyper-V, VMware
     - Backups and Clonezilla
-    - Structured cabling (Cat 6, RJ45)
 
 - grupo: Development and Backend
   icon: code
@@ -38,7 +35,6 @@
     - REST APIs and JSON
     - Backend and systems development from scratch
     - Systems and requirements analysis
-    - TypeScript + React (personal project Learn English)
     - Rust + Axum (personal project Learn English)
 
 - grupo: Applied AI and Knowledge Management (home lab / personal)

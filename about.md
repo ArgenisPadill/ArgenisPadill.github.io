@@ -11,7 +11,7 @@ lang_ref: /en/about/
 <div class="about-intro">
 <img class="about-photo" src="{{ "/assets/images/profile-editorial.jpg" | relative_url }}" alt="Foto de Argenis Alain Gustavo Padilla Córdoba">
 <div>
-<p>Soy Director de Proyectos de TI, con más de 12 años de experiencia formal en TI desde febrero de 2014. He dirigido el área de tecnología de una dependencia estatal con 212 oficialías, un equipo de 5 personas y sistemas de misión crítica, y he desarrollado desde cero sistemas de nómina y conciliación fiscal que procesan decenas de miles de pagos.</p>
+<p>Busco un puesto de Director de Proyectos de TI. Tengo más de 12 años de experiencia formal en TI desde febrero de 2014. He dirigido el área de tecnología de una dependencia estatal con 212 oficialías, un equipo de 5 personas y sistemas de misión crítica, y he desarrollado desde cero sistemas de nómina y conciliación fiscal que procesan decenas de miles de pagos.</p>
 
 <p>Mi trabajo es de entrega: coordinar equipos, proveedores y presupuestos, cuidar la continuidad operativa y dejar sistemas que sigan funcionando después de la entrega.</p>
 </div>
@@ -55,13 +55,11 @@ certificación. Con dudas uso traductores.
 <div class="edu-card">
 <p><strong>Maestría en Ciencia de Datos para Negocios</strong></p>
 <p>Universidad Tecnológica Latinoamericana en Línea (UTEL)</p>
-<p><span class="edu-period">Cédula profesional 14642098</span></p>
 <p>Equivalencia en EE. UU.: Master of Science in Business Analytics — evaluación de Josef Silny & Associates, Inc.</p>
 </div>
 <div class="edu-card">
 <p><strong>Licenciatura en Ingeniería en Tecnologías y Sistemas de Información</strong></p>
 <p>Universidad del Valle de México (UVM)</p>
-<p><span class="edu-period">Cédula profesional 12743215</span></p>
 </div>
 </div>
 
@@ -106,6 +104,6 @@ Vivo en Xalapa, Veracruz, México.
 ¿Tienes una vacante o un proyecto en mente? Escríbeme.
 
 [Escríbeme](mailto:argenispadill@proton.me){: .btn .btn-primary}
-[Descargar CV (PDF)]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-panel}
+[Descargar CV en español (PDF)]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-panel}
 
 </div>

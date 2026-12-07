@@ -25,8 +25,8 @@
     - titulo: "Disaster Recovery and Stabilization of Critical Infrastructure"
       url: /en/projects/04-disaster-recovery/
   logros:
-    - "SIRVER system and validation of approximately <strong>150,000</strong> CURP across <strong>212</strong> civil registry offices."
-    - "Statewide biometric rollout: from <strong>9 to 83+</strong> stations."
+    - "SIRVER system and validation of approximately <strong>150,000</strong> CURP across <strong>212</strong> civil registry offices, Jan–Jul 2026."
+    - "Statewide biometric rollout: from <strong>9 to 83+</strong> stations, Aug 2025 – Jul 2026."
     - "SID registry audit: from <strong>2,000 to 1,350</strong> document-controlled accounts."
     - Active Directory recovery with Clonezilla, zero data loss.
 
@@ -49,7 +49,7 @@
     - titulo: "Financial Reconciliation Engine"
       url: /en/projects/05-motor-conciliacion/
   logros:
-    - "Automation of the reconciliation of approximately <strong>2,500</strong> biweekly payroll and ISR payments."
+    - "Automation of the reconciliation of approximately <strong>2,500</strong> biweekly payroll and ISR payments, Apr–Oct 2022."
     - "ISR collection: approximately <strong>$2 million</strong> per year; <strong>$22.4 million</strong> MXN in total accumulated."
 
 - puesto: Programmer / Database Administrator
@@ -57,13 +57,13 @@
   periodo: May 2018 – Mar 2022
   anio: 2018
   alcance: Payments Systematization area, 20 hospitals, 30 users
-  resultado: "Processing and validation of approximately <strong>50,000</strong> biweekly payments for <strong>16</strong> payrolls."
+  resultado: "Processing and validation of approximately <strong>50,000</strong> biweekly payments for <strong>16</strong> payrolls, Jun 2018 – Feb 2022."
   casos:
     - titulo: "Payroll Disbursement and Tax Reconciliation"
       url: /en/projects/02-dispersion-nomina/
   logros:
     - "Design and development from scratch, with another programmer, of <strong>3</strong> mission-critical systems: Payroll Disbursement, ISR Reconciliation and Payroll Reporting."
-    - "Processing and validation of approximately <strong>50,000</strong> biweekly payments for <strong>16</strong> payrolls."
+    - "Processing and validation of approximately <strong>50,000</strong> biweekly payments for <strong>16</strong> payrolls, Jun 2018 – Feb 2022."
 
 - puesto: Technical Support and Infrastructure Specialist
   organizacion: Secretaría de Desarrollo Social (SEDESOL) Federal — Delegación Veracruz

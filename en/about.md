@@ -11,7 +11,7 @@ lang_ref: /sobre-mi/
 <div class="about-intro">
 <img class="about-photo" src="{{ "/assets/images/profile-editorial.jpg" | relative_url }}" alt="Photo of Argenis Alain Gustavo Padilla Córdoba">
 <div>
-<p>I'm an IT Project Director, with over 12 years of formal IT experience since February 2014. I have led the technology area of a state agency with 212 civil registry offices, a team of 5 people and mission-critical systems, and I have built from scratch payroll and tax reconciliation systems that process tens of thousands of payments.</p>
+<p>I'm looking for an IT Project Director role. I have over 12 years of formal IT experience since February 2014. I have led the technology area of a state agency with 212 civil registry offices, a team of 5 people and mission-critical systems, and I have built from scratch payroll and tax reconciliation systems that process tens of thousands of payments.</p>
 
 <p>My work is about delivery: coordinating teams, vendors and budgets, looking after business continuity, and leaving systems that keep working after handover.</p>
 </div>
@@ -55,13 +55,11 @@ certification. When in doubt I use translators.
 <div class="edu-card">
 <p><strong>Master's in Data Science for Business</strong></p>
 <p>Universidad Tecnológica Latinoamericana en Línea (UTEL)</p>
-<p><span class="edu-period">Professional license 14642098</span></p>
 <p>U.S. equivalence: Master of Science in Business Analytics — evaluated by Josef Silny & Associates, Inc.</p>
 </div>
 <div class="edu-card">
 <p><strong>Bachelor's Degree in Information Technology and Systems Engineering</strong></p>
 <p>Universidad del Valle de México (UVM)</p>
-<p><span class="edu-period">Professional license 12743215</span></p>
 </div>
 </div>
 
@@ -106,6 +104,6 @@ I live in Xalapa, Veracruz, Mexico.
 Do you have a vacancy or a project in mind? Write to me.
 
 [Write to me](mailto:argenispadill@proton.me){: .btn .btn-primary}
-[Download CV (PDF)]({{ "/assets/files/cv-en.pdf" | relative_url }}){: .btn .btn-panel}
+[Download CV in English (PDF)]({{ "/assets/files/cv-en.pdf" | relative_url }}){: .btn .btn-panel}
 
 </div>

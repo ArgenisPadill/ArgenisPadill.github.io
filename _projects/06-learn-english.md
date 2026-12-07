@@ -1,5 +1,6 @@
 ---
 title: "Learn English"
+short_title: "Learn English"
 org: "Proyecto personal"
 year: "2026 – actualidad"
 date: 2026-11-01
@@ -12,7 +13,7 @@ metrics:
   - { value: "20", label: "Palabras del diccionario inglés–español" }
 motif: "book"
 featured: true
-category: personal
+categories: [desarrollo]
 scope: personal
 related: ["01-sirver", "02-dispersion-nomina"]
 lang: es

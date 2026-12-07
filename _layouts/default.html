@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'es' }}">
+<html lang="{{ page.lang | default: site.lang | default: 'es' }}" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,11 @@
     // versión anterior respetaba prefers-color-scheme: light y la
     // verificación de escritorio abrió en claro en primera carga.
     (function () {
+      // Auditoría 03, B4 (UX04): sin JS el <html> conserva la clase
+      // no-js y el menú móvil se muestra como lista (CSS); con JS se
+      // retira aquí, antes del primer pintado, para no ver un instante
+      // el panel abierto. theme.js también la retira al cargar.
+      document.documentElement.classList.remove("no-js");
       try {
         var saved = window.localStorage.getItem("portfolio-theme");
         var theme = saved || "dark";
@@ -21,15 +26,13 @@
       }
     })();
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MZQ6MXT3LG"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-MZQ6MXT3LG');
-  </script>
+  <!-- Consentimiento de Analytics (auditoría 03, 6 dic 2026, decisión 17):
+       Google Analytics (G-MZQ6MXT3LG) NO se carga aquí. Lo carga
+       assets/js/consent.js solo si el visitante acepta el aviso de
+       cookies (preferencia guardada en localStorage como
+       "portfolio-consent": "granted" | "denied"); sin aceptación no
+       se carga nada de Analytics. El banner vive antes de </body>. -->
+  <script src="{{ "/assets/js/consent.js" | relative_url }}" defer></script>
   {% seo %}
   {% if page.lang_ref %}
   <link rel="alternate" hreflang="{{ page.lang | default: 'es' }}" href="{{ page.url | absolute_url }}">
@@ -52,5 +55,12 @@
   <button id="back-to-top" class="back-to-top" type="button" aria-label="{% if page.lang == 'en' %}Back to top{% else %}Volver arriba{% endif %}">{% include arrow.html dir="up" %}</button>
   <script src="{{ "/assets/js/theme.js" | relative_url }}" defer></script>
   <script src="{{ "/assets/js/copy-email.js" | relative_url }}" defer></script>
+  <div class="consent-banner" id="consent-banner" hidden role="region" aria-label="{% if page.lang == 'en' %}Cookie notice{% else %}Aviso de cookies{% endif %}">
+    <p>{% if page.lang == 'en' %}This site uses Google Analytics to count visits and page views. You can accept or decline; without your acceptance it does not load.{% else %}Este sitio usa Google Analytics para contar visitas y páginas vistas. Puedes aceptar o rechazar; sin tu aceptación no se carga.{% endif %}</p>
+    <div class="consent-actions">
+      <button type="button" id="consent-accept" class="btn btn-primary">{% if page.lang == 'en' %}Accept{% else %}Aceptar{% endif %}</button>
+      <button type="button" id="consent-decline" class="btn btn-panel">{% if page.lang == 'en' %}Decline{% else %}Rechazar{% endif %}</button>
+    </div>
+  </div>
 </body>
 </html>

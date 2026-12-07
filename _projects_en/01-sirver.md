@@ -1,5 +1,6 @@
 ---
 title: "SIRVER — Mass CURP Validation"
+short_title: "SIRVER"
 org: "Dirección General del Registro Civil del Estado de Veracruz"
 year: "Jan – Jul 2026"
 date: 2026-01-01
@@ -7,12 +8,12 @@ role: "Head of Information Technology"
 scale: "212 civil registry offices · Team of 5"
 tech: ["Databases", "Bulk processing", "SQL", "Document control"]
 metrics:
-  - { value: "~150,000", label: "CURP validated" }
+  - { value: "~150,000", label: "CURP validated, Jan–Jul 2026" }
   - { value: "212", label: "Civil registry offices reached" }
   - { value: "5", label: "People on the IT team" }
 motif: "network"
 featured: true
-category: desarrollo
+categories: [desarrollo, datos]
 scope: institucional
 related: ["02-dispersion-nomina", "03-despliegue-biometrico"]
 lang: en

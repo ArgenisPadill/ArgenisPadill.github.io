@@ -1,3 +1,14 @@
+// B4 (auditoría 03, UX04): menú móvil sin JS. El <html> arranca con
+// clase `no-js` (puesta en default.html); en cuanto corre este
+// script se retira, así el CSS solo muestra el menú como lista
+// vertical cuando de verdad no hay JS. Va primero y no depende de
+// ningún otro bloque: aunque otro IIFE retorne antes, la clase ya
+// quedó retirada.
+(function () {
+  "use strict";
+  document.documentElement.classList.remove("no-js");
+})();
+
 // Reveal al hacer scroll (V52, lote 6): fundido + subida de 12 px al
 // entrar en pantalla, una sola vez por elemento. El JS añade la clase
 // `reveal` a cada objetivo y `js-reveal` a <html>; el estado oculto

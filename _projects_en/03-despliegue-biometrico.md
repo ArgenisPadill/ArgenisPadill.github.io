@@ -1,5 +1,6 @@
 ---
 title: "Statewide Biometric Rollout"
+short_title: "Biometric Rollout"
 org: "Dirección General del Registro Civil del Estado de Veracruz"
 year: "Aug 2025 – Jul 2026"
 date: 2025-08-01
@@ -7,11 +8,11 @@ role: "Head of Information Technology"
 scale: "Statewide network · 83 stations"
 tech: ["Biometrics", "RENAPO", "LAN/VLAN", "Structured cabling"]
 metrics:
-  - { value: "9 → 83+", label: "Biometric stations in operation" }
+  - { value: "9 → 83+", label: "Biometric stations in operation, Aug 2025 – Jul 2026" }
   - { value: "83", label: "Biometric stations acquired" }
 motif: "fingerprint"
 featured: true
-category: infraestructura
+categories: [infraestructura]
 scope: institucional
 related: ["04-disaster-recovery", "01-sirver"]
 lang: en

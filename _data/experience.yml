@@ -24,8 +24,8 @@
     - titulo: "Disaster Recovery y estabilización de infraestructura crítica"
       url: /proyectos/04-disaster-recovery/
   logros:
-    - "Sistema SIRVER y validación de aproximadamente <strong>150,000</strong> CURP en <strong>212</strong> oficialías."
-    - "Despliegue biométrico estatal: de <strong>9 a 83+</strong> estaciones."
+    - "Sistema SIRVER y validación de aproximadamente <strong>150,000</strong> CURP en <strong>212</strong> oficialías, ene–jul 2026."
+    - "Despliegue biométrico estatal: de <strong>9 a 83+</strong> estaciones, ago 2025 – jul 2026."
     - "Auditoría del padrón SID: de <strong>2,000 a 1,350</strong> cuentas controladas documentalmente."
     - Recuperación de Active Directory con Clonezilla, cero pérdida de datos.
 
@@ -48,7 +48,7 @@
     - titulo: "Motor de conciliación financiera"
       url: /proyectos/05-motor-conciliacion/
   logros:
-    - "Automatización de la conciliación de aproximadamente <strong>2,500</strong> pagos quincenales de nómina e ISR."
+    - "Automatización de la conciliación de aproximadamente <strong>2,500</strong> pagos quincenales de nómina e ISR, abr–oct 2022."
     - "Recaudación de ISR: aproximadamente <strong>$2 millones</strong> anuales; <strong>$22.4 millones</strong> MXN en total acumulado."
 
 - puesto: Programador / Administrador de Bases de Datos
@@ -56,13 +56,13 @@
   periodo: may 2018 – mar 2022
   anio: 2018
   alcance: Área de Sistematización de Pagos, 20 hospitales, 30 usuarios
-  resultado: "Procesamiento y validación de aproximadamente <strong>50,000</strong> pagos quincenales para <strong>16</strong> nóminas."
+  resultado: "Procesamiento y validación de aproximadamente <strong>50,000</strong> pagos quincenales para <strong>16</strong> nóminas, jun 2018 – feb 2022."
   casos:
     - titulo: "Dispersión de nómina y conciliación fiscal"
       url: /proyectos/02-dispersion-nomina/
   logros:
     - "Diseño y desarrollo desde cero, con otro programador, de <strong>3</strong> sistemas de misión crítica: Dispersión de Nómina, Conciliación de ISR y Reportes de Nómina."
-    - "Procesamiento y validación de aproximadamente <strong>50,000</strong> pagos quincenales para <strong>16</strong> nóminas."
+    - "Procesamiento y validación de aproximadamente <strong>50,000</strong> pagos quincenales para <strong>16</strong> nóminas, jun 2018 – feb 2022."
 
 - puesto: Especialista en Soporte Técnico e Infraestructura
   organizacion: Secretaría de Desarrollo Social (SEDESOL) Federal — Delegación Veracruz

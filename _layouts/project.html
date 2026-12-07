@@ -14,7 +14,7 @@ layout: default
     <ol>
       <li><a href="{{ "/en/" | relative_url }}">Home</a></li>
       <li><a href="{{ "/en/projects/" | relative_url }}">Projects</a></li>
-      <li aria-current="page">Case</li>
+      <li aria-current="page">{{ page.short_title | default: page.title }}</li>
     </ol>
   </nav>
   {% else %}
@@ -22,14 +22,9 @@ layout: default
     <ol>
       <li><a href="{{ "/" | relative_url }}">Inicio</a></li>
       <li><a href="{{ "/proyectos/" | relative_url }}">Proyectos</a></li>
-      <li aria-current="page">Caso</li>
+      <li aria-current="page">{{ page.short_title | default: page.title }}</li>
     </ol>
   </nav>
-  {% endif %}
-  {% if page.lang == "en" %}
-  <p class="case-back-top"><a href="{{ "/en/projects/" | relative_url }}">{% include arrow.html dir="left" %} Back to all case studies</a></p>
-  {% else %}
-  <p class="case-back-top"><a href="{{ "/proyectos/" | relative_url }}">{% include arrow.html dir="left" %} Volver a todos los estudios de caso</a></p>
   {% endif %}
   <header>
     {% if page.metrics %}
@@ -174,11 +169,6 @@ layout: default
     {% else %}
     <a class="case-nav-prev" href="{{ "/proyectos/" | relative_url }}">{% include arrow.html dir="left" %} Ver todos los proyectos</a>
     {% endif %}
-    {% if page.lang == "en" %}
-    <a class="case-nav-all" href="{{ "/en/projects/" | relative_url }}">{% include arrow.html dir="left" %} Back to all case studies</a>
-    {% else %}
-    <a class="case-nav-all" href="{{ "/proyectos/" | relative_url }}">{% include arrow.html dir="left" %} Volver a todos los estudios de caso</a>
-    {% endif %}
   </nav>
 
   {% comment %}
@@ -219,15 +209,13 @@ layout: default
   {% endcomment %}
   <section class="case-cta" aria-labelledby="case-cta-heading">
     {% if page.lang == "en" %}
-    <h2 id="case-cta-heading">Have a project in mind? Write to me.</h2>
-    <p><a href="mailto:argenispadill@proton.me">argenispadill@proton.me</a></p>
+    <h2 id="case-cta-heading">Let's talk about this kind of project</h2>
+    <p><a href="mailto:argenispadill@proton.me">argenispadill@proton.me</a> <button type="button" class="copy-email-btn" data-email="argenispadill@proton.me">Copy email</button> <span class="copy-status" aria-live="polite"></span></p>
     <p><a href="{{ "/en/contact/" | relative_url }}">Contact</a></p>
-    <p><button type="button" class="copy-email-btn" data-email="argenispadill@proton.me">Copy email</button> <span class="copy-status" aria-live="polite"></span></p>
     {% else %}
-    <h2 id="case-cta-heading">¿Tienes un proyecto en mente? Escríbeme.</h2>
-    <p><a href="mailto:argenispadill@proton.me">argenispadill@proton.me</a></p>
+    <h2 id="case-cta-heading">Hablemos de este tipo de proyecto</h2>
+    <p><a href="mailto:argenispadill@proton.me">argenispadill@proton.me</a> <button type="button" class="copy-email-btn" data-email="argenispadill@proton.me">Copiar correo</button> <span class="copy-status" aria-live="polite"></span></p>
     <p><a href="{{ "/contacto/" | relative_url }}">Contacto</a></p>
-    <p><button type="button" class="copy-email-btn" data-email="argenispadill@proton.me">Copiar correo</button> <span class="copy-status" aria-live="polite"></span></p>
     {% endif %}
   </section>
 </article>

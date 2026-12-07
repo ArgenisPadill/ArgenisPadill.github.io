@@ -1,36 +1,157 @@
-/* Lote A4 (auditoría 02, decisión 11): filtros ligeros de la página
-   de proyectos, solo del lado del cliente.
-   - Sin JS se ven todos los casos (los botones no hacen nada).
-   - Con JS, filtrar no recarga la página ni cambia enlaces ni URLs.
-   - Las tarjetas llevan data-category en _includes/project-card.html;
-     los botones llevan data-filter en projects.md / en/projects.md.
-   - Se usa style.display (no el atributo hidden): en escritorio
-     .project-card tiene display:flex en main.scss y eso anularía
-     la regla [hidden] del navegador. */
+/* Lote B3 (auditoría 03, decisiones 7, 8 y 10): filtros de área y
+   alcance de la página de proyectos, solo del lado del cliente.
+   - Sin JS la barra de filtros lleva [hidden] y se ven los 6 casos;
+     este script no oculta nada antes de inicializarse.
+   - Con JS, al inicializarse retira [hidden] de la barra, lee el
+     estado de la URL (?area=…&scope=…), lo aplica y lo restaura con
+     popstate (volver atrás/adelante). Al filtrar, actualiza la URL
+     con history.pushState, sin recargar.
+   - area=all / scope=all = sin filtro y no se escriben en la URL
+     (se limpian). Valores no válidos en la URL se ignoran (all).
+   - Las tarjetas llevan data-categories (áreas separadas por espacio)
+     y data-scope en _includes/project-card.html; se ocultan con el
+     atributo [hidden], nunca con style.display. El CSS con
+     display:none !important lo aporta el coordinador (main.scss).
+   - El botón activo de cada grupo lleva aria-pressed="true" y la
+     clase is-active. El contador y el mensaje de cero resultados
+     llevan aria-live="polite". */
 (function () {
+  "use strict";
+
+  var VALID_AREAS = ["all", "infraestructura", "datos", "desarrollo"];
+  var VALID_SCOPES = ["all", "institucional", "personal"];
+
   var bar = document.querySelector("[data-project-filters]");
   if (!bar) {
     return;
   }
-  var buttons = bar.querySelectorAll("[data-filter]");
-  var cards = document.querySelectorAll("[data-category]");
+  var grid = document.querySelector(".projects-grid");
+  var cards = grid
+    ? grid.querySelectorAll("[data-categories], [data-category]")
+    : [];
+  var areaButtons = bar.querySelectorAll('[data-filter-group="area"]');
+  var scopeButtons = bar.querySelectorAll('[data-filter-group="scope"]');
+  var countEl = bar.querySelector("[data-filter-count]");
+  var emptyEl = document.querySelector("[data-filter-empty]");
+  var resetButton = document.querySelector("[data-filter-reset]");
 
-  function apply(filter) {
-    cards.forEach(function (card) {
-      var show = filter === "all" ||
-        card.getAttribute("data-category") === filter;
-      card.style.display = show ? "" : "none";
-    });
+  var lang = (document.documentElement.lang || "es").slice(0, 2);
+  var isEnglish = lang === "en";
+
+  var state = { area: "all", scope: "all" };
+
+  function isValid(value, validValues) {
+    return validValues.indexOf(value) !== -1;
+  }
+
+  function readStateFromURL() {
+    var params = new URLSearchParams(window.location.search);
+    var area = params.get("area");
+    var scope = params.get("scope");
+    return {
+      area: isValid(area, VALID_AREAS) ? area : "all",
+      scope: isValid(scope, VALID_SCOPES) ? scope : "all"
+    };
+  }
+
+  function writeStateToURL() {
+    var params = new URLSearchParams();
+    if (state.area !== "all") {
+      params.set("area", state.area);
+    }
+    if (state.scope !== "all") {
+      params.set("scope", state.scope);
+    }
+    var query = params.toString();
+    var url = window.location.pathname + (query ? "?" + query : "");
+    window.history.pushState(null, "", url);
+  }
+
+  function cardMatches(card) {
+    var categories = (card.getAttribute("data-categories") ||
+      card.getAttribute("data-category") || "")
+      .split(/\s+/)
+      .filter(function (value) { return value !== ""; });
+    var scope = card.getAttribute("data-scope") || "";
+    var areaOk = state.area === "all" ||
+      categories.indexOf(state.area) !== -1;
+    var scopeOk = state.scope === "all" || scope === state.scope;
+    return areaOk && scopeOk;
+  }
+
+  function syncButtons(buttons, activeValue) {
     buttons.forEach(function (button) {
-      var active = button.getAttribute("data-filter") === filter;
+      var active = button.getAttribute("data-filter") === activeValue;
       button.setAttribute("aria-pressed", active ? "true" : "false");
       button.classList.toggle("is-active", active);
     });
   }
 
-  buttons.forEach(function (button) {
+  function apply() {
+    var visible = 0;
+    cards.forEach(function (card) {
+      var show = cardMatches(card);
+      card.hidden = !show;
+      if (show) {
+        visible += 1;
+      }
+    });
+    syncButtons(areaButtons, state.area);
+    syncButtons(scopeButtons, state.scope);
+    if (countEl) {
+      countEl.textContent = isEnglish
+        ? visible + " of " + cards.length + " case studies"
+        : visible + " de " + cards.length + " estudios de caso";
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible !== 0;
+    }
+  }
+
+  function setFilter(group, value, push) {
+    if (group === "area" && isValid(value, VALID_AREAS)) {
+      state.area = value;
+    } else if (group === "scope" && isValid(value, VALID_SCOPES)) {
+      state.scope = value;
+    } else {
+      return;
+    }
+    apply();
+    if (push) {
+      writeStateToURL();
+    }
+  }
+
+  areaButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      apply(button.getAttribute("data-filter"));
+      setFilter("area", button.getAttribute("data-filter"), true);
     });
   });
+
+  scopeButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      setFilter("scope", button.getAttribute("data-filter"), true);
+    });
+  });
+
+  if (resetButton) {
+    resetButton.addEventListener("click", function () {
+      state.area = "all";
+      state.scope = "all";
+      apply();
+      writeStateToURL();
+    });
+  }
+
+  window.addEventListener("popstate", function () {
+    state = readStateFromURL();
+    apply();
+  });
+
+  /* Inicialización: aplicar el estado de la URL y solo entonces
+     mostrar los controles. Sin JS la barra sigue [hidden] y los
+     6 casos visibles. */
+  state = readStateFromURL();
+  apply();
+  bar.removeAttribute("hidden");
 })();

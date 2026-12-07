@@ -1,5 +1,6 @@
 ---
 title: "Motor de conciliación financiera"
+short_title: "Motor de conciliación"
 org: "H. Ayuntamiento de Xalapa — Ejecución Fiscal"
 year: "abr – oct 2022"
 date: 2022-04-01
@@ -12,7 +13,7 @@ metrics:
   - { value: "$22.4M", label: "MXN de ISR recaudado en total acumulado" }
 motif: "ledger-check"
 featured: true
-category: datos
+categories: [datos]
 scope: institucional
 related: ["02-dispersion-nomina", "01-sirver"]
 lang: es

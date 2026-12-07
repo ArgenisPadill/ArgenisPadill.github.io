@@ -1,5 +1,6 @@
 ---
 title: "Dispersión de nómina y conciliación fiscal"
+short_title: "Dispersión de nómina"
 org: "Servicios de Salud de Veracruz (SESVER)"
 year: "jun 2018 – feb 2022"
 date: 2018-06-01
@@ -12,7 +13,7 @@ metrics:
   - { value: "$3M", label: "MXN mensuales de ISR validados, aproximadamente" }
 motif: "ledger-fan"
 featured: true
-category: datos
+categories: [datos]
 scope: institucional
 related: ["05-motor-conciliacion", "01-sirver"]
 lang: es

@@ -9,27 +9,38 @@ lang_ref: /proyectos/
 # Case studies
 
 {% comment %}
-  Lote A4 (auditoría 02, decisión 11): light category filters.
-  Without JS all cases are shown; with JS, assets/js/project-filters.js
-  filters without reloading and without changing links or URLs. The
-  styles (.project-filter-bar, .card-tags) live in
+  Lote B3 (auditoría 03, decisiones 7, 8 y 10): filters by area and
+  scope. Without JS the bar carries [hidden] and all 6 cases are shown;
+  with JS, assets/js/project-filters.js removes [hidden], filters
+  without reloading and saves the state in the URL (?area=…&scope=…).
+  The styles (.project-filter-bar, .card-tags) live in
   assets/css/main.scss (lote A6), so the tags are styled on the home
-  page too.
+  page too. The SineOS lab ("Other project") stays outside the
+  filtered catalogue: the filters only affect the 6 cards in the grid.
 {% endcomment %}
 
-<div class="project-filter-bar" data-project-filters role="group" aria-label="Filter by category">
-  <button type="button" data-filter="all" aria-pressed="true" class="is-active">All</button>
-  <button type="button" data-filter="infraestructura" aria-pressed="false">Infrastructure</button>
-  <button type="button" data-filter="datos" aria-pressed="false">Data</button>
-  <button type="button" data-filter="desarrollo" aria-pressed="false">Development</button>
-  <button type="button" data-filter="personal" aria-pressed="false">Personal</button>
+<div class="project-filter-bar" data-project-filters role="group" aria-label="Filter case studies" hidden>
+  <div class="filter-group" role="group" aria-label="Area">
+    <button type="button" data-filter-group="area" data-filter="all" aria-pressed="true" class="is-active">All</button>
+    <button type="button" data-filter-group="area" data-filter="infraestructura" aria-pressed="false">Infrastructure</button>
+    <button type="button" data-filter-group="area" data-filter="datos" aria-pressed="false">Data</button>
+    <button type="button" data-filter-group="area" data-filter="desarrollo" aria-pressed="false">Development</button>
+  </div>
+  <div class="filter-group" role="group" aria-label="Scope">
+    <button type="button" data-filter-group="scope" data-filter="all" aria-pressed="true" class="is-active">All</button>
+    <button type="button" data-filter-group="scope" data-filter="institucional" aria-pressed="false">Institutional</button>
+    <button type="button" data-filter-group="scope" data-filter="personal" aria-pressed="false">Personal</button>
+  </div>
+  <p class="filter-count" data-filter-count aria-live="polite">6 of 6 case studies</p>
 </div>
+
+<p class="filter-empty" data-filter-empty aria-live="polite" hidden>No case studies match these filters. <button type="button" data-filter-reset>Reset filters</button></p>
 
 {% assign ordered = site.projects_en | sort: "path" %}
 <div class="projects-grid">
 {% for project in ordered %}
-  {% assign odd = forloop.index | modulo: 2 %}
-  {% if odd == 1 %}
+  {% comment %} B2 (auditoría 03, V03): the large editorial card is only for SIRVER. {% endcomment %}
+  {% if project.url contains "01-sirver" %}
   {% include project-card.html project=project featured=true %}
   {% else %}
   {% include project-card.html project=project %}

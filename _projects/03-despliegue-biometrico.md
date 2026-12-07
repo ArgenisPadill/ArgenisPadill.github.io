@@ -1,5 +1,6 @@
 ---
 title: "Despliegue biométrico estatal"
+short_title: "Despliegue biométrico"
 org: "Dirección General del Registro Civil del Estado de Veracruz"
 year: "ago 2025 – jul 2026"
 date: 2025-08-01
@@ -7,11 +8,11 @@ role: "Jefe de Tecnologías de la Información"
 scale: "Red estatal · 83 estaciones"
 tech: ["Biometría", "RENAPO", "LAN/VLAN", "Cableado estructurado"]
 metrics:
-  - { value: "9 → 83+", label: "Estaciones biométricas en operación" }
+  - { value: "9 → 83+", label: "Estaciones biométricas en operación, ago 2025 – jul 2026" }
   - { value: "83", label: "Estaciones biométricas adquiridas" }
 motif: "fingerprint"
 featured: true
-category: infraestructura
+categories: [infraestructura]
 scope: institucional
 related: ["04-disaster-recovery", "01-sirver"]
 lang: es

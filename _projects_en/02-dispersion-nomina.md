@@ -1,5 +1,6 @@
 ---
 title: "Payroll Disbursement and Tax Reconciliation"
+short_title: "Payroll Disbursement"
 org: "Servicios de Salud de Veracruz (SESVER)"
 year: "Jun 2018 – Feb 2022"
 date: 2018-06-01
@@ -12,7 +13,7 @@ metrics:
   - { value: "$3M", label: "Monthly MXN of ISR validated, approximately" }
 motif: "ledger-fan"
 featured: true
-category: datos
+categories: [datos]
 scope: institucional
 related: ["05-motor-conciliacion", "01-sirver"]
 lang: en

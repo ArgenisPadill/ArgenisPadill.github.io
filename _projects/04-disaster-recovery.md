@@ -1,5 +1,6 @@
 ---
 title: "Disaster Recovery y estabilización de infraestructura crítica"
+short_title: "Disaster Recovery"
 org: "Dirección General del Registro Civil del Estado de Veracruz"
 year: "jun – ago 2025"
 date: 2025-06-01
@@ -11,7 +12,7 @@ metrics:
   - { value: "60", label: "Equipos afectados por el corte de fibra resuelto" }
 motif: "server"
 featured: true
-category: infraestructura
+categories: [infraestructura]
 scope: institucional
 related: ["03-despliegue-biometrico", "01-sirver"]
 lang: es

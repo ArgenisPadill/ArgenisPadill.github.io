@@ -8,7 +8,6 @@
     - Gestión de proveedores y presupuestos
     - Elaboración de dictámenes técnicos
     - Continuidad operativa y recuperación de servicios críticos
-    - Reporte directo a niveles directivos
 
 - grupo: Datos y BI
   icon: database
@@ -18,7 +17,6 @@
     - Modelado entidad-relación (ER) y ETL
     - Dashboards estadísticos y Business Intelligence
     - Conciliación de datos y auditoría de información
-    - Power BI, Python, R, estadística
 
 - grupo: Infraestructura
   icon: server
@@ -28,7 +26,6 @@
     - Firewall perimetral Fortinet y Cisco
     - Servidores físicos y virtuales, Hyper-V, VMware
     - Respaldos y Clonezilla
-    - Cableado estructurado (Cat 6, RJ45)
 
 - grupo: Desarrollo y backend
   icon: code
@@ -37,7 +34,6 @@
     - REST APIs y JSON
     - Desarrollo backend y de sistemas desde cero
     - Análisis de sistemas y de requerimientos
-    - TypeScript + React (proyecto personal Learn English)
     - Rust + Axum (proyecto personal Learn English)
 
 - grupo: IA aplicada y gestión del conocimiento (home lab / personal)
