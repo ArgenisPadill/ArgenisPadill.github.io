@@ -1909,6 +1909,10 @@ html[lang="en"] .project-meta::before {
 
   .project-card .card-body > p:last-child {
     margin-top: auto;
+    /* Hallazgo 6, auditoría visual (7 dic 2026): sin el margen
+       inferior del párrafo, el blanco bajo «Leer caso» queda solo
+       en el relleno inferior del cuerpo (1.25rem), ~20 px. */
+    margin-bottom: 0;
   }
 
   .other-card {
