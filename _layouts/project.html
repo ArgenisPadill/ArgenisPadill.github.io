@@ -98,7 +98,17 @@ layout: default
     {% endif %}
   </header>
 
+  {% comment %}
+    Hallazgo 3, auditoría visual (7 dic 2026): el cuerpo del caso va
+    en .case-body (68ch, centrado). Antes el texto corrido quedaba
+    pegado a la izquierda del wrapper de 1280 px, con ~45% vacío a
+    la derecha a 1920 px. La banda del hero, las métricas, la
+    navegación entre casos, los relacionados y el CTA quedan fuera
+    del div, a ancho completo.
+  {% endcomment %}
+  <div class="case-body">
   {{ content }}
+  </div>
 
   {% comment %}
     Navegación entre estudios de caso: el siguiente en orden por

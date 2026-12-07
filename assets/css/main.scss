@@ -241,15 +241,28 @@ h3 {
    wrapper (~1160 px, ~130 caracteres por línea) sino a ~68 caracteres.
    Solo párrafos y listas de contenido: la banda del caso, las métricas
    y las tarjetas quedan a ancho completo (van dentro de otros
-   contenedores, no son hijas directas de estos). */
-.project > p,
-.project > ul,
-.project > ol,
+   contenedores, no son hijas directas de estos). El cuerpo de cada
+   caso ya no entra aquí: vive en .case-body (ver abajo, hallazgo 3,
+   7 dic 2026). */
 .page-content .wrapper > p,
 .page-content .wrapper > ul,
 .page-content .wrapper > ol,
 .home > p {
   max-width: 68ch;
+}
+
+/* Cuerpo de cada caso (hallazgo 3, auditoría visual, 7 dic 2026):
+   la columna de lectura (68ch, como V10) centrada en el wrapper.
+   Antes el texto quedaba pegado a la izquierda, con ~45% vacío a
+   la derecha a 1920 px. En móvil el div es a ancho completo (68ch
+   supera el viewport) y no cambia nada. El texto queda a la
+   izquierda dentro de la columna, incluidos los h2 (inline-block).
+   De paso, el resumen ejecutivo (.case-summary, antes a todo lo
+   ancho con líneas larguísimas) queda también a 68ch. */
+.case-body {
+  max-width: 68ch;
+  margin-inline: auto;
+  text-align: left;
 }
 
 /* Texto alineado a la izquierda (R1, auditoría 6 dic 2026:
@@ -260,10 +273,9 @@ h3 {
    eyebrows, navegación, botones, métricas, píldoras, pie ni
    tablas: esos selectores ya los excluyen por construcción.
    La 404 queda fuera sola: sus párrafos viven dentro de
-   .not-found, no son hijos directos de .wrapper. */
-.project > p,
-.project > ul,
-.project > ol,
+   .not-found, no son hijos directos de .wrapper. El cuerpo de
+   cada caso ya no entra aquí: .case-body lleva su propio
+   text-align: left (hallazgo 3, 7 dic 2026). */
 .page-content .wrapper > p,
 .page-content .wrapper > ul,
 .page-content .wrapper > ol,
