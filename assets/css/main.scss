@@ -3125,6 +3125,11 @@ html[lang="en"] .project-meta::before {
   border-left: 3px solid var(--border, #999);
   padding: .25rem 0 .25rem 1rem;
   margin: 1.5rem 0;
+  /* Hallazgo 8, auditoría visual (7 dic 2026): el blockquote
+     heredaba cursiva y gris del tema base, con poco contraste
+     sobre beige. El resumen va con el texto normal del cuerpo. */
+  font-style: normal;
+  color: var(--text);
 }
 
 /* Casos relacionados al final de cada caso. */
