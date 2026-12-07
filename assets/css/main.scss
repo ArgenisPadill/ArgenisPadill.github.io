@@ -890,9 +890,12 @@ a.btn-secondary:visited {
 
 .metric strong {
   display: block;
-  /* Métricas destacadas 40-56 px (auditoría, R1); IBM Plex Mono
-     para métricas. */
-  font-family: "IBM Plex Mono", "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Métricas destacadas 40-56 px (auditoría, R1). 7 dic 2026,
+     hallazgo 1 auditoría visual: antes en fuente monoespaciada;
+     en mono la coma de miles ocupa una celda completa y «~150,000»
+     se leía «150 , 000», con la coma suelta. Manrope (fuente de
+     los títulos) deja la coma pegada a los dígitos. */
+  font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 2.5rem;
   line-height: 1.1;
   color: var(--gold);
