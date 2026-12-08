@@ -3201,8 +3201,12 @@ html[lang="en"] .project-meta::before {
 }
 
 /* Casos relacionados al final de cada caso. */
+/* Hallazgo 20, auditoría visual (7 dic 2026): relacionados y CTA
+   eran hermanos de .case-body sin límite de ancho (1,231 px frente
+   a 679 px de la columna); quedan a la misma columna de 68ch. */
 .case-related {
-  margin: 2.5rem 0 1.5rem;
+  max-width: 68ch;
+  margin: 2.5rem auto 1.5rem;
 }
 
 /* Cifra del caso relacionado: línea secundaria tenue bajo el enlace,
@@ -3223,8 +3227,10 @@ html[lang="en"] .project-meta::before {
 }
 
 /* Bloque de contacto al final de cada caso. */
+/* Hallazgo 20 (7 dic 2026): mismo ancho de columna que el cuerpo. */
 .case-cta {
-  margin: 2rem 0 0;
+  max-width: 68ch;
+  margin: 2rem auto 0;
   padding: 1.25rem 1rem;
   border: 1px solid var(--border, #999);
   border-radius: 12px;
