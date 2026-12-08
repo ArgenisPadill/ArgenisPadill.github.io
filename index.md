@@ -10,14 +10,14 @@ lang_ref: /en/
     <div class="hero-copy">
       <p class="hero-availability">Disponible para oportunidades</p>
       <h1>Argenis Padilla</h1>
-      <p class="hero-specialty">Liderazgo tecnológico para sistemas de misión crítica</p>
+      <p class="hero-specialty">Director de Proyectos de TI</p>
       <!-- Titular aprobado por Argenis el 6 dic 2026 (decisión 6, auditoría 01): «Tecnología que resuelve. Sistemas que perduran.» -->
       <p class="hero-headline">Tecnología que resuelve. Sistemas que perduran.</p>
-      <p class="hero-description">Busco un puesto de Director de Proyectos de TI, en remoto,
-      en México y Latinoamérica (GMT-6). Hoy soy profesor de asignatura en la Universidad UX.</p>
+      <p class="hero-description">Lidero equipos técnicos y sistemas de misión crítica en infraestructura, datos y desarrollo de software. Desde Xalapa, disponible para trabajo remoto en México y Latinoamérica.</p>
       <p class="hero-actions">
-        <a class="btn btn-primary" href="{{ "/proyectos/" | relative_url }}">Explorar proyectos</a>
-        <a class="btn btn-secondary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV en español (PDF)</a>
+        <a class="btn btn-primary" href="#featured-projects">Ver casos de estudio</a>
+        <a class="btn btn-secondary" href="{{ "/assets/files/cv.pdf" | relative_url }}">Descargar CV (PDF)</a>
+        <a class="btn btn-secondary" href="#home-contact">Contáctame</a>
       </p>
     </div>
     <figure class="hero-portrait">
@@ -27,8 +27,6 @@ lang_ref: /en/
 </div>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">01</p>
-
 ## Impacto en cifras
 
 <ul class="metrics">
@@ -40,9 +38,8 @@ lang_ref: /en/
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">02</p>
-
 ## Proyectos destacados
+{: #featured-projects }
 
 <div class="projects-grid">
 {% assign sirver = site.projects | where: "url", "/proyectos/01-sirver/" | first %}
@@ -58,8 +55,6 @@ lang_ref: /en/
 
 <section class="home-band" markdown="1">
 <div class="home-band-inner" markdown="1">
-<p class="eyebrow">03</p>
-
 ## Especialización
 
 {% assign gestion = site.data.skills | where: "grupo", "Gestión y liderazgo" | first %}
@@ -138,8 +133,6 @@ lang_ref: /en/
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">04</p>
-
 ## Trayectoria
 
 <ul class="trajectory-list">
@@ -152,8 +145,6 @@ lang_ref: /en/
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">05</p>
-
 ## Metodología
 
 <ol class="method-phases method-flow">
@@ -167,8 +158,6 @@ lang_ref: /en/
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">06</p>
-
 ## Laboratorio tecnológico
 
 <div class="lab-grid">
@@ -213,8 +202,6 @@ ni cliente.**
 
 <section class="home-band" markdown="1">
 <div class="home-band-inner" markdown="1">
-<p class="eyebrow">07</p>
-
 ## Formación y docencia
 
 Maestría en Ciencia de Datos para Negocios (Universidad Tecnológica
@@ -223,9 +210,8 @@ Tecnologías y Sistemas de Información (Universidad del Valle de
 México, UVM). Formación continua con constancia: 284 horas.
 Profesor de asignatura en la Universidad UX desde marzo de 2026.
 
-<p><a class="btn btn-secondary" href="{{ "/sobre-mi/" | relative_url }}">Más sobre mí {% include arrow.html dir="right" %}</a></p>
-
 ## Contacto
+{: #home-contact }
 
 <div class="cta-card" markdown="1">
 

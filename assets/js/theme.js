@@ -1,75 +1,7 @@
-// B4 (auditoría 03, UX04): menú móvil sin JS. El <html> arranca con
-// clase `no-js` (puesta en default.html); en cuanto corre este
-// script se retira, así el CSS solo muestra el menú como lista
-// vertical cuando de verdad no hay JS. Va primero y no depende de
-// ningún otro bloque: aunque otro IIFE retorne antes, la clase ya
-// quedó retirada.
-(function () {
-  "use strict";
-  document.documentElement.classList.remove("no-js");
-})();
-
-// Reveal al hacer scroll (V52, lote 6): fundido + subida de 12 px al
-// entrar en pantalla, una sola vez por elemento. El JS añade la clase
-// `reveal` a cada objetivo y `js-reveal` a <html>; el estado oculto
-// inicial solo existe bajo `js-reveal`, así que sin JS todo el
-// contenido se ve tal cual (nada queda oculto). Con "reducir
-// movimiento" o sin IntersectionObserver no se añade la clase y no
-// hay animación. No toca el conteo V27 (sus <strong> animan por su
-// cuenta) ni el barrido circular de tema.
-(function () {
-  "use strict";
-
-  function reducedMotion() {
-    return (
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
-  }
-
-  if (reducedMotion()) {
-    return;
-  }
-  if (!("IntersectionObserver" in window)) {
-    return;
-  }
-
-  var root = document.documentElement;
-  root.classList.add("js-reveal");
-
-  var SELECTOR =
-    ".home-section, .home-band, .metric, .project-card, " +
-    ".timeline-item, .timeline-year, .edu-card, .quick-fact, " +
-    ".training-bars li";
-  var elements = document.querySelectorAll(SELECTOR);
-  if (!elements.length) {
-    return;
-  }
-
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) {
-          return;
-        }
-        var el = entry.target;
-        observer.unobserve(el);
-        el.classList.add("is-visible");
-      });
-    },
-    { threshold: 0.1 }
-  );
-
-  for (var i = 0; i < elements.length; i++) {
-    elements[i].classList.add("reveal");
-    observer.observe(elements[i]);
-  }
-})();
-
 // Interruptor claro / oscuro del portafolio.
 // El tema inicial ya lo fijó el script en línea del <head> (antes del
 // primer pintado) para evitar el destello: preferencia guardada en
-// localStorage, y si no hay ninguna, prefers-color-scheme del sistema.
+// localStorage, con modo oscuro como valor predeterminado.
 //
 // Al cambiar, el tema nuevo se revela con un barrido circular que se
 // expande desde el botón (View Transitions API), como si se prendiera
@@ -107,7 +39,6 @@
     // el botón refleja oscuro, no claro.
     var theme = root.getAttribute("data-theme") || "dark";
     button.setAttribute("aria-label", labelFor(theme));
-    button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
   }
 
   function saveTheme(theme) {
@@ -192,6 +123,8 @@
         // Si la animación del recorte no corre, el tema nuevo ya
         // quedó aplicado: se ve el cambio sin barrido.
       }
+    }, function () {
+      // A skipped transition already applied the theme.
     });
 
     transition.finished.then(
@@ -298,12 +231,6 @@
     } else {
       button.classList.remove("visible");
       button.classList.remove("hidden");
-      // Al volver arriba el botón desaparece: si el foco estaba en
-      // él (tras pulsarlo), se suelta para no dejar el foco en un
-      // botón invisible.
-      if (document.activeElement === button) {
-        button.blur();
-      }
       if (hideTimer) {
         window.clearTimeout(hideTimer);
         hideTimer = null;
@@ -314,6 +241,8 @@
   }
 
   button.addEventListener("click", function () {
+    var main = document.getElementById("main-content");
+    if (main) main.focus({ preventScroll: true });
     window.scrollTo({
       top: 0,
       behavior: reducedMotion() ? "auto" : "smooth"
@@ -353,7 +282,12 @@
   }
 
   button.addEventListener("click", function () {
-    setOpen(!nav.classList.contains("open"));
+    var open = !nav.classList.contains("open");
+    setOpen(open);
+    if (open) {
+      var firstLink = nav.querySelector("a");
+      if (firstLink) firstLink.focus();
+    }
   });
 
   nav.addEventListener("click", function (event) {
@@ -376,113 +310,10 @@
       event.target.closest &&
       !event.target.closest(".site-header")
     ) {
+      if (nav.contains(document.activeElement)) button.focus();
       setOpen(false);
     }
   });
-})();
 
-// Conteo animado de las cifras al entrar en pantalla (V27, 5 dic 2026):
-// los <strong> de .metric y .band-metric animan desde 0 hasta el
-// valor que ya trae el HTML. Sin JS, el valor final se ve tal cual:
-// el JS nunca escribe valores, solo anima. Con "reducir movimiento"
-// activado, no anima (queda el valor final). Solo cifras numéricas
-// simples: prefijo opcional "~" o "$", dígitos con comas de miles
-// opcionales, sufijo opcional "+". Cualquier otra cifra (rangos con
-// flecha, "12+ años", "$2M") queda estática.
-// Anima una sola vez por elemento (~400 ms, ease-out; hallazgo 5,
-// auditoría visual, 7 dic 2026: a 900 ms la primera impresión se
-// veía como cifras todavía cambiando).
-(function () {
-  "use strict";
-
-  var DURATION = 400;
-  // Prefijo "~" o "$" (opcional), dígitos con comas de miles
-  // opcionales, sufijo "+" (opcional). Nada más: sin decimales,
-  // sin letras, sin flechas.
-  var PATTERN = /^(~|\$)?(\d{1,3}(,\d{3})*|\d+)(\+)?$/;
-
-  function reducedMotion() {
-    return (
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
-  }
-
-  // Devuelve { prefix, target, suffix } o null si no encaja.
-  // Grupos del patrón: 1 = prefijo, 2 = número, 3 = último ",000"
-  // interno (NO usar), 4 = sufijo "+". (5 dic 2026: el sufijo
-  // leía match[3] y las cifras con miles terminaban en ×1000,
-  // p. ej. ~150,000 → ~150,000,000.)
-  function parseValue(text) {
-    var match = PATTERN.exec(text);
-    if (!match) {
-      return null;
-    }
-    var target = parseInt(match[2].replace(/,/g, ""), 10);
-    if (isNaN(target)) {
-      return null;
-    }
-    return {
-      prefix: match[1] || "",
-      target: target,
-      suffix: match[4] || ""
-    };
-  }
-
-  function format(value) {
-    return value.toLocaleString("en-US");
-  }
-
-  function animate(el, parsed) {
-    var start = null;
-
-    function frame(now) {
-      if (start === null) {
-        start = now;
-      }
-      var t = Math.min((now - start) / DURATION, 1);
-      var eased = 1 - Math.pow(1 - t, 3);
-      var current = Math.round(parsed.target * eased);
-      el.textContent = parsed.prefix + format(current) + parsed.suffix;
-      if (t < 1) {
-        window.requestAnimationFrame(frame);
-      }
-    }
-
-    window.requestAnimationFrame(frame);
-  }
-
-  // Sin movimiento reducido no hay nada que animar: el valor final
-  // ya está en el HTML. Sin IntersectionObserver o sin
-  // requestAnimationFrame, también se deja el valor final.
-  if (reducedMotion()) {
-    return;
-  }
-
-  var elements = document.querySelectorAll(".metric strong, .band-metric strong");
-  if (!elements.length) {
-    return;
-  }
-  if (!("IntersectionObserver" in window) || !window.requestAnimationFrame) {
-    return;
-  }
-
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) {
-        return;
-      }
-      var el = entry.target;
-      observer.unobserve(el);
-      var parsed = parseValue(el.textContent.replace(/^\s+|\s+$/g, ""));
-      if (!parsed) {
-        return;
-      }
-      animate(el, parsed);
-    });
-  });
-
-  for (var i = 0; i < elements.length; i++) {
-    observer.observe(elements[i]);
-  }
+  document.documentElement.classList.remove("no-js");
 })();

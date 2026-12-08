@@ -484,7 +484,7 @@ html.vt-wipe *::after {
    de border-bottom para no mover el layout al aparecer el
    subrayado; el color es el del encabezado, no el del acento,
    para que no se confunda con un enlace sin visitar. */
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
   font-weight: 800;
   color: var(--heading);
   text-decoration: underline;
@@ -2406,35 +2406,6 @@ html[lang="en"] .project-meta::before {
 
 /* === LOTE 6: MOVIMIENTO (V52, V53) — ancla para el trabajador de movimiento === */
 
-/* V52. Reveal al hacer scroll: fundido + subida de 12 px al entrar
-   en pantalla, una sola vez por elemento (el JS añade .is-visible
-   y deja de observar). El estado oculto inicial solo aplica bajo
-   .js-reveal, clase que el JS pone en <html>: sin JS no hay nada
-   oculto. La transición es solo de opacidad y transformado, así
-   que no interfiere con el conteo de métricas V27 ni con el
-   barrido circular de tema. */
-.js-reveal .reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.js-reveal .reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Con "reducir movimiento" no hay animación: el JS ya no añade
-   .js-reveal en ese caso; este bloque es el seguro por si la clase
-   llegara a estar puesta por otra vía. */
-@media (prefers-reduced-motion: reduce) {
-  .js-reveal .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 /* V53. "Volver arriba" se oculta al bajar: con .visible.hidden el
    botón se funde y se traslada fuera (misma transición suave de
    0.25 s que ya tenía .back-to-top). Al subir o al detenerse 1 s
@@ -3584,50 +3555,39 @@ html[lang="en"] .project-meta::before {
   font-size: 0.85rem;
 }
 
-/* --- UX04: menú móvil SIN JS ---
-   El <html> arranca con clase `no-js` (default.html) y theme.js
-   la retira al cargar. Sin JS, el botón #nav-toggle (muerto sin
-   JS) se oculta y .site-nav se muestra como el mismo panel
-   vertical que .site-nav.open (mismos valores: ancho completo
-   bajo el encabezado, fondo var(--surface), enlaces en bloque
-   con separadores). Con JS la clase desaparece antes de pintar
-   en la práctica (script con defer) y el comportamiento actual
-   no cambia: estas reglas solo aplican bajo html.no-js y su
-   especificidad (0,2,1) supera a .site-nav (0,1,0) y a
-   .site-nav.open (0,2,0) solo cuando no hay JS. */
-html.no-js .nav-toggle {
+/* La navegación de respaldo ocupa su propia fila si el script no carga. */
+html.no-js .nav-toggle,
+html.no-js .theme-toggle {
   display: none;
 }
 
 @media (max-width: 800px) {
+  html.no-js .site-header {
+    position: static;
+  }
+
+  html.no-js .site-header-inner {
+    flex-wrap: wrap;
+  }
+
   html.no-js .site-nav {
-    display: block;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--border);
-    box-shadow: 0 12px 24px var(--shadow);
-    padding: 0.25rem 24px 0.5rem;
+    display: flex;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    order: 1;
+    gap: 0.25rem 1rem;
   }
 
   html.no-js .site-nav a {
-    display: block;
-    padding: 0.75rem 0;
-    font-size: 1.05rem;
-  }
-
-  html.no-js .site-nav a + a {
-    border-top: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
-@media (max-width: 480px) {
-  html.no-js .site-nav {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
+#featured-projects,
+#home-contact {
+  scroll-margin-top: 6rem;
 }
 
 /* === LOTE B5: BANNER DE CONSENTIMIENTO (auditoría 03, 6 dic 2026,

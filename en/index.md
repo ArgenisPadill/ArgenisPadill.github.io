@@ -10,14 +10,14 @@ lang_ref: /
     <div class="hero-copy">
       <p class="hero-availability">Available for opportunities</p>
       <h1>Argenis Padilla</h1>
-      <p class="hero-specialty">Technology leadership for mission-critical systems</p>
+      <p class="hero-specialty">IT Project Director</p>
       <!-- Headline approved by Argenis on 6 Dec 2026 (decision 6, audit 01): «Technology that solves. Systems that endure.» -->
       <p class="hero-headline">Technology that solves. Systems that endure.</p>
-      <p class="hero-description">I'm looking for an IT Project Director role, remote, in
-      Mexico and Latin America (GMT-6). Today I'm an Adjunct Professor at Universidad UX.</p>
+      <p class="hero-description">I lead technical teams and mission-critical systems across infrastructure, data, and software development. Based in Xalapa, Mexico, and available for remote roles in Mexico and Latin America.</p>
       <p class="hero-actions">
-        <a class="btn btn-primary" href="{{ "/en/projects/" | relative_url }}">Explore projects</a>
-        <a class="btn btn-secondary" href="{{ "/assets/files/cv-en.pdf" | relative_url }}">Download CV in English (PDF)</a>
+        <a class="btn btn-primary" href="#featured-projects">Explore case studies</a>
+        <a class="btn btn-secondary" href="{{ "/assets/files/cv-en.pdf" | relative_url }}">Download CV (PDF)</a>
+        <a class="btn btn-secondary" href="#home-contact">Contact me</a>
       </p>
     </div>
     <figure class="hero-portrait">
@@ -27,8 +27,6 @@ lang_ref: /
 </div>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">01</p>
-
 ## Impact in numbers
 
 <ul class="metrics">
@@ -40,9 +38,8 @@ lang_ref: /
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">02</p>
-
 ## Featured case studies
+{: #featured-projects }
 
 <div class="projects-grid">
 {% assign sirver = site.projects_en | where: "url", "/en/projects/01-sirver/" | first %}
@@ -58,8 +55,6 @@ lang_ref: /
 
 <section class="home-band" markdown="1">
 <div class="home-band-inner" markdown="1">
-<p class="eyebrow">03</p>
-
 ## Specialization
 
 {% assign gestion = site.data.skills_en | where: "grupo", "IT Management and Leadership" | first %}
@@ -138,8 +133,6 @@ lang_ref: /
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">04</p>
-
 ## Career
 
 <ul class="trajectory-list">
@@ -152,8 +145,6 @@ lang_ref: /
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">05</p>
-
 ## Methodology
 
 <ol class="method-phases method-flow">
@@ -167,8 +158,6 @@ lang_ref: /
 </section>
 
 <section class="home-section" markdown="1">
-<p class="eyebrow">06</p>
-
 ## Technology lab
 
 <div class="lab-grid">
@@ -213,8 +202,6 @@ no client.**
 
 <section class="home-band" markdown="1">
 <div class="home-band-inner" markdown="1">
-<p class="eyebrow">07</p>
-
 ## Education and teaching
 
 Master's in Data Science for Business (Universidad Tecnológica
@@ -224,9 +211,8 @@ Valle de México, UVM). Continuing education with certificate of
 completion: 284 hours. Adjunct Professor at Universidad UX since
 March 2026.
 
-<p><a class="btn btn-secondary" href="{{ "/en/about/" | relative_url }}">More about me {% include arrow.html dir="right" %}</a></p>
-
 ## Contact
+{: #home-contact }
 
 <div class="cta-card" markdown="1">
 
