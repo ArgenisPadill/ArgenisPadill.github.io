@@ -101,7 +101,7 @@ I live in Xalapa, Veracruz, Mexico.
 
 Do you have a vacancy or a project in mind? Write to me.
 
-[Write to me](mailto:argenispadill@proton.me){: .btn .btn-primary}
+[Write to me](mailto:argenispadill@hotmail.com){: .btn .btn-primary}
 [Download CV in English (PDF)]({{ "/assets/files/cv-en.pdf" | relative_url }}){: .btn .btn-panel}
 
 </div>

@@ -213,7 +213,7 @@ Profesor de asignatura en la Universidad UX desde marzo de 2026.
 
 Busco un puesto de Director de Proyectos de TI, en remoto, en México y Latinoamérica. Si tienes una vacante o un proyecto de ese tipo en mente, hablemos.
 
-[Escríbeme](mailto:argenispadill@proton.me){: .btn .btn-primary}
+[Escríbeme](mailto:argenispadill@hotmail.com){: .btn .btn-primary}
 [Descargar CV en español (PDF)]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-panel}
 
 </div>

@@ -36,6 +36,6 @@ El sitio queda en <http://localhost:4000>.
 
 ## Contacto
 
-- Correo: <argenispadill@proton.me>
+- Correo: <argenispadill@hotmail.com>
 - LinkedIn: <https://mx.linkedin.com/in/argenispadill>
 - GitHub: <https://github.com/ArgenisPadill>

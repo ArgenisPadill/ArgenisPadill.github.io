@@ -46,7 +46,7 @@ Tengo 12+ años de experiencia formal en TI, desde febrero de 2014.
 
 ¿Tienes una vacante o un proyecto en mente? Escríbeme.
 
-[Escríbeme](mailto:argenispadill@proton.me){: .btn .btn-primary}
+[Escríbeme](mailto:argenispadill@hotmail.com){: .btn .btn-primary}
 [Descargar CV (PDF)]({{ "/assets/files/cv.pdf" | relative_url }}){: .btn .btn-panel}
 
 </div>

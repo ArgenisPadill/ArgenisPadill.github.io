@@ -214,7 +214,7 @@ March 2026.
 
 I'm looking for an IT Project Director role, remote, in Mexico and Latin America. If you have a vacancy or a project of that kind in mind, let's talk.
 
-[Write to me](mailto:argenispadill@proton.me){: .btn .btn-primary}
+[Write to me](mailto:argenispadill@hotmail.com){: .btn .btn-primary}
 [Download CV in English (PDF)]({{ "/assets/files/cv-en.pdf" | relative_url }}){: .btn .btn-panel}
 
 </div>
