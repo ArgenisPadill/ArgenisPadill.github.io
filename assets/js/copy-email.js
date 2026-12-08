@@ -150,4 +150,5 @@
       copyEmail(event.currentTarget);
     });
   }
+  document.documentElement.classList.add("copy-enabled");
 })();
