@@ -6,7 +6,7 @@ lang: es
 lang_ref: /en/contact/
 ---
 
-<div class="cta-card" markdown="1">
+<div class="cta-card cta-narrow" markdown="1">
 
 # Los grandes proyectos comienzan con una conversación.
 

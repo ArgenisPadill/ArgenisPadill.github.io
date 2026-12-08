@@ -204,7 +204,7 @@ no client.**
 
 <p class="lab-status">Status: Personal project in development — unvalidated pilot</p>
 
-<p><a class="btn btn-primary" href="https://learn-english-sine.web.app">Open the live app {% include arrow.html dir="right" %}</a> <a class="btn btn-secondary" href="https://github.com/ArgenisPadill/Learn-English">View repository</a></p>
+<p class="lab-actions"><a class="btn btn-primary" href="https://learn-english-sine.web.app">Open the live app {% include arrow.html dir="right" %}</a> <a class="btn btn-secondary" href="https://github.com/ArgenisPadill/Learn-English">View repository</a></p>
 
 </div>
 

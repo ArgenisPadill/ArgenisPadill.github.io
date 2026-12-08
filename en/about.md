@@ -83,6 +83,10 @@ or completion. None of them is a certification with an exam.
 <p class="training-total">Total: <strong>284 hours</strong></p>
 </details>
 
+### Certification
+
+Scrum Fundamentals Certified (SFC™) — SCRUMstudy, December 2026.
+
 ### Teaching
 
 Adjunct Professor at Universidad UX since March 2026. I teach
@@ -91,15 +95,9 @@ courses, among others.
 
 </div>
 
-<div class="facet" markdown="1">
-
-## Personal
-
 I live in Xalapa, Veracruz, Mexico.
 
-</div>
-
-<div class="cta-card" markdown="1">
+<div class="cta-card cta-narrow" markdown="1">
 
 Do you have a vacancy or a project in mind? Write to me.
 

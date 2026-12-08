@@ -83,6 +83,10 @@ Ninguno es una certificación con examen.
 <p class="training-total">Total: <strong>284 h</strong></p>
 </details>
 
+### Certificación
+
+Scrum Fundamentals Certified (SFC™) — SCRUMstudy, diciembre de 2026.
+
 ### Docencia
 
 Profesor de asignatura en la Universidad UX desde marzo de 2026.
@@ -91,15 +95,9 @@ soporte a las tecnologías de la información y diseño web, entre otras.
 
 </div>
 
-<div class="facet" markdown="1">
-
-## Personal
-
 Vivo en Xalapa, Veracruz, México.
 
-</div>
-
-<div class="cta-card" markdown="1">
+<div class="cta-card cta-narrow" markdown="1">
 
 ¿Tienes una vacante o un proyecto en mente? Escríbeme.
 

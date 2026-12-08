@@ -1803,15 +1803,15 @@ html[lang="en"] .project-meta::before {
 /* Botón "volver arriba": fijo abajo a la derecha, aparece al bajar
    (lo muestra el JS con .visible). z-index 40, por debajo del
    encabezado fijo (50), y nunca tapa el encabezado: va abajo.
-   Es pequeño y semitransparente hasta hover/foco para que tape lo
-   menos posible del contenido al hacer scroll. */
+   Lote único (7 dic 2026): 44 px y opacidad 0.9 para que se vea
+   y se toque bien en el teléfono. */
 .back-to-top {
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
   z-index: 40;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -1827,7 +1827,7 @@ html[lang="en"] .project-meta::before {
 }
 
 .back-to-top.visible {
-  opacity: 0.75;
+  opacity: 0.9;
   pointer-events: auto;
   transform: translateY(0);
 }
@@ -2494,7 +2494,9 @@ html[lang="en"] .project-meta::before {
 }
 
 .site-footer .footer-privacy {
-  opacity: 0.8;
+  /* Lote único (7 dic 2026): sin opacidad, el gris sobre azul
+     quedaba con poco contraste. */
+  opacity: 1;
 }
 
 /* V58. La 404 con identidad de plano técnico (5 dic 2026):
@@ -2605,6 +2607,7 @@ html[lang="en"] .project-meta::before {
   text-transform: uppercase;
   color: var(--muted);
   margin: 0 0 0.35rem;
+  text-wrap: balance;
 }
 
 /* Resultado principal por puesto (auditoría §4.7): bloque destacado
@@ -2743,7 +2746,9 @@ html[lang="en"] .project-meta::before {
 }
 
 /* Retrato compacto en móvil (auditoría 02, decisión 5, lote A2):
-   máximo 180 px de ancho, misma proporción 4:5. Va DESPUÉS de la
+   máximo 260 px de ancho, misma proporción 4:5 (lote único 7 dic
+   2026: revierte el tope de 180 px, la cara quedaba muy chica con
+   ~90 px de rejilla vacía a cada lado). Va DESPUÉS de la
    regla base (.hero-portrait, 320 px): antes vivía en el bloque
    @media (max-width: 800px) de más arriba y la regla base posterior
    la anulaba por orden de cascada (misma especificidad), así que en
@@ -2753,7 +2758,7 @@ html[lang="en"] .project-meta::before {
    300 px, que va después). */
 @media (max-width: 800px) {
   .hero-portrait {
-    max-width: 180px;
+    max-width: 260px;
   }
 }
 
@@ -2926,8 +2931,8 @@ html[lang="en"] .project-meta::before {
 }
 
 .bento-grid .chips li {
-  font-size: 0.78rem;
-  padding: 0.15rem 0.5rem;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.6rem;
 }
 
 /* Estado de madurez del Laboratorio (decisión 19, auditoría 02,
@@ -2935,11 +2940,136 @@ html[lang="en"] .project-meta::before {
 .lab-status {
   font-family: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.8rem;
+  line-height: 1.5;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold);
   margin: 1rem 0 0.75rem;
+}
+
+/* === LOTE ÚNICO (7 dic 2026): resto de la auditoría visual, de una ===
+   Cada regla anota su punto; lo que no se sostuvo en código no está
+   aquí (ver el historial). */
+
+/* Tarjeta de contacto estrecha y centrada (Sobre mí y Contacto): el
+   contenido quedaba solo a la izquierda con ~40% vacío a la derecha. */
+.cta-card.cta-narrow {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+/* Tarjeta de CV: el margen inferior de los botones dejaba ~36 px
+   vacíos abajo; queda solo el relleno propio de la tarjeta. */
+.cv-card .cv-buttons {
+  margin-bottom: 0;
+}
+
+/* El rol de la tarjeta se partía dejando una palabra sola. */
+.card-role {
+  text-wrap: balance;
+}
+
+/* La línea de evidencia del Bento se partía a mitad de frase. */
+.bento-evidence {
+  text-wrap: balance;
+}
+
+/* «Leer caso» con objetivo táctil de 44 px (decisión 10, auditoría 03). */
+.project-card .card-body > p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 480px) {
+  /* La línea de disponibilidad se partía en dos por el tracking. */
+  .hero-availability {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Botones del hero y del laboratorio a ancho completo, apilados. */
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .lab-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .hero-actions .btn,
+  .lab-actions .btn,
+  .cta-card .btn {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Contacto: el botón «Copiar correo» robaba ~110 px a la columna
+     del valor y las direcciones se partían a mitad de palabra. En
+     móvil el valor va a ancho completo y el botón debajo, también
+     a ancho completo; las filas respiran más. */
+  .cta-card .contact-list {
+    gap: 1rem;
+  }
+
+  .cta-card .contact-list li {
+    flex-wrap: wrap;
+  }
+
+  .cta-card .contact-list li a {
+    flex-basis: 100%;
+  }
+
+  .cta-card .contact-list li .copy-email-btn {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+
+  .cta-card .contact-list li .copy-status:empty {
+    display: none;
+  }
+
+  /* El título de Contacto ocupaba cinco líneas. */
+  .cta-card h1 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .cta-card,
+  .cv-card {
+    margin-block: 1rem;
+  }
+
+  /* Pie: enlaces con objetivo táctil de 44 px. */
+  .footer-nav {
+    gap: 0.75rem 1rem;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer-social a {
+    min-height: 44px;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .site-footer .footer-privacy {
+    font-size: 0.875rem;
+  }
+
+  .site-footer .footer-privacy a {
+    display: block;
+    margin-top: 0.25rem;
+  }
 }
 
 /* Rejilla del Laboratorio (observación del usuario, 7 dic 2026):
@@ -3372,7 +3502,7 @@ html[lang="en"] .project-meta::before {
 .project-filter-bar .filter-group {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem;
+  gap: .75rem;
   align-items: center;
 }
 
