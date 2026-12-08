@@ -189,11 +189,7 @@ ni cliente.**
 <div class="lab-col">
 
 {% assign learn = site.projects | where: "url", "/proyectos/06-learn-english/" | first %}
-{% include project-card.html project=learn %}
-
-<p class="lab-status">Estado: Proyecto personal en desarrollo — piloto sin validar</p>
-
-<p class="lab-actions"><a class="btn btn-primary" href="https://learn-english-sine.web.app">Abrir la app en vivo {% include arrow.html dir="right" %}</a> <a class="btn btn-secondary" href="https://github.com/ArgenisPadill/Learn-English">Ver repositorio</a></p>
+{% include lab-app.html project=learn %}
 
 </div>
 

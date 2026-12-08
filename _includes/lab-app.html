@@ -1,0 +1,18 @@
+{% assign app = include.project %}
+{% if app %}
+<article class="other-card lab-app">
+  <h3>{{ app.title | escape }}</h3>
+  <p>{% if app.lang == "en" %}I built this free English learning app for Spanish speakers, with activities for levels A1–B2.{% else %}Creé esta aplicación gratuita para que hispanohablantes practiquen inglés con actividades de los niveles A1–B2.{% endif %}</p>
+  <ul class="lab-app-metrics">
+    {% for metric in app.metrics %}
+    <li><strong>{{ metric.value | escape }}</strong> <span>{{ metric.label | escape }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="lab-status">{% if app.lang == "en" %}Personal project · Pilot awaiting validation{% else %}Proyecto personal · Piloto pendiente de validación{% endif %}</p>
+  <div class="lab-actions">
+    <a class="btn btn-primary" href="{{ app.live_url }}">{% if app.lang == "en" %}Open the app{% else %}Abrir la app{% endif %} {% include arrow.html dir="right" %}</a>
+    <a class="case-link" href="{{ app.url | relative_url }}">{% if app.lang == "en" %}Read case study{% else %}Leer el caso{% endif %}</a>
+    <a class="case-link" href="{{ app.repo_url }}">{% if app.lang == "en" %}View repository{% else %}Ver repositorio{% endif %}</a>
+  </div>
+</article>
+{% endif %}
