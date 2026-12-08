@@ -2237,6 +2237,10 @@ html[lang="en"] .project-meta::before {
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   margin: 1.5rem 0;
+  /* Hallazgo 22, auditoría visual (7 dic 2026): la rejilla estiraba
+     las dos tarjetas a la misma altura y la de Licenciatura quedaba
+     con ~90 px vacíos abajo; cada tarjeta va a su altura natural. */
+  align-items: start;
 }
 
 .edu-card {
