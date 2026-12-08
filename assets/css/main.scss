@@ -2962,18 +2962,6 @@ html[lang="en"] .project-meta::before {
   .lab-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  /* La tarjeta de SineOS estira a la altura de la columna vecina y
-     su botón queda fijo abajo, para que el blanco no se vea suelto. */
-  .lab-grid .other-card {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .lab-grid .other-card > p:last-child {
-    margin-top: auto;
-  }
 }
 
 /* Fases de Metodología (auditoría §7, orden 07): solo los nombres
