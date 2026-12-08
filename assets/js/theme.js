@@ -315,5 +315,18 @@
     }
   });
 
+  var header = button.closest(".site-header");
+  document.addEventListener("focusin", function (event) {
+    if (header && nav.classList.contains("open") && !header.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+  var mobile = window.matchMedia("(max-width: 800px)");
+  function resetMenu() {
+    if (!mobile.matches) setOpen(false);
+  }
+  if (mobile.addEventListener) mobile.addEventListener("change", resetMenu);
+  else if (mobile.addListener) mobile.addListener(resetMenu);
+
   document.documentElement.classList.remove("no-js");
 })();
