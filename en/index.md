@@ -117,7 +117,7 @@ lang_ref: /
       <span class="skill-icon">{% include skill-icon.html icon="users" %}</span>
       <h3>University teaching</h3>
     </div>
-    <p>Adjunct Professor at Universidad UX since March 2026. I teach database, operating systems and servers, IT support and web design courses, among others.</p>
+    <p>Adjunct Professor at Universidad de Xalapa (UX) since March 2026. I teach database, operating systems and servers, IT support and web design courses, among others.</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -138,7 +138,7 @@ lang_ref: /
 <ul class="trajectory-list">
   <li><strong>2014</strong> — Formal start in IT: beginning of professional technology experience, in February 2014.</li>
   <li><strong>2025</strong> — Head of IT at the Civil Registry: leading the statewide network of 212 offices; SIRVER validated ~150,000 CURP.</li>
-  <li><strong>2026</strong> — Lecturer at Universidad UX: adjunct professor since March 2026.</li>
+  <li><strong>2026</strong> — Lecturer at Universidad de Xalapa: adjunct professor since March 2026.</li>
 </ul>
 
 <p><a class="btn btn-secondary" href="{{ "/en/experience/" | relative_url }}">View full experience {% include arrow.html dir="right" %}</a></p>
@@ -204,7 +204,7 @@ Master's in Data Science for Business (Universidad Tecnológica
 Latinoamericana en Línea, UTEL) and Bachelor's Degree in
 Information Technology and Systems Engineering (Universidad del
 Valle de México, UVM). Continuing education with certificate of
-completion: 284 hours. Adjunct Professor at Universidad UX since
+completion: 284 hours. Adjunct Professor at Universidad de Xalapa since
 March 2026.
 
 ## Contact

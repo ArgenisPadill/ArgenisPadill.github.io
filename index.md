@@ -117,7 +117,7 @@ lang_ref: /en/
       <span class="skill-icon">{% include skill-icon.html icon="users" %}</span>
       <h3>Docencia universitaria</h3>
     </div>
-    <p>Profesor de asignatura en la Universidad UX desde marzo de 2026. Imparto materias de bases de datos, sistemas operativos y servidores, soporte a las tecnologías de la información y diseño web, entre otras.</p>
+    <p>Profesor de asignatura en la Universidad de Xalapa (UX) desde marzo de 2026. Imparto materias de bases de datos, sistemas operativos y servidores, soporte a las tecnologías de la información y diseño web, entre otras.</p>
   </div>
   <div class="skill-box">
     <div class="skill-box-head">
@@ -138,7 +138,7 @@ lang_ref: /en/
 <ul class="trajectory-list">
   <li><strong>2014</strong> — Inicio formal en TI: comienzo de la experiencia profesional en tecnología, en febrero de 2014.</li>
   <li><strong>2025</strong> — Jefe de TI del Registro Civil: al frente de la red estatal de 212 oficialías; con SIRVER se validaron ~150,000 CURP.</li>
-  <li><strong>2026</strong> — Docente en la Universidad UX: profesor de asignatura desde marzo de 2026.</li>
+  <li><strong>2026</strong> — Docente en la Universidad de Xalapa: profesor de asignatura desde marzo de 2026.</li>
 </ul>
 
 <p><a class="btn btn-secondary" href="{{ "/experiencia/" | relative_url }}">Ver experiencia completa {% include arrow.html dir="right" %}</a></p>
@@ -204,7 +204,7 @@ Maestría en Ciencia de Datos para Negocios (Universidad Tecnológica
 Latinoamericana en Línea, UTEL) y Licenciatura en Ingeniería en
 Tecnologías y Sistemas de Información (Universidad del Valle de
 México, UVM). Formación continua con constancia: 284 horas.
-Profesor de asignatura en la Universidad UX desde marzo de 2026.
+Profesor de asignatura en la Universidad de Xalapa desde marzo de 2026.
 
 ## Contacto
 {: #home-contact }

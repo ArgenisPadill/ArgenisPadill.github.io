@@ -89,7 +89,7 @@ Scrum Fundamentals Certified (SFC™) — SCRUMstudy, diciembre de 2026.
 
 ### Docencia
 
-Profesor de asignatura en la Universidad UX desde marzo de 2026.
+Profesor de asignatura en la Universidad de Xalapa (UX) desde marzo de 2026.
 Imparto materias de bases de datos, sistemas operativos y servidores,
 soporte a las tecnologías de la información y diseño web, entre otras.
 
