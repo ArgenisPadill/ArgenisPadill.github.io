@@ -2299,11 +2299,14 @@ html[lang="en"] .project-meta::before {
   min-width: 0;
 }
 
+/* Hallazgo 21, auditoría visual (7 dic 2026): la foto se veía como
+   de documento a 140 px; sube a 200 px en escritorio (móvil sigue
+   en 120 px). */
 .about-photo {
-  width: 140px;
+  width: 200px;
   height: auto;
   aspect-ratio: 4 / 5;
-  flex: 0 0 140px;
+  flex: 0 0 200px;
   border-radius: 6px;
   object-fit: cover;
   border: 1px solid var(--border);
