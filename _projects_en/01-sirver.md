@@ -56,7 +56,7 @@ registry offices.
 ## Results
 
 Approximately 150,000 CURP validated across the 212 civil registry
-offices between January and July 2026.
+offices between January and <span class="nowrap">July 2026.</span>
 {: .nota}
 
 ## What I learned
