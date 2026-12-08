@@ -10,7 +10,7 @@ lang_ref: /en/privacy/
 
 ## Lo que se mide
 
-Este sitio usa Google Analytics para contar visitas y páginas vistas, con cookies propias. La medición es la estándar de Google Analytics, con el identificador G-MZQ6MXT3LG, y no identifica a nadie por nombre. Analytics solo se carga si aceptas el aviso de cookies: sin tu aceptación no se carga nada de Analytics.
+Este sitio usa Google Analytics para contar visitas y páginas vistas, con cookies propias. La medición es la estándar de Google Analytics, con el identificador G-MZQ6MXT3LG, y no identifica a nadie por nombre.
 
 Google Analytics usa cookies propias y la dirección IP para contar visitas; la medición no es estrictamente anónima, aunque no identifica a nadie por nombre.
 
