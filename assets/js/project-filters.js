@@ -55,16 +55,17 @@
   }
 
   function writeStateToURL() {
-    var params = new URLSearchParams();
-    if (state.area !== "all") {
-      params.set("area", state.area);
+    var url = new URL(window.location.href);
+    ["area", "scope"].forEach(function (group) {
+      if (state[group] === "all") {
+        url.searchParams.delete(group);
+      } else {
+        url.searchParams.set(group, state[group]);
+      }
+    });
+    if (url.href !== window.location.href) {
+      window.history.pushState(null, "", url.href);
     }
-    if (state.scope !== "all") {
-      params.set("scope", state.scope);
-    }
-    var query = params.toString();
-    var url = window.location.pathname + (query ? "?" + query : "");
-    window.history.pushState(null, "", url);
   }
 
   function cardMatches(card) {
@@ -108,7 +109,8 @@
     }
   }
 
-  function setFilter(group, value, push) {
+  function setFilter(group, value) {
+    if (state[group] === value) return;
     if (group === "area" && isValid(value, VALID_AREAS)) {
       state.area = value;
     } else if (group === "scope" && isValid(value, VALID_SCOPES)) {
@@ -117,20 +119,18 @@
       return;
     }
     apply();
-    if (push) {
-      writeStateToURL();
-    }
+    writeStateToURL();
   }
 
   areaButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      setFilter("area", button.getAttribute("data-filter"), true);
+      setFilter("area", button.getAttribute("data-filter"));
     });
   });
 
   scopeButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      setFilter("scope", button.getAttribute("data-filter"), true);
+      setFilter("scope", button.getAttribute("data-filter"));
     });
   });
 
@@ -140,6 +140,7 @@
       state.scope = "all";
       apply();
       writeStateToURL();
+      if (areaButtons.length) areaButtons[0].focus();
     });
   }
 
