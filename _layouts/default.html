@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'es' }}" class="no-js">
+<html lang="{{ page.lang | default: site.lang | default: 'es' }}" class="no-js" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,14 +12,9 @@
     // versión anterior respetaba prefers-color-scheme: light y la
     // verificación de escritorio abrió en claro en primera carga.
     (function () {
-      // Auditoría 03, B4 (UX04): sin JS el <html> conserva la clase
-      // no-js y el menú móvil se muestra como lista (CSS); con JS se
-      // retira aquí, antes del primer pintado, para no ver un instante
-      // el panel abierto. theme.js también la retira al cargar.
-      document.documentElement.classList.remove("no-js");
       try {
         var saved = window.localStorage.getItem("portfolio-theme");
-        var theme = saved || "dark";
+        var theme = saved === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", theme);
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
